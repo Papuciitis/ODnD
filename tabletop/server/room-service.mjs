@@ -141,6 +141,7 @@ export class RoomService {
       room.scene.mapAsset=assetId;
       room.scene.width=width;room.scene.height=height;room.scene.fog.revealed=[];
       room.scene.revealMap=false;
+      room.scene.explorationId=uid();
       room.scene.walls=[];room.scene.doors=[];room.scene.lights=[];advanceSpatialRevision(room.scene);
       room.scene.templates=[];
       room.scene.traps=[];room.scene.pings=[];room.scene.tags=[];room.scene.events=room.scene.events.filter(event=>event.status!=='pending');

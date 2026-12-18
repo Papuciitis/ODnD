@@ -75,6 +75,9 @@ export function spatialDefaults(scene){
   if(scene.ambient!==undefined && !['daylight','darkness'].includes(scene.ambient))throw new RoomError('Choose daylight or darkness.');
   scene.ambient ??= 'daylight';
   scene.revealMap=scene.revealMap===undefined?false:flag(scene.revealMap);
+  scene.rememberTerrain=scene.rememberTerrain===undefined?true:flag(scene.rememberTerrain);
+  scene.explorationId ??= 'initial';
+  if(typeof scene.explorationId!=='string' || !/^[a-z0-9-]{1,80}$/i.test(scene.explorationId))throw new RoomError('Invalid exploration reset ID.');
   if(scene.lights!==undefined && !Array.isArray(scene.lights))throw new RoomError('Scene lights must be a list.');
   if((scene.lights?.length || 0)>64)throw new RoomError('A scene supports up to 64 active lights.');
   scene.lights=(scene.lights || []).map(raw=>{
@@ -252,7 +255,7 @@ export function tokenFrom(raw,scene) {
 }
 export function initialScene() {
   const scene = {name:'The old watchtower',width:1600,height:1000,gridSize:50,showGrid:true,gridOpacity:.6,
-    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],doors:[],spatialRevision:0,lights:[],ambient:'daylight',revealMap:false,
+    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],doors:[],spatialRevision:0,lights:[],ambient:'daylight',revealMap:false,rememberTerrain:true,explorationId:uid(),
     fog:{enabled:true,revealed:[]},tokens:[],templates:[],notes:[],combat:{active:false,order:[],index:0,round:1}};
   for (let y=7;y<18;y++) for (let x=0;x<14;x++) scene.fog.revealed.push(y*32+x);
   scene.tokens = [
@@ -594,6 +597,12 @@ export function applyCommand(room,actor,command,runtime={}) {
     }
     case 'fog.set': scene.fog.enabled=flag(command.enabled); break;
     case 'fog.reveal-map': scene.revealMap=flag(command.enabled); break;
+    case 'fog.remember-terrain':
+      if(Object.keys(command).some(key=>!['type','enabled','requestId'].includes(key)))throw new RoomError('Remember terrain accepts only its enabled setting.');
+      scene.rememberTerrain=flag(command.enabled);break;
+    case 'fog.reset-exploration':
+      if(Object.keys(command).some(key=>!['type','requestId'].includes(key)))throw new RoomError('Clear exploration accepts no additional settings.');
+      scene.explorationId=uid();break;
     case 'fog.paint': {
       if (!Array.isArray(command.cells) || command.cells.length>LIMITS.cells) throw new RoomError('Invalid fog brush stroke.');
       const reveal=flag(command.reveal), cells=new Set(scene.fog.revealed);
@@ -652,7 +661,7 @@ export function importedScene(raw) {
     showGrid:flag(raw.showGrid),gridOpacity:numeric(raw.gridOpacity ?? .6,.2,.9,'Grid contrast'),
     distancePerSquare:numeric(raw.distancePerSquare ?? 5,.01,10000,'Distance per square'),
     distanceUnit:raw.distanceUnit==='m'?'m':'ft',mapAsset:'sample',fog:{enabled:flag(raw.fog.enabled),revealed:[]},tokens:[],
-    templates:[],notes:[],walls:[],spatialRevision:0,lights:raw.lights,ambient:raw.ambient,revealMap:raw.revealMap,combat:{active:false,order:[],index:0,round:1}};
+    templates:[],notes:[],walls:[],spatialRevision:0,lights:raw.lights,ambient:raw.ambient,revealMap:raw.revealMap,rememberTerrain:raw.rememberTerrain,explorationId:uid(),combat:{active:false,order:[],index:0,round:1}};
   if (cellCount(scene)>LIMITS.cells || raw.tokens.length>LIMITS.tokens || !Array.isArray(raw.fog.revealed) || raw.fog.revealed.length>LIMITS.cells) {
     throw new RoomError('The imported scene exceeds the table limits.');
   }

@@ -196,6 +196,25 @@ layer. Walls and lighting still determine what each player sees. A player withou
 a token providing sight gets an assignment hint. The GM can assign a token using
 **Controlled by**.
 
+**Remember explored terrain** starts on. A player sees the current view in
+colour, previous terrain dimmed and unexplored areas in black. On longer
+moves, the browser also samples ground along the approved path where the
+token has continuous sight or carries a light it can see by. It narrows this
+trail near walls and skips teleports. Only the base
+map is remembered. Creatures, doors, spell areas and traps still require
+current sight. Manual fog covers remembered areas too. Removing the fog
+restores the player's previous exploration. Temporary whole-map reveals,
+saved-table previews and the GM overview do not teach exploration.
+
+Exploration belongs to each player on this browser. The browser keeps up to
+eight recent masks, each at most 512 pixels on its longest side and 32 KiB of
+packed visibility data. It works in memory if browser storage is unavailable.
+Exploration does not sync across devices or travel with a campaign backup.
+The GM can pause remembering to show only current sight, then turn it back on
+to resume. **Clear exploration** starts fresh for everyone on this map.
+Players immediately remember their current view again if remembering is on.
+Uploading a replacement map or restoring a backup also starts fresh.
+
 For a map overview, turn on **Reveal whole map to everyone**. Everyone can see
 the terrain, even without a token. Creatures, traps and private stats keep their
 usual visibility rules. Walls and manual fog still restrict movement. Turn the

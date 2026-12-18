@@ -15,7 +15,7 @@ class TabletopBuildTests(unittest.TestCase):
             self.assertTrue((output / "tabletop/index.html").is_file())
             self.assertTrue((output / "tabletop/app.mjs").is_file())
             for name in ("spatial-geometry.mjs", "route-preview.mjs", "spatial-sources.mjs", "spatial-visibility.mjs",
-                         "light-tools.mjs", "vision-layer.mjs", "wall-tools.mjs", "map-lights.mjs", "route-planner.mjs"):
+                         "light-tools.mjs", "vision-layer.mjs", "exploration.mjs", "wall-tools.mjs", "map-lights.mjs", "route-planner.mjs"):
                 self.assertEqual((output / "tabletop" / name).read_bytes(),
                                  (Path(__file__).resolve().parents[1] / "tabletop/web" / name).read_bytes(),
                                  "Map tools must be published from the canonical browser sources")

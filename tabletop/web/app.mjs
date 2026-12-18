@@ -68,7 +68,7 @@ function status(state) {
   $('game-status-dot').className='status-dot '+(connected?'ready':'offline');
   $('connection-overlay').hidden=connected;
   $('connection-overlay').textContent=state==='blocked'?'Access could not be verified. Return to your tables and rejoin.':state==='connecting'?'Connecting to the table…':'Connection lost. Reconnecting…';
-  for(const id of ['add-token','mobile-add-token','apply-grid','reveal-all','conceal-all','start-combat','next-turn','end-combat','delete-token'])$(id).disabled=!connected;
+  for(const id of ['add-token','mobile-add-token','apply-grid','reveal-all','conceal-all','remember-terrain','clear-exploration','start-combat','next-turn','end-combat','delete-token'])$(id).disabled=!connected;
   $('token-fields').disabled=!connected || !(view?.self.role==='dm' || view?.scene.tokens.find(token=>token.id===selected)?.ownerId===view?.self.id);
   tokenTools?.setConnected(connected);
   slates?.render(connected);
@@ -133,10 +133,11 @@ function receive(next,presence) {
   for(const el of document.querySelectorAll('[data-dm]'))el.hidden=next.self.role!=='dm';
   $('invite-open').hidden=next.self.role!=='dm';
   $('party-tip').textContent=next.self.role==='dm'?'Drag any token. Use the eye brushes to reveal or conceal areas.':'Drag your own tokens inside revealed areas. Your DM controls the scene.';
-  $('board-hint').textContent=next.scene.revealMap?'Whole map revealed · creature sight and movement restrictions still apply':next.self.role==='dm'?'Select or drag a token':!next.scene.tokens.some(token=>token.ownerId===next.self.id && !token.hidden)?'Ask the GM to assign you a token to see the map.':!next.scene.vision?.observers.length && !next.scene.vision?.senses.length?'Your token has no current terrain vision. Check its conditions and senses.':'Drag your character to move';
+  $('board-hint').textContent=next.scene.revealMap?'Whole map revealed · creature sight and movement restrictions still apply':next.self.role==='dm'?'Select or drag a token':!next.scene.tokens.some(token=>token.ownerId===next.self.id && !token.hidden)?'Ask the GM to assign you a token to see the map.':!next.scene.vision?.observers.length && !next.scene.vision?.senses.length?'Your token has no current terrain vision. Check its conditions and senses.':next.scene.rememberTerrain!==false?'Drag your character to move · Dim areas are explored. Unseen areas stay black.':'Drag your character to move';
   if(document.activeElement!==$('grid-size'))$('grid-size').value=next.scene.gridSize;
   $('show-grid').checked=next.scene.showGrid;$('fog-enabled').checked=next.scene.fog.enabled;
   $('reveal-map').checked=next.scene.revealMap===true;
+  $('remember-terrain').checked=next.scene.rememberTerrain!==false;
   renderTokens();renderPlayers();renderInspector();renderCombat();renderLog();loadMap();tokenTools.render();
   slates.render(connected);
   if(client.key)remember();
@@ -398,6 +399,8 @@ $('apply-grid').onclick=()=>command({type:'scene.grid',gridSize:Number($('grid-s
 $('show-grid').onchange=()=>command({type:'scene.grid',showGrid:$('show-grid').checked});
 $('fog-enabled').onchange=()=>command({type:'fog.set',enabled:$('fog-enabled').checked});
 $('reveal-map').onchange=()=>command({type:'fog.reveal-map',enabled:$('reveal-map').checked});
+$('remember-terrain').onchange=()=>command({type:'fog.remember-terrain',enabled:$('remember-terrain').checked});
+$('clear-exploration').onclick=()=>{if(confirm('Reset explored terrain for everyone on this map? Current sight and manual fog stay unchanged.'))command({type:'fog.reset-exploration'});};
 $('reveal-all').onclick=()=>command({type:'fog.all',reveal:true});$('conceal-all').onclick=()=>command({type:'fog.all',reveal:false});
 $('start-combat').onclick=()=>command({type:'combat.start'});$('next-turn').onclick=()=>command({type:'combat.next'});$('end-combat').onclick=()=>command({type:'combat.end'});
 $('dice-form').onsubmit=event=>{event.preventDefault();command({type:'dice.roll',formula:$('dice-formula').value});};

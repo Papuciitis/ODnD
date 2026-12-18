@@ -245,5 +245,11 @@
 .precise-coordinates>summary{cursor:pointer;padding:7px 0;color:var(--forest);font-size:14px}
 .board-panel:has(.map-edit-strip:not([hidden])) :is(.board-hint,.measure-options){display:none}
 .board-panel .board-hint{white-space:normal;max-width:38ch;text-shadow:0 1px 5px #000}
+@media(min-width:1101px){
+  .board-panel .board-caption{max-width:calc(32% - 32px)}
+  .board-caption div{min-width:0}
+  .board-caption strong,.board-caption div>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .board-panel .board-hint{width:36%}
+}
 @media(max-width:700px){.board-panel .board-toolbar{max-width:calc(100% - 8px);gap:0}.board-panel .tool{padding:3px}.map-edit-strip{bottom:59px}}
 @media(max-width:600px){.route-strip{bottom:70px;flex-wrap:wrap;width:max-content}.route-strip>span{flex-basis:100%}.wall-controls .button-row{flex-wrap:wrap}}

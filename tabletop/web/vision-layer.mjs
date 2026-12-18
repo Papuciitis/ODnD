@@ -1,5 +1,6 @@
 import {createSpatialIndex} from './spatial-geometry.mjs';
 import {castVisibility} from './spatial-visibility.mjs';
+import {Exploration,exploredSteps,paintSteps} from './exploration.mjs';
 
 const MAX_SIDE=512,MAX_CASTS=256,MAX_POLYGON_BYTES=8*1024*1024,MAX_BYTES=16*1024*1024;
 const canonical=rows=>[...new Map(rows.map(row=>[JSON.stringify(row),row]))].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([,row])=>row);
@@ -20,6 +21,8 @@ function snapshot(view){
     identity:[view?.id,view?.self?.id,view?.self?.role],mapAsset:typeof scene.mapAsset==='string'?scene.mapAsset:null,
     spatialRevision:scene.spatialRevision,gridSize,overview:view?.self?.role==='dm',revealMap:scene.revealMap===true};
   if(!Number.isFinite(width) || !Number.isFinite(height) || width<=0 || height<=0 || !Number.isFinite(Math.hypot(width,height)) || !Number.isFinite(gridSize) || gridSize<=0){model.dark=true;return model;}
+  model.explorationId=scene.explorationId;
+  model.remember=scene.rememberTerrain===true && view?.self?.role==='player' && !!scene.tokens?.some(t=>t.ownerId===view.self.id && !t.hidden);
   try {
     if(!Array.isArray(scene.walls ?? []) || (scene.walls?.length || 0)>512)throw new Error('Invalid walls.');
     model.walls=canonical((scene.walls || []).map(({id,a,b})=>({id,a:{x:a.x,y:a.y},b:{x:b.x,y:b.y}})));
@@ -55,8 +58,9 @@ function polygon(ctx,points){ctx.beginPath();path(ctx,points);ctx.fill();}
 
 /** A visual approximation only. Entity visibility is authorized by the server. */
 export class VisionLayer {
-  constructor({createCanvas=defaultCanvas,onReady,schedule=callback=>globalThis.queueMicrotask(callback)}={}){
+  constructor({createCanvas=defaultCanvas,onReady,schedule=callback=>globalThis.queueMicrotask(callback),interactive=true}={}){
     Object.assign(this,{createCanvas,onReady,schedule});this.counts={geometryBuilds:0,maskBuilds:0,castBuilds:0,castHits:0,evictions:0,errors:0,maxRays:0};this.surfaces=[];this.casts=new Map();this.polygonBytes=0;this.epoch=0;
+    this.interactive=interactive;this.counts.explorationUpdates=0;this.counts.explorationSaves=0;
   }
   setScope(scope){
     if(this.destroyed)return;
@@ -64,36 +68,39 @@ export class VisionLayer {
     const valid=parts.every(value=>value==null || typeof value==='string' && value.length<=16384 || typeof value==='number' && Number.isFinite(value));
     const key=valid?JSON.stringify(parts):'!invalid-scope';
     if(this.scope===key)return;
+    this.viewer=valid?parts.slice(0,3):null;
     this.scope=key;this.scopeInvalid=!valid;this.epoch++;this.pending=null;this.job=null;this.requestedKey=null;this.model=null;this.current=null;this.release();
   }
-  update(view){
+  update(view,oldScene){
     if(this.destroyed)return;
     let model=snapshot(view),key=JSON.stringify([this.scope,model]);
     // Keep an oversized malformed payload out of all retained composite/geometry keys.
     if(this.scopeInvalid || key.length*2>MAX_BYTES/16){model={width:model.width,height:model.height,dark:true};key=JSON.stringify([this.scope,model]);}
     if(this.requestedKey===key)return;
-    this.requestedKey=key;this.model=model;this.current=null;this.pending={model,key,epoch:this.epoch};
+    const steps=this.interactive && !model.revealMap?exploredSteps(view?.scene,oldScene,model,this.model):[];
+    this.requestedKey=key;this.model=model;this.current=null;this.pending={model,key,steps,epoch:this.epoch};
     if(this.job)return;
     const job={};this.job=job;this.schedule(()=>{
       if(this.destroyed || this.job!==job)return;
       this.job=null;const request=this.pending;this.pending=null;if(!request)return;
       let result;
-      try{result=this.build(request.model);}catch{this.counts.errors++;result={...request.model,dark:true};}
+      try{result=this.build(request.model,request.steps);}catch{this.counts.errors++;result={...request.model,dark:true};}
       if(this.destroyed || request.epoch!==this.epoch || request.key!==this.requestedKey)return;
       this.current=result;this.counts.maskBuilds++;this.onReady?.();
     });
   }
   release(){
+    this.explored?.flush();this.explored=null;this.exploredKey=null;this.terrainImage=null;
     this.index=null;this.geometryKey=null;this.casts.clear();this.polygonBytes=0;
     for(const canvas of this.surfaces){canvas.width=0;canvas.height=0;}this.surfaces=[];
   }
   surface(slot,width,height){
     const canvas=this.surfaces[slot] ||= this.createCanvas(width,height);
     if(canvas.width!==width)canvas.width=width;if(canvas.height!==height)canvas.height=height;
-    const ctx=canvas.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,width,height);
+    const ctx=canvas.getContext('2d',slot===3?{willReadFrequently:true}:undefined);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,width,height);
     return {canvas,ctx};
   }
-  build(model){
+  build(model,steps=[]){
     if(model.overview)return {overview:true};
     if(model.dark)return model;
     if(model.revealMap)return {revealed:true};
@@ -101,6 +108,18 @@ export class VisionLayer {
     const geometryKey=JSON.stringify([width,height,model.mapAsset,model.spatialRevision,model.walls]);
     if(geometryKey!==this.geometryKey){this.index=createSpatialIndex({walls:model.walls,bounds:model,revision:model.spatialRevision});this.geometryKey=geometryKey;this.casts.clear();this.polygonBytes=0;this.counts.geometryBuilds++;}
     const visible=this.surface(0,pixels.width,pixels.height),scratch=this.surface(1,pixels.width,pixels.height),dark=this.surface(2,pixels.width,pixels.height);
+    const [server,room,actor]=this.viewer || [];
+    const remember=this.interactive && model.remember && !!server && room===model.identity[0] && actor===model.identity[1] &&
+      [room,actor,model.mapAsset,model.explorationId].every(value=>typeof value==='string' && value.length>0 && value.length<=128);
+    if(remember){
+      const key=JSON.stringify([server,room,actor,model.mapAsset,width,height,model.explorationId]);
+      if(this.exploredKey!==key){
+        this.explored?.flush();
+        const memory=this.surface(3,pixels.width,pixels.height);
+        this.explored=new Exploration(memory.canvas,key,()=>this.counts.explorationSaves++);
+        this.exploredKey=key;this.terrainImage=null;
+      }
+    }
     visible.ctx.scale(pixels.width/width,pixels.height/height);
     const cast=origin=>this.cast(origin,model);
     for(const origin of model.observers)polygon(visible.ctx,cast(origin));
@@ -125,8 +144,40 @@ export class VisionLayer {
       for(const cell of model.fog.revealed)scratch.ctx.fillRect(cell%columns*model.gridSize,Math.floor(cell/columns)*model.gridSize,model.gridSize,model.gridSize);
       visible.ctx.setTransform(1,0,0,1,0,0);visible.ctx.globalCompositeOperation='destination-in';visible.ctx.drawImage(scratch.canvas,0,0);
     }
+    if(remember){
+      if(steps.length){
+        // Borrow the unused dark-mask surface before composing the live view.
+        dark.ctx.save();dark.ctx.scale(pixels.width/width,pixels.height/height);
+        paintSteps(dark.ctx,steps,this.index);dark.ctx.restore();
+        if(model.fog.enabled){
+          dark.ctx.globalCompositeOperation='destination-in';dark.ctx.drawImage(scratch.canvas,0,0);
+          dark.ctx.globalCompositeOperation='source-over';
+        }
+        this.explored.include(dark.canvas);
+      }
+      this.explored.include(visible.canvas);
+      this.counts.explorationUpdates++;
+    }
     dark.ctx.fillRect(0,0,pixels.width,pixels.height);dark.ctx.globalCompositeOperation='destination-out';dark.ctx.drawImage(visible.canvas,0,0);
-    return {canvas:dark.canvas,width,height};
+    return {canvas:dark.canvas,width,height,remember};
+  }
+  applyExploration(image){
+    // Sample the original map once per image. Never capture the board, which
+    // contains current doors, creatures, areas, markers and other live data.
+    const [visible,fog,mask,known]=this.surfaces,{width,height}=mask;
+    if(this.terrainImage!==image){
+      const {ctx}=this.surface(4,width,height);
+      ctx.fillStyle='#101a22';ctx.fillRect(0,0,width,height);
+      ctx.globalAlpha=.32;ctx.drawImage(image,0,0,width,height);
+      this.terrainImage=image;
+    }
+    const ctx=mask.getContext('2d');
+    ctx.globalCompositeOperation='copy';ctx.drawImage(this.surfaces[4],0,0);
+    ctx.globalCompositeOperation='destination-in';ctx.drawImage(known,0,0);
+    if(this.model.fog.enabled)ctx.drawImage(fog,0,0);
+    ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#000';ctx.fillRect(0,0,width,height);
+    ctx.globalCompositeOperation='destination-out';ctx.drawImage(visible,0,0);
+    this.current.image=image;
   }
   cast(origin,model){
     const key=JSON.stringify([origin.x,origin.y,origin.radius]),cached=this.casts.get(key);
@@ -141,17 +192,19 @@ export class VisionLayer {
     }
     return points;
   }
-  draw(ctx,camera){
+  draw(ctx,camera,image){
     if(this.destroyed || !this.model || this.model.overview)return false;
     const {width,height}=this.model,{x,y,z}=camera || {};
     if(![x,y,z].every(Number.isFinite) || z<=0)return false;
     if(this.model.revealMap && !this.model.dark)return true;
+    if(this.current?.remember && image?.complete && image.naturalWidth && this.current.image!==image)this.applyExploration(image);
     ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
     if(this.current?.canvas)ctx.drawImage(this.current.canvas,x,y,width*z,height*z);
     else {ctx.fillStyle='#000';ctx.fillRect(x,y,width*z,height*z);}
     ctx.restore();return true;
   }
-  destroy(){this.destroyed=true;this.epoch++;this.job=null;this.pending=null;this.current=null;this.model=null;this.requestedKey=null;this.scope=null;this.release();}
+  flushExploration(){this.explored?.flush();}
+  destroy(){this.destroyed=true;this.epoch++;this.job=null;this.pending=null;this.current=null;this.model=null;this.requestedKey=null;this.scope=null;this.viewer=null;this.release();}
   canvasBytes(){return this.surfaces.reduce((sum,canvas)=>sum+canvas.width*canvas.height*4,0);}
   keyBytes(){return ((this.geometryKey?.length || 0)+(this.requestedKey?.length || 0)+(this.scope?.length || 0))*2;}
   stats(){

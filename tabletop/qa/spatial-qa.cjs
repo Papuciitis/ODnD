@@ -419,6 +419,77 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       await player.context.close();await dm.context.close();
     });
 
+    await family('Player terrain memory stays dim, private and durable without learning from camera frames or whole-map reveal',async()=>{
+      const room=await create('Spatial player exploration memory');
+      await command(room,room.key,{type:'scene.ambient',ambient:'darkness'});
+      const token=(await state(room)).scene.tokens.find(row=>row.id===room.tokenId);
+      await command(room,room.playerKey,{type:'token.update',id:room.tokenId,expectedSpatialProfileRevision:token.spatialProfileRevision,
+        spatialProfile:{normalVision:false,automaticSenses:[{kind:'darkvision',range:{mode:'feet',feet:10}}]}});
+      const added=await command(room,room.key,{type:'token.add',token:{name:'Formerly seen exploration target',kind:'monster',x:175,y:325}});
+      const targetId=added.scene.tokens.find(row=>row.name==='Formerly seen exploration target').id;
+      const dm=await pageFor(room),player=await pageFor(room,room.playerKey,'player'),sent=captureCommands(player.page);
+      // Above the selected token's nameplate, still inside row five.
+      const rememberedPoint={x:125,y:258},unvisitedPoint={x:725,y:125};
+      const assertDim=(pixel,message)=>{
+        const brightness=pixel.slice(0,3).reduce((sum,value)=>sum+value,0),live=blue.slice(0,3).reduce((sum,value)=>sum+value,0);
+        assert(pixel[3]===255 && brightness>0 && brightness<live,message+': '+JSON.stringify(pixel));
+      };
+      const memoryStats=page=>page.evaluate(()=>{const stats=globalThis.qaMainBoard.visionLayer.stats();return {updates:stats.explorationUpdates,saves:stats.explorationSaves,bytes:stats.bytes,maxBytes:stats.maxBytes};});
+      const initial=await memoryStats(player.page);
+      assert(Number.isSafeInteger(initial.updates) && Number.isSafeInteger(initial.saves),'The actual renderer must expose exploration update/save counters.');
+      assert(initial.bytes<=initial.maxBytes,'Exploration payloads stay inside the renderer memory budget.');
+      assert.deepEqual(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),blue,'The first terrain sample is currently visible inside the explicit short sense.');
+      assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),[0,0,0,255]);
+      assert(await player.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId));
+      await select(player.page,room.tokenId);await drag(player.page,{x:125,y:325},{x:425,y:325});
+      await player.page.waitForFunction(id=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.id===id)?.x===425,room.tokenId);await motionSettled(player.page);
+      assertDim(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),'Previously seen terrain must be dim rather than black or live blue');
+      assertDim(await canvasPixel(player.page,275,325),'Approved movement leaves a dim trail between disjoint sight circles');
+      assert.deepEqual(await canvasPixel(player.page,425,258),blue,'The current finite sense still shows live terrain.');
+      assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),[0,0,0,255]);
+      assert(!await player.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId),'Terrain memory must not preserve a formerly visible entity.');
+      // Wait for the throttled save to finish and counters to remain idle for
+      // longer than its 1.5-second interval, instead of racing a pending save.
+      await player.page.waitForFunction(()=>{
+        const stats=globalThis.qaMainBoard.visionLayer.stats(),key=JSON.stringify([stats.explorationUpdates,stats.explorationSaves]);
+        if(globalThis.qaExplorationIdle?.key!==key)globalThis.qaExplorationIdle={key,at:performance.now()};
+        return stats.explorationSaves>=1 && performance.now()-globalThis.qaExplorationIdle.at>=1800;
+      });
+      const idle=await memoryStats(player.page),moveCount=sent.filter(row=>row.type==='token.move').length;
+      await drag(player.page,{x:325,y:525},{x:300,y:500});
+      await player.page.evaluate(async()=>{for(let frame=0;frame<120;frame++){globalThis.qaMainBoard.requestDraw();await new Promise(resolve=>requestAnimationFrame(resolve));}});
+      const afterCamera=await memoryStats(player.page);assert.equal(afterCamera.updates,idle.updates);assert.equal(afterCamera.saves,idle.saves);
+      assert(afterCamera.bytes<=afterCamera.maxBytes);assert.equal(sent.filter(row=>row.type==='token.move').length,moveCount,'Panning empty terrain only moves the camera.');
+      await player.page.reload();await player.page.locator('#game-status').filter({hasText:'Local preview connected'}).waitFor();
+      await player.page.waitForFunction(()=>globalThis.qaMainBoard?.visionLayer.current && globalThis.qaMainBoard.image?.complete);
+      assertDim(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),'The same player/device must retain remembered terrain after a real browser reload');
+      assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),[0,0,0,255]);
+      assert(!await player.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId));
+      await command(room,room.key,{type:'fog.set',enabled:true});await command(room,room.key,{type:'fog.all',reveal:true});
+      const cell=5*16+2,concealed=await command(room,room.key,{type:'fog.paint',cells:[cell],reveal:false});await settled(player.page,concealed.revision);
+      assert.deepEqual(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),[0,0,0,255],'Manual fog must hide even remembered terrain.');
+      const revealed=await command(room,room.key,{type:'fog.paint',cells:[cell],reveal:true});await settled(player.page,revealed.revision);
+      assertDim(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),'Removing manual concealment restores memory without granting current sight');
+      assert(await player.page.evaluate(()=>document.querySelector('.board-caption').getBoundingClientRect().right<=document.querySelector('#board-hint').getBoundingClientRect().left),'The long map name must not overlap the exploration hint.');
+      await player.page.screenshot({path:path.join(output,'exploration-memory-player.png')});
+      await panel(dm.page,'scene');
+      const confirmation=dm.page.waitForEvent('dialog'),clearing=dm.page.locator('#clear-exploration').click();
+      const dialog=await confirmation;assert.equal(dialog.type(),'confirm');await dialog.accept();await clearing;
+      await player.page.waitForFunction(point=>{
+        const board=globalThis.qaMainBoard,canvas=board.canvas,ratio=canvas.width/canvas.clientWidth;
+        const pixel=canvas.getContext('2d').getImageData(Math.round((board.camera.x+point.x*board.camera.z)*ratio),Math.round((board.camera.y+point.y*board.camera.z)*ratio),1,1).data;
+        return pixel[0]===0 && pixel[1]===0 && pixel[2]===0 && pixel[3]===255;
+      },rememberedPoint);
+      assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),[0,0,0,255]);
+      await dm.page.locator('#reveal-map').check();await player.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.revealMap===true);await settled(player.page,(await state(room)).revision);
+      assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),blue);
+      assert(!await player.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId),'Whole-map reveal still cannot restore an unseen entity.');
+      await dm.page.locator('#reveal-map').uncheck();await player.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.revealMap===false);await settled(player.page,(await state(room)).revision);
+      assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),[0,0,0,255],'Whole-map display must not teach unvisited terrain to exploration memory.');
+      assert.deepEqual(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),[0,0,0,255],'The GM clear remains effective after whole-map display.');
+      await player.context.close();await dm.context.close();
+    });
+
     await family('Native GM ambient, precise light controls, map placement/radius/move and Escape',async()=>{
       const room=await create('Spatial scene lighting'),{page,context}=await pageFor(room),sent=captureCommands(page);
       await panel(page,'scene');await details(page,'#scene-light-controls');

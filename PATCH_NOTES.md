@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-18 - Explored terrain
+
+- Previously seen terrain stays dim after you move away. Unexplored areas stay black. Creatures and hazards still follow current visibility.
+- The GM can pause or reset exploration in **Scene → Map & visibility**. Each player's browser remembers the terrain locally.
+
 ## 2026-12-18 - Doors and light controls
 
 - Tap a wall with **Cut door**, then click its icon to close or reopen the passage. Routes, sight and light update together. Use **Place door in gap** for older openings.

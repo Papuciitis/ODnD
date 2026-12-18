@@ -1,0 +1,123 @@
+// Only the lit, fog-clipped silhouette is stored. One bit per mask pixel
+// keeps a 512 × 512 map at 32 KiB before base64, independent of movement count.
+const prefix='vara.tabletop.explored.v1:',recent=prefix+'recent',limit=8;
+const maskLength=canvas=>Math.ceil(canvas.width*canvas.height/8);
+
+const same=(a,b)=>a && b && a.x===b.x && a.y===b.y;
+function radiusAt(model,point,other,end){
+  const radius=rows=>rows.find(p=>same(p,point))?.radius || 0;
+  let r=radius(model.senses);
+  if(radius(model.observers)){
+    if(model.ambient==='daylight')r=Math.max(r,radius(model.observers));
+    else for(const light of model.lights){
+      if(same(light,point) && other.lights.some(p=>p.id===light.id && same(p,end)))r=Math.max(r,light.radius);
+    }
+  }
+  return r;
+}
+
+// For long moves, remember ground along the accepted legs. Only continuous
+// personal sight or a light following this token can contribute. Never use a
+// drag, an animation frame, a teleport or a persisted route replayed at login.
+export function exploredSteps(scene,old,model,previous){
+  if(!old || !model.remember || !previous?.remember || previous.revealMap || previous.dark ||
+     previous.explorationId!==model.explorationId || previous.mapAsset!==model.mapAsset ||
+     previous.spatialRevision!==model.spatialRevision || previous.ambient!==model.ambient ||
+     previous.identity.some((part,i)=>part!==model.identity[i]))return [];
+  const steps=[];
+  for(const token of scene.tokens){
+    const motion=token.motion,points=motion?.points;
+    if(token.hidden || token.ownerId!==model.identity[1] || !motion?.id || !(motion.duration>0) ||
+       !Array.isArray(points) || points.length<2 || points.length>64 || !same(points.at(-1),token))continue;
+    const prior=old.tokens.find(t=>t.id===token.id && t.ownerId===token.ownerId && !t.hidden);
+    if(!same(points[0],prior) || prior.motion?.id===motion.id || same(prior,token))continue;
+    const radius=Math.min(model.gridSize*2,radiusAt(previous,prior,model,token),radiusAt(model,token,previous,prior));
+    if(!radius || points.some(p=>!Number.isFinite(p?.x) || !Number.isFinite(p.y) || p.x<0 || p.y<0 || p.x>model.width || p.y>model.height))continue;
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],dx=points[i].x-a.x,dy=points[i].y-a.y;
+      const count=Math.ceil(Math.hypot(dx,dy)/Math.max(1,radius/3));
+      for(let j=1;j<=count;j++){
+        if(j===count && i===points.length-1)break;
+        steps.push({x:a.x+dx*j/count,y:a.y+dy*j/count,radius});
+        if(steps.length===48)return steps;
+      }
+    }
+  }
+  return steps;
+}
+
+// Shrink each sample to the nearest wall. This conservative approximation
+// avoids any additional visibility casts and never marks through a barrier.
+export function paintSteps(ctx,steps,index){
+  ctx.beginPath();
+  for(const {x,y,radius} of steps){
+    let r=radius;
+    for(const {a,b} of index.query({minX:x-r,minY:y-r,maxX:x+r,maxY:y+r})){
+      const dx=b.x-a.x,dy=b.y-a.y;
+      const t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy)));
+      r=Math.min(r,Math.hypot(x-a.x-t*dx,y-a.y-t*dy));
+    }
+    if(r>0){ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2);}
+  }
+  ctx.fill();
+}
+function decode(storage,key,length){
+  const text=storage.getItem(key);
+  if(!text || text.length!==Math.ceil(length/3)*4)return '';
+  try{const packed=atob(text);return packed.length===length?packed:'';}catch{return '';}
+}
+
+export class Exploration {
+  constructor(canvas,key,onSave,storage){
+    this.canvas=canvas;this.key=prefix+key;this.onSave=onSave;
+    try{
+      this.storage=storage ?? globalThis.localStorage;
+      if(!this.storage)return;
+      const packed=decode(this.storage,this.key,maskLength(canvas));
+      if(!packed)return;
+      const ctx=canvas.getContext('2d'),image=ctx.createImageData(canvas.width,canvas.height);
+      for(let pixel=0;pixel<canvas.width*canvas.height;pixel++){
+        if(packed.charCodeAt(pixel>>3)&(1<<(pixel&7)))image.data[4*pixel+3]=255;
+      }
+      ctx.putImageData(image,0,0);
+    }catch{this.storage=null;}
+  }
+  include(visible){
+    this.canvas.getContext('2d').drawImage(visible,0,0);
+    if(!this.storage || this.timer!=null)return;
+    this.timer=setTimeout(()=>{
+      if(globalThis.requestIdleCallback)this.idle=globalThis.requestIdleCallback(()=>this.flush(),{timeout:2000});
+      else this.flush();
+    },1500);
+  }
+  flush(){
+    if(this.timer==null)return;
+    clearTimeout(this.timer);this.timer=null;
+    if(this.idle!=null){globalThis.cancelIdleCallback?.(this.idle);this.idle=null;}
+    try{
+      const {storage,key,canvas}=this,length=maskLength(canvas);
+      // Merge another tab's progress outside the animation loop.
+      const old=decode(storage,key,length);
+      const data=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+      let packed='',changed=false;
+      for(let i=0;i<length;i++){
+        const previous=old.charCodeAt(i) || 0;
+        let bits=previous;
+        for(let bit=0;bit<8;bit++)if(data[(i*8+bit)*4+3]>=128)bits|=1<<bit;
+        if(bits!==previous)changed=true;
+        packed+=String.fromCharCode(bits);
+      }
+      if(!changed)return;
+      let keys;
+      try{keys=JSON.parse(storage.getItem(recent));}catch{}
+      const others=Array.isArray(keys)?keys.filter(k=>typeof k==='string' && k.startsWith(prefix+'[') && k!==key):[];
+      storage.setItem(key,btoa(packed));
+      storage.setItem(recent,JSON.stringify([key,...others.slice(0,limit-1)]));
+      for(const stale of others.slice(limit-1))storage.removeItem(stale);
+      this.onSave();
+    }catch{
+      // Blocked or full browser storage must not interrupt the live map.
+      this.storage=null;
+    }
+  }
+}

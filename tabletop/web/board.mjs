@@ -19,7 +19,7 @@ export class MapBoard {
     this.conditionNodes=new Map();this.travelNodes=new Map();this.pingNodes=new Map();this.tagNodes=new Map();this.animations=new Map();
     this.doorNodes=new Map();
     this.interactive=interactive;this.destroyed=false;
-    this.visionLayer=new VisionLayer({onReady:()=>this.requestDraw()});
+    this.visionLayer=new VisionLayer({interactive,onReady:()=>this.requestDraw()});
     const styles=canvas.ownerDocument?.defaultView?.getComputedStyle?.(canvas);
     this.fontFamily=styles?.fontFamily || 'system-ui, sans-serif';
     this.fonts=canvas.ownerDocument?.fonts;
@@ -31,6 +31,8 @@ export class MapBoard {
       this.conditionHost.setAttribute('aria-label','Map markers');canvas.parentElement.append(this.conditionHost);
     }
     if(!interactive)return;
+    this.flushExploration=()=>this.visionLayer.flushExploration();
+    this.canvas.ownerDocument?.defaultView?.addEventListener?.('pagehide',this.flushExploration);
     this.lightRange=20;this.lightOverlay=new LightOverlay();
     this.wallTools=new WallTools({command:onWallCommand,onPreview:preview=>{this.wallPreview=preview;this.requestDraw();},onChange:state=>this.onWallChange?.(state)});
     this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas);
@@ -169,6 +171,7 @@ export class MapBoard {
     if(this.frame)cancelAnimationFrame(this.frame);this.frame=null;
     clearTimeout(this.longPress);this.animations.clear();
     this.wallTools?.destroy();
+    if(this.flushExploration)this.canvas.ownerDocument?.defaultView?.removeEventListener?.('pagehide',this.flushExploration);
     this.visionLayer.destroy();
     this.clearDoors();
     this.clearPartyMarkers();
@@ -217,7 +220,7 @@ export class MapBoard {
     this.view=view;
     if(this.tool==='lights' && (changedSession || view.self.role!=='dm' || old?.mapAsset!==view.scene.mapAsset || old?.spatialRevision!==view.scene.spatialRevision))this.tool='select';
     this.lightOverlay?.update(view);
-    this.visionLayer.update(view);
+    this.visionLayer.update(view,changedSession?null:old);
     const draftedToken=view.scene.tokens.find(token=>token.id===this.routeDraft?.id);
     if(this.routeDraft && (!draftedToken || this.routeKey(draftedToken)!==this.routeDraft.key || !this.canMove(draftedToken)))this.cancelRoute();
     else if(this.routeDraft)this.routeChanged();
@@ -447,7 +450,7 @@ export class MapBoard {
       for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(!revealed.has(y*cols+x))ctx.fillRect(x*s.gridSize,y*s.gridSize,s.gridSize+.5,s.gridSize+.5);ctx.restore();}
     ctx.strokeStyle='#8e977450';ctx.lineWidth=2/c.z;ctx.strokeRect(0,0,s.width,s.height);
     ctx.restore();
-    if(!this.visionLayer.draw(ctx,c) && !dm){ctx.fillStyle='#000';ctx.fillRect(c.x,c.y,s.width*c.z,s.height*c.z);}
+    if(!this.visionLayer.draw(ctx,c,this.image) && !dm){ctx.fillStyle='#000';ctx.fillRect(c.x,c.y,s.width*c.z,s.height*c.z);}
     ctx.save();ctx.translate(c.x,c.y);ctx.scale(c.z,c.z);
     this.drawRouteTiles();
     if(dm)this.lightOverlay?.draw(ctx,s,c.z,this.tool==='lights',this.lightPreview);

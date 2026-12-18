@@ -38,6 +38,7 @@ class RasterContext {
   moveTo(x,y){this.paths.push([this.transformPoint(x,y)]);}
   lineTo(x,y){this.paths.at(-1).push(this.transformPoint(x,y));}
   closePath(){}
+  arc(x,y,r,start,end){for(let i=1;i<=32;i++)this.lineTo(x+r*Math.cos(start+(end-start)*i/32),y+r*Math.sin(start+(end-start)*i/32));}
   rect(x,y,w,h){this.moveTo(x,y);this.lineTo(x+w,y);this.lineTo(x+w,y+h);this.lineTo(x,y+h);}
   fill(rule){const paths=this.paths;this.ops.push(['fill',this.globalCompositeOperation,rule]);this.paint((x,y)=>{
     const count=paths.filter(path=>contains(path,x,y)).length;
@@ -71,6 +72,69 @@ function harness({recordOnly=false}={}){
   return {layer,queue,canvases,ready,flush(){while(queue.length)queue.shift()();},paint(camera={x:0,y:0,z:1}){const target=new RasterCanvas(100,100,{recordOnly});layer.draw(target.context,camera);return target;}};
 }
 const near=(actual,want)=>assert.ok(Math.abs(actual-want)<.02,`${actual} should equal ${want}`);
+
+function exploring(){
+  const h=harness(),source=view({walls:[wall],explorationId:'first',rememberTerrain:true,tokens:[{id:'scout',ownerId:'A'}]});
+  const apply=()=>{h.layer.update(source);h.flush();};
+  const move=x=>{source.scene.vision.observers[0].x=x;apply();};
+  return {...h,source,apply,move};
+}
+
+test('only committed sight accumulates across moves and doors, with no camera or unrelated state work',()=>{
+  const h=exploring();h.apply();const explored=h.layer.surfaces[3];
+  assert.ok(explored,'A player has a bounded terrain memory mask');
+  near(explored.alpha(20,50),1);near(explored.alpha(80,50),0);
+  h.move(80);near(explored.alpha(20,50),1);near(explored.alpha(80,50),1);
+  near(h.layer.surfaces[0].alpha(20,50),0);near(h.layer.surfaces[0].alpha(80,50),1);
+  h.source.scene.spatialRevision++;h.apply();near(explored.alpha(20,50),1);
+  const before=h.layer.stats();assert.equal(before.explorationUpdates,3);
+  for(let i=0;i<120;i++){h.source.scene.tokens[0].hp=i;h.apply();h.paint({x:i,y:0,z:1});}
+  assert.deepEqual(h.layer.stats(),before);h.layer.destroy();assert.equal(h.layer.stats().bytes,0);
+});
+
+test('remembered terrain respects square fog, temporary reveal, source removal, opt-out and reset',()=>{
+  const h=exploring(),s=h.source.scene;s.revealMap=true;h.apply();assert.equal(h.layer.stats().explorationUpdates,0);
+  s.revealMap=false;s.fog={enabled:true,revealed:[52]};h.apply();
+  const seen=()=>h.layer.surfaces[3];near(seen().alpha(22,52),1);near(seen().alpha(42,52),0);
+  s.fog.enabled=false;s.rememberTerrain=false;h.move(80);near(seen().alpha(80,50),0);
+  s.rememberTerrain=true;s.tokens=[];h.apply();near(seen().alpha(80,50),0);
+  s.tokens=[{id:'scout',ownerId:'A'}];s.explorationId='next';h.apply();
+  near(seen().alpha(22,52),0);near(seen().alpha(80,50),1);
+  s.mapAsset='other';h.move(20);near(seen().alpha(80,50),0);
+  h.layer.setScope({server:'local',room:'room',actor:'B',generation:2});h.source.self.id='B';s.tokens[0].ownerId='B';
+  h.move(80);near(seen().alpha(20,50),0);h.layer.destroy();
+});
+
+test('long approved movement remembers the path in short sight without leaking through a wall, lighting it or casting new rays',()=>{
+  const h=exploring(),s=h.source.scene;s.walls=[{id:'north',a:{x:0,y:45},b:{x:100,y:45}}];
+  const point=x=>({x,y:50}),at=x=>({...point(x),radius:12});
+  s.vision={ambient:'darkness',observers:[],senses:[at(20)],lights:[]};
+  Object.assign(s.tokens[0],point(20));h.apply();const before=structuredClone(s);
+  Object.assign(s.tokens[0],point(80),{motion:{id:'trip',duration:350,points:[point(20),point(80)]}});
+  s.vision.senses=[at(80)];h.layer.update(h.source,before);h.flush();
+  near(h.layer.surfaces[3].alpha(50,50),1);near(h.layer.surfaces[3].alpha(50,43),0);
+  near(h.layer.surfaces[0].alpha(50,50),0);assert.equal(h.layer.stats().castBuilds,2);
+  s.explorationId='reset';h.layer.update(h.source,before);h.flush();near(h.layer.surfaces[3].alpha(50,50),0);
+  h.layer.destroy();
+});
+
+test('only an eligible moving light teaches the traversed ground and fog remains absolute',()=>{
+  for(const mode of ['carried','unlit','stationary','teleport','concealed']){
+    const h=exploring(),s=h.source.scene;s.walls=[];const point=x=>({x,y:50});
+    const sight=x=>({ambient:'darkness',observers:[{...point(x),radius:150}],senses:[],lights:mode==='unlit'?[]:[{...point(mode==='stationary'?20:x),id:'light',radius:10}]});
+    if(mode==='concealed')s.fog={enabled:true,revealed:[52,58]};
+    Object.assign(s.tokens[0],point(20));s.vision=sight(20);h.apply();const old=structuredClone(s);
+    Object.assign(s.tokens[0],point(80),{motion:{id:'m',duration:mode==='teleport'?0:300,points:[point(20),point(80)]}});
+    s.vision=sight(80);h.layer.update(h.source,old);h.flush();near(h.layer.surfaces[3].alpha(50,50),mode==='carried'?1:0);h.layer.destroy();
+  }
+});
+
+test('large scene exploration stays under the aggregate budget and never runs on a GM board',()=>{
+  const h=harness({recordOnly:true}),s=view({width:4096,height:4096,explorationId:'initial',rememberTerrain:true,tokens:[{ownerId:'A'}]});
+  h.layer.update(s);h.flush();assert.equal(h.layer.stats().explorationUpdates,1);
+  assert.equal(h.layer.surfaces[3].width,512);assert.ok(h.layer.stats().bytes<=16*1024*1024);
+  s.self.role='dm';h.layer.update(s);h.flush();assert.equal(h.layer.stats().explorationUpdates,1);h.layer.destroy();
+});
 
 // Break: storing the native default as an instance method loses its Window/global receiver.
 test('default scheduling preserves the global receiver and late scoped work never publishes',()=>{
