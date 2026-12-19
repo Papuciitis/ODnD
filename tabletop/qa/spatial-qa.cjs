@@ -178,6 +178,58 @@ const clone=value=>JSON.parse(JSON.stringify(value));
     await family('GM atlas, connected room fill, door joins, context traits, cut and undo',()=>
       require('./atlas-flow.cjs')({create,pageFor,state,panel,point,clickMap,drag,output}));
 
+    await family('Overlapping Room strokes, one-step undo and a million-square battlefield',async()=>{
+      const room=await create('Field exercise'),{page,context}=await pageFor(room);
+      const player=await pageFor(room,room.playerKey,'player');
+      await panel(page,'scene');await details(page,'details.wall-controls');
+      await page.locator('#wall-mode').selectOption('room');
+      await drag(page,{x:200,y:100},{x:500,y:300});
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.walls.length===4);
+      await drag(page,{x:300,y:200},{x:500,y:450});
+      await player.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.walls.length===6);
+      const after=(await state(room)).scene;
+      assert.equal(after.walls.length,6);
+      assert(!after.walls.some(w=>w.a.y===200 && w.b.y===200),'No interior seam in the overlapped area.');
+      await page.screenshot({path:path.join(output,'merged-room.png')});
+      await page.getByRole('button',{name:'Undo',exact:true}).click();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.walls.length===4);
+      await page.locator('#wall-mode').selectOption('');
+      await page.getByText('Blank battlefield',{exact:true}).click();
+      await page.locator('#battlefield-size').selectOption('1000');
+      await page.locator('#map-blank').click();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.gridSize===2);
+      await player.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.gridSize===2 && globalThis.qaMainBoard.visionLayer.explored?.canvas.width===1000);
+      assert.equal((await state(room)).scene.width,2000);
+      assert.equal(await page.locator('#map-dimensions').textContent(),'1000 × 1000 squares');
+      const afterId=(await state(room)).scene.explorationId;
+      // One revealed square must survive a lighting mask coarser than the grid.
+      const one=await command(room,room.key,{type:'fog.paint',reveal:true,cells:[162062]});
+      await player.page.waitForFunction(revision=>{
+        const board=globalThis.qaMainBoard;
+        return board.view.revision===revision && !!board.visionLayer.current;
+      },one.revision);
+      const sample=await player.page.evaluate(()=>{
+        const layer=globalThis.qaMainBoard.visionLayer;
+        const output=new OffscreenCanvas(40,20),ctx=output.getContext('2d');
+        ctx.fillStyle='white';ctx.fillRect(0,0,40,20);
+        layer.draw(ctx,{x:-1240,y:-3240,z:10});
+        const known=layer.explored.canvas.getContext('2d').getImageData(62,162,2,1).data;
+        return [ctx.getImageData(10,10,1,1).data[0],ctx.getImageData(30,10,1,1).data[0],known[3],known[7]];
+      });
+      assert.deepEqual(sample,[255,0,255,0],'One clear square, one concealed neighbour in both the current view and terrain memory.');
+      const saved=player.page.waitForResponse(r=>r.url().endsWith('/exploration') && r.request().method()==='POST' && r.request().postDataJSON().explorationId===afterId);
+      await page.locator('#fog-enabled').uncheck();
+      const upload=await saved;
+      assert.equal(upload.status(),200);
+      const mask=await request('/api/rooms/'+room.view.id+'/exploration',{key:room.playerKey});
+      assert.equal(Buffer.from(mask.mask,'base64').length,125000);
+      const metrics=await player.page.evaluate(()=>globalThis.qaMainBoard.visionLayer.stats());
+      assert.equal(metrics.errors,0);assert(metrics.bytes<=metrics.maxBytes);
+      await page.locator('#map-previous').click();
+      await player.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.walls.length===4);
+      await context.close();await player.context.close();
+    });
+
     await family('Desktop native drag preview, Escape cancellation and one committed route',async()=>{
       const room=await create('Spatial drag acceptance'),{page,context}=await pageFor(room,room.playerKey,'player'),sent=captureCommands(page);
       await family('Actual Window default mask scheduler and native queued-frame cancellation',async()=>{

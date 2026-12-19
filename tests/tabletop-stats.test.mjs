@@ -159,3 +159,25 @@ test('HTTP commands accept bounded full statblocks and reject oversized requests
   const rejected=await roomRequest(service,request({type:'token.stats',id:token.id,extra:'x'.repeat(100000)}),'command');
   assert.equal(rejected.status,413);assert.deepEqual(await service.view(key),before);
 });
+
+test('incremental stats revoke private fields and remove invisible tokens without replaying secret contents',async()=>{
+  const {applyDelta,updateFrame}=await import('../tabletop/web/view-sync.mjs');
+  const {service,dm,key,token}=await fixture();
+  const act=body=>service.command(key,{id:token.id,...body});
+  await act({type:'token.stats',...privateStats});
+  await act({type:'token.share',enabled:true});
+  const shared=await service.view(dm.key);
+  await act({type:'token.share',enabled:false});
+  const revoked=await service.view(dm.key),wire=JSON.stringify(updateFrame(shared,revoked));
+  assert.doesNotMatch(wire,/PRIVATE NOTE|secret-character|Watchtower guardian/);
+  const applied=applyDelta(JSON.parse(JSON.stringify(shared)),JSON.parse(wire));
+  assert.deepEqual(applied,JSON.parse(JSON.stringify(revoked)));
+  assert.equal(applied.scene.tokens.find(t=>t.id===token.id).statblock,null);
+  assert.equal(shared.scene.tokens.find(t=>t.id===token.id).statblock.notes,'PRIVATE NOTE');
+  const before=await service.view(key),victim=before.scene.tokens.find(t=>t.ownerId!==before.self.id);
+  assert.ok(victim);
+  await service.command(dm.key,{type:'token.update',id:victim.id,hidden:true});
+  const after=await service.view(key),change=updateFrame(before,after);
+  assert.equal(after.scene.tokens.some(t=>t.id===victim.id),false);
+  assert.deepEqual(applyDelta(JSON.parse(JSON.stringify(before)),JSON.parse(JSON.stringify(change))),JSON.parse(JSON.stringify(after)));
+});

@@ -2,7 +2,7 @@ import Conditions from '../../web/character-conditions.js';
 import {routeDistance,routeCells,trapInterval} from './route-geometry.mjs';
 import {normalizeRoute,evaluateRoute} from '../web/route-preview.mjs';
 import {clipPath,firstWallContact,sceneIndex} from '../web/spatial-geometry.mjs';
-import {tokenRadius} from '../web/grid.mjs';
+import {tokenRadius,edgeInset,fogLookup} from '../web/grid.mjs';
 
 export const TRAVEL_MODES=['walk','fly','hover','swim','climb','burrow'];
 export const TRAVEL_NAMES={walk:'Walking',fly:'Flying',hover:'Hovering',swim:'Swimming',climb:'Climbing',burrow:'Burrowing'};
@@ -217,7 +217,7 @@ export function createAdventure(api){
     const from={x:token.x,y:token.y,z:token.mobility.z};
     const planned=command.points!==undefined;
     if(planned && !continuing && (command.expectedSpatialRevision!==scene.spatialRevision || !command.expectedStart || ['x','y','z'].some(key=>command.expectedStart[key]!==from[key])))fail('The token or map geometry changed. Plan the route again.',409);
-    const requested=planned?command.points:[{x:n(command.x,0,scene.width-1,'Token X'),y:n(command.y,0,scene.height-1,'Token Y'),z:n(command.z ?? (mode==='walk'?0:from.z),-5000,5000,'Height')}];
+    const requested=planned?command.points:[{x:n(command.x,0,scene.width-edgeInset(scene),'Token X'),y:n(command.y,0,scene.height-edgeInset(scene),'Token Y'),z:n(command.z ?? (mode==='walk'?0:from.z),-5000,5000,'Height')}];
     let path;
     try{path=normalizeRoute({scene,token,start:from,points:requested});}
     catch(error){if(error instanceof TypeError || error instanceof RangeError)fail(error.message);throw error;}
@@ -226,7 +226,7 @@ export function createAdventure(api){
       if(mode==='walk' && Math.abs(point.z)>1e-8)fail('Walking is at ground level. Choose another travel mode.');
       if(['fly','hover'].includes(mode) && point.z<0)fail('Use a nonnegative flying height.');if(mode==='burrow' && point.z>0)fail('Burrowing depth must be zero or below.');
     }
-    const revealed=new Set(scene.fog.revealed);
+    const revealed=fogLookup(scene.fog);
     if(actor.role!=='dm' && (token.hidden || scene.fog.enabled && path.some((point,i)=>routeCells(i?path[i-1]:point,point,scene).some(cell=>!revealed.has(cell)))))fail('Keep the whole route within the revealed map.',403);
     const remaining=scene.adventure.limitDistance && scene.combat.active && !force?status.remaining:null,wallPassage=Conditions.has(token.conditions,'ethereal');
     const canTrigger=scene.adventure.enabled && !force;
@@ -461,7 +461,7 @@ export function createAdventure(api){
         }else if(!visibility.dto.observers.length || !points.every(point=>visibility.canSeePoint(point)))return false;
       }
       if(!scene.fog.enabled)return true;
-      revealed ??= new Set(scene.fog.revealed);
+      revealed ??= fogLookup(scene.fog);
       return points.every((point,i)=>routeCells(i?points[i-1]:point,point,scene).every(cell=>revealed.has(cell)));
     };
   }

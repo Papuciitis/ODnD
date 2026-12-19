@@ -40,6 +40,7 @@ class RasterContext {
   closePath(){}
   arc(x,y,r,start,end){for(let i=1;i<=32;i++)this.lineTo(x+r*Math.cos(start+(end-start)*i/32),y+r*Math.sin(start+(end-start)*i/32));}
   rect(x,y,w,h){this.moveTo(x,y);this.lineTo(x+w,y);this.lineTo(x+w,y+h);this.lineTo(x,y+h);}
+  clip(rule){assert.equal(rule,'evenodd');this.state.clip=structuredClone(this.paths);}
   fill(rule){const paths=this.paths;this.ops.push(['fill',this.globalCompositeOperation,rule]);this.paint((x,y)=>{
     const count=paths.filter(path=>contains(path,x,y)).length;
     return (rule==='evenodd'?count%2:count>0)?1:0;
@@ -56,6 +57,7 @@ class RasterContext {
   paint(source){
     if(!this.canvas.pixels)return;
     for(let y=0;y<this.canvas.height;y++)for(let x=0;x<this.canvas.width;x++){
+      if(this.state.clip && this.state.clip.filter(path=>contains(path,x+.5,y+.5)).length%2===0)continue;
       const i=y*this.canvas.width+x,s=source(x+.5,y+.5)*this.globalAlpha,d=this.canvas.pixels[i];
       this.canvas.pixels[i]=this.globalCompositeOperation==='destination-in'?d*s:this.globalCompositeOperation==='destination-out'?d*(1-s):s+d*(1-s);
     }
@@ -389,4 +391,20 @@ test('no ordinary observers skips unnecessary light casts and keeps finite sense
   const h=harness(),source=view();source.scene.vision={ambient:'darkness',observers:[],senses:[],lights:[{id:'reported-light',x:20,y:50,radius:100}]};
   h.layer.update(source);h.flush();near(h.paint().alpha(20,50),1);assert.equal(h.layer.stats().castBuilds,0);
   source.scene.vision.senses=[{x:20,y:50,radius:10}];h.layer.update(source);h.flush();near(h.paint().alpha(25,50),0);assert.equal(h.layer.stats().castBuilds,1);
+});
+
+test('tile history samples square centres behind fog independently of the live light mask',()=>{
+  const h=harness(),src=view({explorationId:'tiles',explorationTiles:true,rememberTerrain:true,tokens:[{ownerId:'A'}],
+    fog:{enabled:true,revealed:[],open:true,pages:{0:[1,...Array(31).fill(0)]}}});
+  h.layer.update(src);h.flush();
+  const memory=h.layer.surfaces[3];
+  assert.equal(memory.width,10);assert.equal(memory.height,10);
+  near(memory.alpha(0,0),0);near(memory.alpha(1,0),1);
+  near(h.paint().alpha(5,5),1);near(h.paint().alpha(15,5),0);
+  assert.equal(h.layer.stats().errors,0);
+  src.scene.fog.open=false;
+  h.layer.update(src);h.flush();
+  near(memory.alpha(0,0),1);near(memory.alpha(1,0),1);
+  near(h.paint().alpha(5,5),0);near(h.paint().alpha(15,5),1);
+  h.layer.destroy();
 });

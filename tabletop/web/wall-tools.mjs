@@ -1,5 +1,5 @@
 import {normalizeWalls,wallPoint} from './spatial-geometry.mjs';
-import {WallHistory,cutBox,outline,splitAt,wallCommand} from './wall-drawing.mjs';
+import {WallHistory,cutBox,mergeRoom,outline,splitAt,wallCommand} from './wall-drawing.mjs';
 
 const MODES=new Set(['line','room','polyline','edit','erase','door','place-door','gap','box','fill']);
 const copy=value=>structuredClone(value);
@@ -207,6 +207,9 @@ export class WallTools {
     if(this.mode==='place-door')return this.submit({type:'door.add',...draft.segments[0],expectedSpatialRevision:this.view.scene.spatialRevision});
     if(this.mode==='room' && this.view.scene.walls.length+(this.view.scene.doors?.length || 0)){
       const points=draft.segments.map(edge=>edge.a);
+      const merged=mergeRoom(this.view.scene,points);
+      if(merged?.unchanged){this.cancel();return null;}
+      if(merged)return this.submit(wallCommand(this.view.scene,merged));
       if(outline(this.view.scene,points).seams.length){
         this.setMode('fill');this.previewRoom(points);return null;
       }

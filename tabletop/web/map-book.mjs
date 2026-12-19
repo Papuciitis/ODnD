@@ -36,6 +36,7 @@ export class MapBook {
     $('map-next').disabled=busy || this.index===total-1;
     $('map-picker').disabled=busy || total<2;
     $('map-add').disabled=busy || total>=12;
+    $('map-blank').disabled=busy || total>=12;
     $('map-upload').disabled=busy;
     $('map-rename').disabled=busy;
     for(const button of $('map-remove-list').children)button.disabled=busy;

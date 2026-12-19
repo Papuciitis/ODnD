@@ -141,7 +141,7 @@ if(board.visionLayer)board.visionLayer.explorationRequest=()=>{
   if(!client.ready || view?.self.role!=='player')return;
   const session=new GameClient({}),{api,id,key}=client;
   session.setServer(api);
-  return body=>session.request(`/api/rooms/${id}/exploration`,{key,body,keepalive:!!body});
+  return body=>session.request(`/api/rooms/${id}/exploration`,{key,body,keepalive:!!body && (body.mask || body.runs || '').length<64000});
 };
 slates=new Slates({getView:()=>view,getScope:()=>({server:client.api,generation:client.generation}),command,tools:tokenTools,board,selectToken,notify});
 window.addEventListener('pagehide',event=>{if(!event.persisted)slates.destroy();});
@@ -165,9 +165,20 @@ function receive(next,presence) {
   if(!client.id || next.id!==client.id)return;
   if(view && next.id===view.id && next.revision<view.revision)return;
   const context=JSON.stringify([client.api,next.id,next.self.id,next.self.role,client.generation]);
-  if(view && next.revision===view.revision && JSON.stringify(next)===JSON.stringify(view) && appliedViewContext===context){
+  if(view && next.revision===view.revision && (next===view || JSON.stringify(next)===JSON.stringify(view)) && appliedViewContext===context){
     if(presence){online=presence;renderPlayers();}
     if(next.scene.mapAsset!==loadedAsset)loadMap();
+    return;
+  }
+  // Delta application shares untouched branches. A log-only revision
+  // should leave the canvas, selection, forms and focus entirely alone.
+  if(view && next.scene===view.scene && appliedViewContext===context && next.players===view.players &&
+     next.mapBook===view.mapBook && next.artwork===view.artwork && next.name===view.name && next.self===view.self){
+    const changed=next.log!==view.log;
+    // Keep the accepted revision current even for a hidden GM edit.
+    view=next;board.view=next;
+    if(changed)renderLog();
+    if(presence && presence!==online){online=presence;renderPlayers();}
     return;
   }
   const mapChanged=view && view.scene.mapAsset!==next.scene.mapAsset;
@@ -453,7 +464,12 @@ board.onToolChange=tool=>{
 for(const button of document.querySelectorAll('[data-tool]'))button.onclick=()=>{board.tool=button.dataset.tool;};
 $('brush-size').onchange=()=>board.brush=Number($('brush-size').value);
 $('zoom-in').onclick=()=>board.zoom(1.25);$('zoom-out').onclick=()=>board.zoom(.8);$('zoom-fit').onclick=()=>board.fit();
-$('apply-grid').onclick=()=>command({type:'scene.grid',gridSize:Number($('grid-size').value)});
+$('apply-grid').onclick=()=>{
+  const gridSize=Number($('grid-size').value);
+  if(!$('grid-size').reportValidity())return;
+  if(gridSize!==view.scene.gridSize && !confirm('Resize this grid? This resets painted fog and explored squares on this map for everyone.'))return;
+  return command({type:'scene.grid',gridSize});
+};
 $('show-grid').onchange=()=>command({type:'scene.grid',showGrid:$('show-grid').checked});
 $('fog-enabled').onchange=()=>command({type:'fog.set',enabled:$('fog-enabled').checked});
 $('reveal-map').onchange=()=>command({type:'fog.reveal-map',enabled:$('reveal-map').checked});
@@ -494,35 +510,44 @@ $('leave-game').onclick=()=>{
   history.replaceState(null,'',location.pathname+location.search);setTab(false);$('lobby-error').hidden=true;savedTables();
   checkServer();
 };
+$('map-blank').onclick=()=>uploadMap(null,true,Number($('battlefield-size').value));
 $('map-add').onchange=()=>uploadMap($('map-add'),true);
 $('map-upload').onchange=()=>uploadMap($('map-upload'),false);
-async function uploadMap(input,add){
-  const file=input.files[0];if(!file)return;
+async function uploadMap(input,add,squares=0){
+  const file=input?.files[0];if(!file && !squares)return;
   const expectedMapId=view?.mapBook?.activeId,asset=view?.scene.mapAsset;
   const session=currentSession(),intent=++mapIntent;
   const current=()=>sessionCurrent(session) && intent===mapIntent;
   const uploading=new GameClient({});uploading.setServer(session.api);const finish=beginPending(session);
   let submitted=false,failure;
   try {
-    if(file.size>25000000)throw new Error('Choose an image smaller than 25 MB.');
-    const image=await createImageBitmap(file);
-    if(!current() || view.scene.mapAsset!==asset){image.close();return;}
-    const factor=Math.min(1,2048/Math.max(image.width,image.height));
-    const canvas=document.createElement('canvas');canvas.width=Math.round(image.width*factor);canvas.height=Math.round(image.height*factor);
-    if(canvas.width<100 || canvas.height<100){image.close();throw new Error('Choose a map at least 100 pixels wide and tall.');}
-    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();
+    const canvas=document.createElement('canvas');
+    if(squares){
+      canvas.width=canvas.height=2000;
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='#80947b';ctx.fillRect(0,0,canvas.width,canvas.height);
+    }else{
+      if(file.size>25000000)throw new Error('Choose an image smaller than 25 MB.');
+      const image=await createImageBitmap(file);
+      if(!current() || view.scene.mapAsset!==asset){image.close();return;}
+      const factor=Math.min(1,2048/Math.max(image.width,image.height));
+      canvas.width=Math.round(image.width*factor);canvas.height=Math.round(image.height*factor);
+      if(canvas.width<100 || canvas.height<100){image.close();throw new Error('Choose a map at least 100 pixels wide and tall.');}
+      canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();
+    }
     let dataUrl;for(const quality of [.85,.65,.45]){dataUrl=canvas.toDataURL('image/webp',quality);if(dataUrl.length<1500000)break;}
     if(dataUrl.length>=1500000)throw new Error('This image is too large. Choose a smaller image.');
     if(!add && !confirm('Replace “'+view.scene.name+'”? This clears its walls, lights, traps, markers and exploration. Use Add map to keep it.'))return;
-    const name=add?file.name.replace(/\.[^.]+$/,'').slice(0,60):undefined;
+    const name=squares?'Battlefield '+squares+' × '+squares:add?file.name.replace(/\.[^.]+$/,'').slice(0,60):undefined;
     const body={dataUrl,width:canvas.width,height:canvas.height,add,name,expectedMapId};
+    if(squares)body.gridSize=canvas.width/squares;
     submitted=true;
     const next=await uploading.request(`/api/rooms/${session.id}/map`,{key:session.key,body});
-    if(current() && next.revision>=view.revision){receive(next);notify(add?'Map added. Use Fill to trace a room.':'Map uploaded. Use the reveal brush to uncover areas.');}
+    if(current() && next.revision>=view.revision){receive(next);notify(squares?'Battlefield added. Zoom in to see the grid.':add?'Map added. Use Fill to trace a room.':'Map uploaded. Use the reveal brush to uncover areas.');}
   }catch(error){
     if(submitted)failure=error;
     if(current())notify(error.message,true);
-  }finally{if(input.files[0]===file)input.value='';finish(failure);}
+  }finally{if(input && input.files[0]===file)input.value='';finish(failure);}
 }
 $('export-campaign').onclick=async()=>{
   const session=currentSession();

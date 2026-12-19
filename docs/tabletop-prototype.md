@@ -132,6 +132,12 @@ The GM can rename maps, replace the current image or delete inactive maps
 under **Manage maps**. Replacing an image discards its drawn geometry,
 free lights, areas, markers, traps and exploration. Use Add to keep them.
 
+For a board without artwork, open **Scene → Map & visibility → Blank battlefield**.
+Pick a side length in squares and click **Add battlefield**. Zoom in to see the
+grid on large maps. At five feet per square a 1,000 × 1,000 board spans 5,000
+feet on each side. Changing **Grid size** on an existing map resets painted fog
+and everyone's explored squares on that map after confirmation.
+
 Each map keeps its grid, visibility, explored areas per player, lights,
 token positions, combat and notes. New maps start with independent copies
 of current player pieces. These keep basic appearance, health and resources.
@@ -217,6 +223,12 @@ Choose **Line** or **Room** and drag on the map. **Path** (Polyline) adds corner
 clicks and saves them with **Finish**. Placement snaps to the grid unless you use
 **Free placement (or Alt)**. Walls stay locked in ordinary selection mode.
 
+Drag a **Room** over part of another closed rectangular room to merge their
+outlines. You can extend the merged room again. Undo restores the previous
+outline. A shared edge alone keeps the connection choices. Doors, trapped
+walls, hidden walls and separate line partitions stay in place. Use **Cut box**
+to remove a section or **Line** to divide the space again.
+
 - **Cut door** creates an open, one-square door with a tap. Drag along a wall
   for a wider doorway. In **Select** or **Cut door**, click the door icon to
   open or close it. Green means open and amber means closed. Closing a door
@@ -292,8 +304,10 @@ that can reach the same server. A new invitation creates a separate player
 on a fresh device. A localhost preview is only reachable on its own computer.
 
 The campaign stores a separate drawing of explored terrain for each player.
-The browser caches up to eight maps. Each mask uses one bit per pixel, at most
-512 pixels on the longest side and 32 KiB before encoding. The browser batches
+The browser caches up to eight maps. On new grids, each square takes one bit
+of memory per player. A 1,000 × 1,000 map takes 125,000 bytes per player before
+encoding. Older maps keep their original exploration resolution until the GM
+resets exploration or resizes the grid. The browser batches
 new progress during idle time and sends only additions when that is smaller.
 The server merges these bits without broadcasting them or changing the room
 revision. Allow a moment for the save before switching devices. Reopening or
@@ -581,9 +595,19 @@ message, and private recovery links keep the key in the URL fragment.
 Free-tier quotas still apply. The prototype caps new games at 40/day for the whole
 installation, 12 guest players/game, 32 authenticated socket connections/game,
 4 sockets awaiting authentication/game, 128 tokens/scene,
-and 10,000 fog cells. Uploaded maps are compressed in the browser to at most 2,048
+and 1,048,576 squares per scene. On grids above 10,000 squares, manual fog
+stores one default and blocks of exceptions. Revealing or concealing the
+entire grid resets the default and clears the exceptions. Uploaded maps are compressed in the browser to at most 2,048
 pixels on their longest side, with a maximum encoded payload of 1.5 MB. Replacing
 maps removes the old asset. There is no periodic keep-alive job.
+
+On connection or a map switch, the server sends the recipient's full permitted
+view. Clients that request incremental updates then receive changes relative
+to their last revision. The server compares filtered views separately for each
+recipient. A command returns a short acknowledgement while the socket delivers
+the visible changes. On a revision gap or conflict the client requests its own
+current view without repeating the action. Socket baselines live in memory.
+After a server wakes up it sends fresh views.
 
 A new socket must complete its initial `hello` authentication within 10 seconds
 of acceptance. Pings do not restart that deadline. Only one authentication attempt

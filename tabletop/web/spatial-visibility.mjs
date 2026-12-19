@@ -1,5 +1,5 @@
 import {sceneIndex,lineOfSight,rayHit} from './spatial-geometry.mjs';
-import {tokenRadius} from './grid.mjs';
+import {tokenRadius,fogHas} from './grid.mjs';
 import {effectiveSpatialProfile,activeSpatialSenses,targetTraits} from './spatial-sources.mjs';
 
 const PHYSICAL_LOS=Symbol('physical point LOS');
@@ -92,7 +92,7 @@ function manuallyRevealed(scene,p){
   const columns=Math.ceil(scene.width/scene.gridSize),rows=Math.ceil(scene.height/scene.gridSize);
   // Inclusive outer map edges belong to their last physical cell, never the next row/column.
   const x=Math.min(columns-1,Math.floor(p.x/scene.gridSize)),y=Math.min(rows-1,Math.floor(p.y/scene.gridSize));
-  return Array.isArray(scene.fog.revealed) && scene.fog.revealed.includes(y*columns+x);
+  return Array.isArray(scene.fog.revealed) && fogHas(scene.fog,y*columns+x);
 }
 
 const visualKinds=new Set(['darkvision','darksight','truesight','lowlight','see-invisible','mistsight']);

@@ -1,6 +1,6 @@
 import {auxiliaryReadings,healthSummary,tokenBarsVisible,distanceLabel,tokenRadius} from './resources.mjs';
 import {templateGeometry,templateLabel,templateContains} from './templates.mjs';
-import {snapToken,tokenGridStep} from './grid.mjs';
+import {snapToken,tokenGridStep,fogLookup,fogPath,paintCells} from './grid.mjs';
 import {conditionMarkerLayout,conditionColor,conditionAbbreviation} from './condition-markers.mjs';
 import {travelLabel} from './travel.mjs';
 import {normalizeRoute,evaluateRoute,routeCells,routeTiles} from './route-preview.mjs';
@@ -119,7 +119,7 @@ export class MapBoard {
       const uncertainWall=!known && !force && this.view.self.role==='dm' && scene.combat?.active && scene.adventure?.limitDistance && result.stop?.reason==='wall';
       let reason=result.stop?.reason==='wall' && !uncertainWall?'A wall blocks this route.':null;
       if(!traversal.dm){
-        const revealed=scene.fog?.enabled?new Set(scene.fog.revealed):null;
+        const revealed=scene.fog?.enabled?fogLookup(scene.fog):null;
         if(token.hidden || revealed && points.some((point,i)=>routeCells(i?points[i-1]:point,point,scene).some(cell=>!revealed.has(cell))))reason='Keep the whole route within the revealed map.';
       }
       if(result.stop?.reason==='range' && result.cost<=1e-8)reason='No movement remains for this turn.';
@@ -310,7 +310,7 @@ export class MapBoard {
   }
   zoom(factor,x=this.width/2,y=this.height/2) {
     if(!this.camera)return;
-    const c=this.camera,z=Math.min(4,Math.max(.08,c.z*factor)),k=z/c.z;
+    const c=this.camera,z=Math.min(Math.max(4,80/(this.view?.scene.gridSize || 50)),Math.max(.08,c.z*factor)),k=z/c.z;
     c.x=x-(x-c.x)*k;c.y=y-(y-c.y)*k;c.z=z;this.requestDraw();
   }
   point(e) {
@@ -482,7 +482,7 @@ export class MapBoard {
     ctx.save();ctx.translate(c.x,c.y);ctx.scale(c.z,c.z);
     ctx.fillStyle='#314735';ctx.fillRect(0,0,s.width,s.height);
     if(this.image?.complete && this.image.naturalWidth)ctx.drawImage(this.image,0,0,s.width,s.height);
-    if(s.showGrid){ctx.lineWidth=2.5/c.z;ctx.strokeStyle='rgba(8,20,14,'+(s.gridOpacity ?? .6)+')';ctx.beginPath();
+    if(s.showGrid && s.gridSize*c.z>=5){ctx.lineWidth=2.5/c.z;ctx.strokeStyle='rgba(8,20,14,'+(s.gridOpacity ?? .6)+')';ctx.beginPath();
       for(let x=0;x<=s.width;x+=s.gridSize){ctx.moveTo(x,0);ctx.lineTo(x,s.height);}
       for(let y=0;y<=s.height;y+=s.gridSize){ctx.moveTo(0,y);ctx.lineTo(s.width,y);}ctx.stroke();
       ctx.lineWidth=1/c.z;ctx.strokeStyle='rgba(248,246,221,'+(s.gridOpacity ?? .6)+')';ctx.stroke();}
@@ -490,7 +490,11 @@ export class MapBoard {
     for(const template of s.templates || [])this.drawTemplate(template,false);
     for(const trap of s.traps || [])this.drawTemplate(trap,false,true);
     if(this.templatePreview)this.drawTemplate(this.templatePreview,true);
-    if(dm && s.fog.enabled && !s.revealMap){const cols=Math.ceil(s.width/s.gridSize),rows=Math.ceil(s.height/s.gridSize);
+    if(dm && s.fog.enabled && !s.revealMap && s.fog.pages){
+      const fog=this.stroke?paintCells(s.fog,this.stroke.cells,this.stroke.reveal):s.fog;
+      ctx.save();fogPath(ctx,fog,s.width,s.height,s.gridSize,false);
+      ctx.fillStyle='#101f19a8';ctx.fill('evenodd');ctx.restore();
+    }else if(dm && s.fog.enabled && !s.revealMap){const cols=Math.ceil(s.width/s.gridSize),rows=Math.ceil(s.height/s.gridSize);
       const revealed=new Set(s.fog.revealed);
       if(this.stroke)for(const cell of this.stroke.cells)this.stroke.reveal?revealed.add(cell):revealed.delete(cell);
       ctx.save();ctx.beginPath();ctx.rect(0,0,s.width,s.height);ctx.clip();ctx.fillStyle=dm?'#101f19a8':'#14251e';

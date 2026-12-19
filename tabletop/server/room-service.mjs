@@ -1,6 +1,8 @@
-import {VERSION,LIMITS,RoomError,copy,uid,secret,label,whole,hashKey,initialScene,
-  project,requireDM,applyCommand,validateImage,importedScene,addLog,tokenFrom,Adventure,spatialDefaults,advanceSpatialRevision} from '../shared/state.mjs';
-import {campaignBackupJSON} from '../web/campaign-backup.mjs';
+import {VERSION,LIMITS,RoomError,copy,emptyFog,uid,secret,label,whole,hashKey,initialScene,
+  project,projectLog,requireDM,applyCommand,validateImage,importedScene,addLog,tokenFrom,Adventure,spatialDefaults,advanceSpatialRevision} from '../shared/state.mjs';
+import {snapToken} from '../web/grid.mjs';
+import {updateFrame} from '../web/view-sync.mjs';
+import {campaignBackupJSON,explorationSize,runFieldSize,binaryString} from '../web/campaign-backup.mjs';
 import {blockingWalls,createSpatialIndex} from '../web/spatial-geometry.mjs';
 import {createVisibilityCache} from '../web/spatial-visibility.mjs';
 
@@ -8,8 +10,8 @@ const explorationKey=(epoch,actor)=>`exploration:${epoch}:${actor}`;
 const explorationEpoch=room=>room.scene.explorationId ?? 'initial';
 const explorationPlayers=room=>room.players.map(player=>player.id).filter(id=>Object.values(room.auth.guests).some(guest=>guest.id===id));
 function explorationShape(scene){
-  const width=whole(scene.width,100,4096,'Map width'),height=whole(scene.height,100,4096,'Map height'),scale=Math.min(1,512/Math.max(width,height));
-  const bits=Math.ceil(width*scale)*Math.ceil(height*scale),bytes=Math.ceil(bits/8);return {bits,bytes,encoded:Math.ceil(bytes/3)*4};
+  const {width,height}=explorationSize(scene);
+  const bits=width*height,bytes=Math.ceil(bits/8);return {bits,bytes,encoded:Math.ceil(bytes/3)*4};
 }
 function explorationBinary(value,max){
   if(typeof value!=='string' || value.length>Math.ceil(max/3)*4 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value))throw new RoomError('Choose a valid packed exploration mask.');
@@ -24,13 +26,19 @@ function explorationMask(value,shape){return explorationPadding(explorationBinar
 function explorationRuns(value,shape){
   const binary=explorationBinary(value,shape.bytes+4),bytes=new Uint8Array(shape.bytes);let offset=0,end=0;
   if(!binary.length)throw new RoomError('Choose a nonempty exploration update.');
+  const size=runFieldSize(shape.bytes);
+  function number(){
+    let value=0;
+    for(let i=0;i<size;i++)value+=binary.charCodeAt(offset++)*256**i;
+    return value;
+  }
   while(offset<binary.length){
-    if(offset+4>binary.length)throw new RoomError('Incomplete exploration byte run.');
-    const start=binary.charCodeAt(offset)|(binary.charCodeAt(offset+1)<<8),length=binary.charCodeAt(offset+2)|(binary.charCodeAt(offset+3)<<8);offset+=4;
+    if(offset+size*2>binary.length)throw new RoomError('Incomplete exploration byte run.');
+    const start=number(),length=number();
     if(!length || start<end || start+length>shape.bytes || offset+length>binary.length)throw new RoomError('Invalid exploration byte run.');
     for(let i=0;i<length;i++)bytes[start+i]=binary.charCodeAt(offset+i);offset+=length;end=start+length;
   }
-  return explorationPadding(String.fromCharCode(...bytes),shape);
+  return explorationPadding(binaryString(bytes),shape);
 }
 function explorationRows(value,scene){
   if(value===undefined)return {};
@@ -115,6 +123,40 @@ export class RoomService {
     this.tail=next.catch(()=>{});
     return next;
   }
+  // One consistent read per broadcast. Baselines live only as long as
+  // their sockets. A waking Durable Object starts with full views again.
+  baselines=new WeakMap();
+  broadcast(peers,online){
+    if(!peers.length)return;
+    return this.run(async()=>{
+      const room=await this.read(),views=new Map();
+      for(const {socket,key,close} of peers){
+        try{
+          if(socket.readyState!==1)continue;
+          const baseline=this.baselines.get(socket),previous=baseline?.view;
+          if(!views.has(key)){
+            const actor=await this.actor(room,key);
+            const sameViewer=previous && previous.self.id===actor.id && previous.self.role===actor.role;
+            if(sameViewer && previous.revision===room.revision)views.set(key,previous);
+            else if(sameViewer && this.chatRevision===room.revision && previous.revision===room.revision-1){
+              // Only chat can take this shortcut. Any intervening gameplay
+              // change needs fresh sight, log visibility and permissions.
+              const ids=new Set(previous.scene.tokens.map(t=>t.id));
+              views.set(key,{...previous,revision:room.revision,savedAt:room.savedAt,log:projectLog(room,actor,ids)});
+            }else views.set(key,this.project(room,actor));
+          }
+          const view=views.get(key);
+          const frame=updateFrame(previous,view,online);
+          // A join and a command can land in the same broadcast.
+          if(frame.type==='delta' && (online.length!==baseline.online.length ||
+             online.some((id,i)=>baseline.online[i]!==id)))frame.online=online;
+          if(socket.readyState!==1)continue;
+          socket.send(JSON.stringify(frame));
+          this.baselines.set(socket,{view,online});
+        }catch{close();}
+      }
+    });
+  }
   async read() {
     const room=await this.storage.get('room');
     if (!room) throw new RoomError('Game not found. Check the invitation link.',404);
@@ -136,9 +178,10 @@ export class RoomService {
     if (!guest) throw new RoomError('Join this game to get access.',401);
     return {...guest,role:'player'};
   }
-  async save(room) {
-    // Reject a growing campaign before committing a state that cannot be restored.
-    this.validateBackup(await this.campaignBackup(room),room,bookReserve(room)+(room.artwork?.bytes ?? 0));
+  async save(room,{logOnly=false}={}) {
+    // Chat only modifies the bounded event log, which is outside the backup.
+    // Avoid loading the map image and projecting two GM scenes per message.
+    if(!logOnly)this.validateBackup(await this.campaignBackup(room),room,bookReserve(room)+(room.artwork?.bytes ?? 0));
     room.revision++;
     room.savedAt=new Date().toISOString();
     await this.storage.put('room',room);
@@ -219,7 +262,7 @@ export class RoomService {
       const added=Object.hasOwn(input,'mask')?explorationMask(input.mask,shape):explorationRuns(input.runs,shape),storeKey=explorationKey(epoch,actor.id),saved=await this.storage.get(storeKey),previous=saved?explorationMask(saved,shape):'';
       const bytes=new Uint8Array(shape.bytes);let changed=false;
       for(let i=0;i<shape.bytes;i++){const old=previous?previous.charCodeAt(i):0;bytes[i]=old|added.charCodeAt(i);changed ||= bytes[i]!==old;}
-      if(changed)await this.storage.put(storeKey,btoa(String.fromCharCode(...bytes)));
+      if(changed)await this.storage.put(storeKey,btoa(binaryString(bytes)));
       return {explorationId:epoch};
     });
   }
@@ -309,13 +352,14 @@ export class RoomService {
       await this.archive(room,row,scene,put);
     }
   }
-  command(key,command) {
+  command(key,command,{ack=false}={}) {
     return this.run(async()=>{
       const room=await this.read(), actor=await this.actor(room,key);
+      const response=()=>ack?{id:room.id,revision:room.revision}:this.project(room,actor);
       const previousEpoch=explorationEpoch(room),previousPlayers=explorationPlayers(room);
       const requestId=command?.requestId;
       if (requestId!==undefined && (typeof requestId!=='string' || !/^[a-z0-9-]{6,64}$/i.test(requestId))) throw new RoomError('Invalid action ID.');
-      if (requestId && room.recent.some(r=>r.id===requestId && r.actor===actor.id)) return this.project(room,actor);
+      if (requestId && room.recent.some(r=>r.id===requestId && r.actor===actor.id)) return response();
       const mapAction=['map.rename','map.switch','map.delete'].includes(command?.type);
       if(mapAction)requireDM(actor);
       if(mapAction || command?.expectedMapId!==undefined){
@@ -336,12 +380,13 @@ export class RoomService {
         }else{
           apply();
           if(command.type==='room.rename')room.scene.name=activeRow(room).name;
-          await this.save(room);
+          await this.save(room,{logOnly:command.type==='chat.send'});
+          if(command.type==='chat.send')this.chatRevision=room.revision;
         }
         if(explorationEpoch(room)!==previousEpoch)await this.clearExploration(previousEpoch,previousPlayers);
         else if(command.type==='player.remove')await this.clearExploration(previousEpoch,[command.id]);
       }
-      return this.project(room,actor);
+      return response();
     });
   }
   uploadMap(key,input) {
@@ -350,6 +395,8 @@ export class RoomService {
       requireDM(actor);
       validateImage(input?.dataUrl);
       const width=whole(input.width,100,4096,'Map width'),height=whole(input.height,100,4096,'Map height');
+      const grid=input.gridSize===undefined?null:whole(input.gridSize,2,160,'Grid size');
+      if(grid && (!input.add || Math.ceil(width/grid)*Math.ceil(height/grid)>LIMITS.cells))throw new RoomError('Choose a smaller battlefield.');
       if(input.add!==undefined && typeof input.add!=='boolean')throw new RoomError('Choose whether to add a map.');
       if(input.add || input.expectedMapId!==undefined)checkMap(room,input.expectedMapId);
       const book=room.mapBook;
@@ -364,14 +411,16 @@ export class RoomService {
           book.maps.push({id,name});book.activeId=id;
         }else this.retire(room,activeRow(room),obsolete);
         const scene=room.scene;
-        Object.assign(scene,{mapAsset:assetId,width,height,fog:{enabled:true,revealed:[]},revealMap:false,explorationId:uid(),
+        Object.assign(scene,{mapAsset:assetId,width,height,fog:{enabled:true,revealed:[]},revealMap:false,explorationTiles:true,explorationId:uid(),
           walls:[],doors:[],lights:[],templates:[],traps:[],pings:[],tags:[],events:scene.events.filter(event=>event.status!=='pending')});
         advanceSpatialRevision(scene);
+        if(grid)scene.gridSize=grid;
         if(Math.ceil(width/scene.gridSize)*Math.ceil(height/scene.gridSize)>LIMITS.cells)scene.gridSize=50;
+        scene.fog=emptyFog(scene,false);
         for(const token of scene.tokens){
           token.pendingMove=null;token.motion=null;token.positionFree=false;
           token.x=Math.min(token.x,width-25);token.y=Math.min(token.y,height-25);
-          if(token.size<1)Object.assign(token,tokenFrom(token,scene));
+          if(grid || token.size<1)Object.assign(token,snapToken(scene,token,token));
         }
         addLog(room,{kind:'system',text:'The DM changed the map. Areas are concealed until revealed.'});
       });

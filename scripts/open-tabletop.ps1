@@ -22,7 +22,7 @@ $env:PORT = [string]$Port
 $dataFolder = Join-Path $projectRoot '.tabletop-data'
 New-Item -ItemType Directory -Path $dataFolder -Force | Out-Null
 $serverFile = Join-Path $projectRoot 'tabletop\server\local.mjs'
-$serverSources = @('tabletop\server\local.mjs', 'tabletop\server\room-service.mjs', 'tabletop\server\protocol.mjs', 'tabletop\server\socket-limits.mjs', 'tabletop\shared\state.mjs', 'tabletop\shared\adventure.mjs', 'tabletop\shared\route-geometry.mjs', 'tabletop\web\templates.mjs', 'tabletop\web\damage.mjs', 'tabletop\web\grid.mjs', 'tabletop\web\route-preview.mjs', 'tabletop\web\spatial-geometry.mjs', 'tabletop\web\spatial-sources.mjs', 'tabletop\web\spatial-visibility.mjs', 'tabletop\web\campaign-backup.mjs', 'web\character-conditions.js')
+$serverSources = @('tabletop\server\local.mjs', 'tabletop\server\room-service.mjs', 'tabletop\server\protocol.mjs', 'tabletop\server\socket-limits.mjs', 'tabletop\shared\state.mjs', 'tabletop\shared\adventure.mjs', 'tabletop\shared\route-geometry.mjs', 'tabletop\web\templates.mjs', 'tabletop\web\damage.mjs', 'tabletop\web\grid.mjs', 'tabletop\web\route-preview.mjs', 'tabletop\web\spatial-geometry.mjs', 'tabletop\web\spatial-sources.mjs', 'tabletop\web\spatial-visibility.mjs', 'tabletop\web\view-sync.mjs', 'tabletop\web\campaign-backup.mjs', 'web\character-conditions.js')
 $sourceFingerprint = (($serverSources | ForEach-Object { (Get-FileHash -LiteralPath (Join-Path $projectRoot $_)).Hash }) -join ':')
 $env:VARA_TABLETOP_SERVER_VERSION = $sourceFingerprint
 $previewPidFile = Join-Path $dataFolder 'preview.pid'

@@ -67,7 +67,7 @@ test('maps keep independent geometry, tokens, images and player masks through re
   await service.command(key,{type:'token.stats',id,hp:13,statblock:{type:'character',sourceId:'PRIVATE-SOURCE',notes:'PRIVATE-NOTES'},
     movementProfile:{sources:[{id:'PRIVATE-ITEM',name:'Private item'}]}});
   await service.command(key,{type:'token.move',id,x:375,y:525});
-  const mask=Buffer.alloc(512*320/8,5).toString('base64');
+  const mask=Buffer.alloc(32*20/8,5).toString('base64');
   await service.updateExploration(key,{explorationId:player.scene.explorationId,mask});
   const next=await add(first),second=next.mapBook.activeId;
   assert.equal(next.scene.tokens.length,1);assert.deepEqual(next.scene.walls,[]);assert.deepEqual(next.scene.lights,[]);
@@ -76,7 +76,7 @@ test('maps keep independent geometry, tokens, images and player masks through re
   assert.equal(clone.mobility.spent,0);assert.deepEqual(clone.activeSpatialSources,[]);
   assert.doesNotMatch(JSON.stringify(guest),/PRIVATE-SOURCE|PRIVATE-ITEM/);
   assert.equal((await service.getExploration(key)).mask,'');
-  const otherMask=Buffer.alloc(400*300/8,3).toString('base64');
+  const otherMask=Buffer.alloc(8*6/8,3).toString('base64');
   await service.updateExploration(key,{explorationId:next.scene.explorationId,mask:otherMask});
   const reopened=new RoomService(storage);
   const back=await reopened.command(dm,{type:'map.switch',id:first,expectedMapId:second});
@@ -93,7 +93,7 @@ test('maps keep independent geometry, tokens, images and player masks through re
 test('inactive backup payloads use GM projection and round-trip with their own image and exploration',async()=>{
   const {service,gm,dm,first,add,go,player}=await fixture();
   const next=await add(first);
-  const mask=Buffer.alloc(400*300/8,7).toString('base64');
+  const mask=Buffer.alloc(8*6/8,7).toString('base64');
   await service.updateExploration(key,{explorationId:next.scene.explorationId,mask});
   await service.command(key,{type:'token.stats',id:own(await service.view(key)).id,statblock:{notes:'PRIVATE-SHEET'}});
   await gm({type:'scene.ambient',ambient:'darkness'});
@@ -114,7 +114,7 @@ test('inactive backup payloads use GM projection and round-trip with their own i
 test('a removed player cannot regain private tokens or masks on a previously inactive map',async()=>{
   const {storage,service,gm,first,add,go,player}=await fixture();
   await service.command(key,{type:'token.stats',id:own(player).id,hp:3,statblock:{notes:'PLAYER-ONLY'}});
-  await service.updateExploration(key,{explorationId:player.scene.explorationId,mask:Buffer.alloc(512*320/8,1).toString('base64')});
+  await service.updateExploration(key,{explorationId:player.scene.explorationId,mask:Buffer.alloc(32*20/8,1).toString('base64')});
   const next=await add(first);
   await gm({type:'player.remove',id:player.self.id});
   await assert.rejects(service.view(key),{status:401});
@@ -129,7 +129,7 @@ test('a removed player cannot regain private tokens or masks on a previously ina
 test('failed staging or room writes preserve every original pointer and byte, including images and masks',async()=>{
   const {storage,service,dm,gm,add,first,go,player}=await fixture();
   const next=await add(first),second=next.mapBook.activeId;
-  await service.updateExploration(key,{explorationId:next.scene.explorationId,mask:Buffer.alloc(400*300/8,9).toString('base64')});
+  await service.updateExploration(key,{explorationId:next.scene.explorationId,mask:Buffer.alloc(8*6/8,9).toString('base64')});
   const backup=await service.exportCampaign(dm);
   const before=structuredClone([...storage.values]),put=storage.put.bind(storage);
   storage.put=async(k,v)=>{if(k==='room')throw Error('Room write failed');return put(k,v);};
@@ -194,7 +194,7 @@ test('each inactive scene reserves enough space for its complete image and every
   const extraGuest=await service.join('b'.repeat(64),'Another');
   const backup=await service.exportCampaign(dm),book=backup.mapBook;
   for(const row of book.maps)if(row.scene){
-    const mask=Buffer.alloc(row.mapDataUrl?400*300/8:512*320/8,5).toString('base64');
+    const mask=Buffer.alloc(row.mapDataUrl?8*6/8:32*20/8,5).toString('base64');
     row.exploration={[player.self.id]:mask,[extraGuest.self.id]:mask};
   }
   const expected=Buffer.byteLength(JSON.stringify({mapBook:book}))-1;

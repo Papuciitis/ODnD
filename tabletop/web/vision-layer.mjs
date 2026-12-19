@@ -1,3 +1,5 @@
+import {explorationSize} from './campaign-backup.mjs';
+import {fogPath} from './grid.mjs';
 import {createSpatialIndex} from './spatial-geometry.mjs';
 import {castVisibility} from './spatial-visibility.mjs';
 import {Exploration,exploredSteps,paintSteps} from './exploration.mjs';
@@ -21,7 +23,7 @@ function snapshot(view){
     identity:[view?.id,view?.self?.id,view?.self?.role],mapAsset:typeof scene.mapAsset==='string'?scene.mapAsset:null,
     spatialRevision:scene.spatialRevision,gridSize,overview:view?.self?.role==='dm',revealMap:scene.revealMap===true};
   if(!Number.isFinite(width) || !Number.isFinite(height) || width<=0 || height<=0 || !Number.isFinite(Math.hypot(width,height)) || !Number.isFinite(gridSize) || gridSize<=0){model.dark=true;return model;}
-  model.explorationId=scene.explorationId;
+  model.explorationId=scene.explorationId;model.explorationTiles=scene.explorationTiles===true;
   model.remember=scene.rememberTerrain===true && view?.self?.role==='player' && !!scene.tokens?.some(t=>t.ownerId===view.self.id && !t.hidden);
   try {
     if(!Array.isArray(scene.walls ?? []) || (scene.walls?.length || 0)>512)throw new Error('Invalid walls.');
@@ -29,6 +31,7 @@ function snapshot(view){
   }catch{model.dark=true;return model;}
   const columns=Math.ceil(width/gridSize),rows=Math.ceil(height/gridSize),cells=columns*rows;
   model.fog={enabled:!!scene.fog?.enabled,revealed:Array.isArray(scene.fog?.revealed)?[...new Set(scene.fog.revealed.filter(cell=>Number.isSafeInteger(cell) && cell>=0 && cell<cells))].sort((a,b)=>a-b):[]};
+  if(scene.fog?.pages){model.fog.pages=scene.fog.pages;model.fog.open=scene.fog.open===true;}
   model.observers=origins(vision.observers,model);
   const senses=Array.isArray(vision.senses)?vision.senses.slice(0,512):[];
   model.senses=['true','gray','sonar','dim'].flatMap(mode=>origins(senses.filter(row=>(row?.mode ?? 'gray')===mode),model).map(row=>({...row,mode})));
@@ -122,11 +125,15 @@ export class VisionLayer {
     const [server,room,actor]=this.viewer || [];
     const remember=this.interactive && model.remember && !!server && room===model.identity[0] && actor===model.identity[1] &&
       [room,actor,model.mapAsset,model.explorationId].every(value=>typeof value==='string' && value.length>0 && value.length<=128);
+    const scaleToGrid=model.explorationTiles?{
+      width:width/model.gridSize,height:height/model.gridSize,fog:model.fog
+    }:null;
     if(remember){
       const key=JSON.stringify([server,room,actor,model.mapAsset,width,height,model.explorationId]);
       if(this.exploredKey!==key){
         this.explored?.close();
-        const memory=this.surface(3,pixels.width,pixels.height);
+        const size=explorationSize(model);
+        const memory=this.surface(3,size.width,size.height);
         this.explored=new Exploration(memory.canvas,key,()=>this.counts.explorationSaves++);
         this.exploredKey=key;this.terrainImage=null;
         this.syncExploration();
@@ -183,7 +190,7 @@ export class VisionLayer {
       for(const origin of sources)polygon(visible.ctx,cast(origin));
       effects.push({mode,canvas:effect.canvas});
     }
-    if(model.fog.enabled){
+    if(model.fog.enabled && !model.fog.pages){
       this.surface(1,pixels.width,pixels.height);
       scratch.ctx.scale(pixels.width/width,pixels.height/height);const columns=Math.ceil(width/model.gridSize);
       for(const cell of model.fog.revealed)scratch.ctx.fillRect(cell%columns*model.gridSize,Math.floor(cell/columns)*model.gridSize,model.gridSize,model.gridSize);
@@ -194,13 +201,13 @@ export class VisionLayer {
         // Borrow the unused dark-mask surface before composing the live view.
         dark.ctx.save();dark.ctx.scale(pixels.width/width,pixels.height/height);
         paintSteps(dark.ctx,steps,this.index);dark.ctx.restore();
-        if(model.fog.enabled){
+        if(model.fog.enabled && !model.fog.pages){
           dark.ctx.globalCompositeOperation='destination-in';dark.ctx.drawImage(scratch.canvas,0,0);
           dark.ctx.globalCompositeOperation='source-over';
         }
-        this.explored.include(dark.canvas);
+        this.explored.include(dark.canvas,scaleToGrid);
       }
-      this.explored.include(visible.canvas);
+      this.explored.include(visible.canvas,scaleToGrid);
       this.counts.explorationUpdates++;
     }
     dark.ctx.fillRect(0,0,pixels.width,pixels.height);dark.ctx.globalCompositeOperation='destination-out';dark.ctx.drawImage(visible.canvas,0,0);
@@ -218,8 +225,12 @@ export class VisionLayer {
     }
     const ctx=mask.getContext('2d');
     ctx.globalCompositeOperation='copy';ctx.drawImage(this.surfaces[4],0,0);
-    ctx.globalCompositeOperation='destination-in';ctx.drawImage(known,0,0);
-    if(this.model.fog.enabled)ctx.drawImage(fog,0,0);
+    ctx.globalCompositeOperation='destination-in';
+    if(this.model.explorationTiles){
+      ctx.imageSmoothingEnabled=false;
+      ctx.drawImage(known,0,0,known.width*this.model.gridSize*width/this.model.width,known.height*this.model.gridSize*height/this.model.height);
+    }else ctx.drawImage(known,0,0);
+    if(this.model.fog.enabled && !this.model.fog.pages)ctx.drawImage(fog,0,0);
     ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#000';ctx.fillRect(0,0,width,height);
     ctx.globalCompositeOperation='destination-out';ctx.drawImage(visible,0,0);
     this.current.image=image;
@@ -252,6 +263,12 @@ export class VisionLayer {
     }
     if(this.current?.canvas)ctx.drawImage(this.current.canvas,x,y,width*z,height*z);
     else {ctx.fillStyle='#000';ctx.fillRect(x,y,width*z,height*z);}
+    const fog=this.model.fog;
+    if(fog?.enabled && fog.pages){
+      ctx.translate(x,y);ctx.scale(z,z);
+      fogPath(ctx,fog,width,height,this.model.gridSize,false);
+      ctx.fillStyle='#000';ctx.fill('evenodd');
+    }
     ctx.restore();return true;
   }
   flushExploration(){this.explored?.flush();}

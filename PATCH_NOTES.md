@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-19 - Connected rooms and large battlefields
+
+- Drag **Room** over another room to merge their outlines. Use **Undo** to separate them again or **Line** to keep a partition.
+- Choose **Scene → Map & visibility → Blank battlefield** to add a grid up to 1,000 × 1,000 squares. Zoom in to see individual squares.
+- The table sends changes to each player's view and refreshes it automatically if an update goes missing. Chat leaves the board and open forms in place.
+
 ## 2026-12-18 - Your table's artwork
 
 - Choose **Change artwork & text** in the lobby to replace the illustration, adjust the banner crop and edit or hide either caption line.

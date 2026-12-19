@@ -135,6 +135,7 @@ export class Slates {
     const wall=state?.selectedWall;this.wallSelection.textContent=wall?'Selected edge: '+wall.a.x+', '+wall.a.y+' → '+wall.b.x+', '+wall.b.y:'';
     this.wallDelete.hidden=!wall;this.wallDelete.disabled=disabled || state?.mode!=='edit';
     const hints={
+      room:'Drag a rectangle. Overlapping rooms merge. Use Line for partitions or Cut rectangle for openings.',
       edit:'Select an edge, then drag an endpoint.',
       fill:'Click the floor to trace connected pixels. Adjust color tolerance to include more or less.',
       gap:'Click for a one-square opening or drag along a wall to cut a wider gap.',
@@ -189,7 +190,7 @@ export class Slates {
     this.quickLamp.hidden=!lighting;
     this.editHint.textContent=hint || (lighting?'Click to place or drag for a custom radius. Click a pin to edit or drag it to move.':
       mode==='line'?'Drag between two points. Hold Alt for free placement.':
-      mode==='room'?'Drag between opposite room corners.':this.wallStatus.textContent);
+      this.wallStatus.textContent);
   }
   lightContext(){
     const view=this.getView(),scene=view?.scene,id=this.tools.getSelected(),token=scene?.tokens?.find(t=>t.id===id);

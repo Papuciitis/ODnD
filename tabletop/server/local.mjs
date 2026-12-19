@@ -72,7 +72,9 @@ export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path
   async function broadcast(id) {
     const sockets=[...(clients.get(id) || [])].filter(c=>c.key && !c.closed && c.ws.readyState===1);
     const online=[...new Set(sockets.map(c=>c.actorId))];
-    await Promise.all(sockets.map(async c=>{
+    const peers=sockets.filter(c=>c.updates).map(c=>({socket:c.ws,key:c.key,close:()=>closeClient(c,'Game access ended.')}));
+    await room(id).broadcast(peers,online);
+    await Promise.all(sockets.filter(c=>!c.updates).map(async c=>{
       try {c.ws.send(JSON.stringify({type:'state',view:await room(id).view(c.key),online}));}
       catch {closeClient(c,'Game access ended.');}
     }));
@@ -142,7 +144,7 @@ export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path
           if(client.closed || ws.readyState!==1 || !clients.get(id)?.has(client))return;
           if(Date.now()>=client.expiresAt){closeClient(client,'Join the game within 10 seconds.');return;}
           if(count(id,true)>=SOCKET_LIMITS.authenticated){closeClient(client,'This room has too many connections.');return;}
-          client.key=input.key;client.actorId=view.self.id;client.validating=false;clearTimeout(client.helloTimer);
+          client.updates=input.updates===true;client.key=input.key;client.actorId=view.self.id;client.validating=false;clearTimeout(client.helloTimer);
           await broadcast(id);
         } catch {closeClient(client);}
       });

@@ -38,3 +38,43 @@ test('a late socket open after switching cannot send old credentials or replace 
   assert.deepEqual(old.sent,[]);
   assert.equal(h.client.heartbeat,heartbeat);
 });
+
+test('a missing update requests one private snapshot, drops duplicates and ignores late recovery across sessions',async t=>{
+  const h=fixture(t),v={id:'a',self:{id:'dm',role:'dm'},revision:10,scene:{tokens:[]}};
+  h.client.connect('a','first');const ws=h.sockets[0];ws.open();
+  const send=message=>ws.onmessage({data:JSON.stringify(message)});
+  send({type:'state',view:v,updates:true,online:['dm']});
+  let calls=0,resolve;
+  h.client.request=async (route,{key})=>{assert.equal(route,'/api/rooms/a/view');assert.equal(key,'first');calls++;return new Promise(done=>resolve=done);};
+  const frame=(base,revision)=>({type:'delta',id:'a',base,revision,change:{fields:{revision:{put:revision}}}});
+  send(frame(11,12));send(frame(12,13));
+  assert.equal(calls,1);assert.equal(h.states.length,1);
+  resolve({...v,revision:13});await new Promise(done=>setImmediate(done));
+  assert.equal(h.states.at(-1).view.revision,13);
+  send(frame(12,13));assert.equal(h.states.length,2);
+  send({...frame(13,14),online:['dm','guest']});
+  assert.equal(h.states.at(-1).view.revision,14);
+  assert.deepEqual(h.states.at(-1).online,['dm','guest']);
+  send(frame(19,20));assert.equal(calls,2);
+  h.client.connect('b','second');resolve({...v,revision:20});await new Promise(done=>setImmediate(done));
+  assert.equal(h.states.at(-1).view.revision,14);
+});
+
+test('a command conflict fetches only my current view and never repeats my action',async t=>{
+  const h=fixture(t),view={id:'a',self:{id:'guest',role:'player'},revision:7,scene:{tokens:[]}};
+  h.client.connect(view.id,'private');const ws=h.sockets[0];ws.open();
+  ws.onmessage({data:JSON.stringify({type:'state',view,updates:true,online:['guest']})});
+  const calls=[];
+  h.client.request=async(route,options)=>{
+    calls.push(route);
+    assert.equal(options.key,'private');
+    if(route.endsWith('/command')){
+      assert.equal(options.ack,true);
+      throw Object.assign(new Error('The active map changed.'),{status:409});
+    }
+    return {...view,revision:9};
+  };
+  await assert.rejects(h.client.room('command',{body:{type:'token.move'}}),{status:409});
+  assert.deepEqual(calls,['/api/rooms/a/command','/api/rooms/a/view']);
+  assert.equal(h.states.at(-1).view.revision,9);
+});

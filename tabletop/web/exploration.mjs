@@ -1,7 +1,7 @@
-import {explorationDelta} from './campaign-backup.mjs';
+import {fogPath} from './grid.mjs';
+import {explorationDelta,binaryString} from './campaign-backup.mjs';
 
-// Only the lit, fog-clipped silhouette is stored. One bit per mask pixel
-// keeps a 512 × 512 map at 32 KiB before base64, independent of movement count.
+// Remember terrain only. The tile canvas samples the live silhouette at square centres.
 const prefix='vara.tabletop.explored.v1:',recent=prefix+'recent',limit=8;
 const maskLength=canvas=>Math.ceil(canvas.width*canvas.height/8);
 
@@ -108,8 +108,19 @@ export class Exploration {
     if(!upload)this.request=null;
     this.flush();
   }
-  include(visible){
-    this.canvas.getContext('2d').drawImage(visible,0,0);
+  include(visible,scale){
+    const ctx=this.canvas.getContext('2d');
+    if(scale){
+      const clip=scale.fog?.enabled && scale.fog.pages;
+      if(clip){
+        ctx.save();
+        fogPath(ctx,scale.fog,this.canvas.width,this.canvas.height,1,true);
+        ctx.clip('evenodd');
+      }
+      ctx.imageSmoothingEnabled=false;
+      ctx.drawImage(visible,0,0,scale.width,scale.height);
+      if(clip)ctx.restore();
+    }else ctx.drawImage(visible,0,0);
     this.schedule();
   }
   schedule(){
@@ -136,7 +147,7 @@ export class Exploration {
     }
     const tail=canvas.width*canvas.height%8;
     if(tail)bytes[length-1]&=(1<<tail)-1;
-    const packed=String.fromCharCode(...bytes);
+    const packed=binaryString(bytes);
     if(this.storage && packed!==old && (old || bytes.some(Boolean)))this.cache(packed);
     if(!this.request)return;
     const delta=explorationDelta(packed,this.ack || '');

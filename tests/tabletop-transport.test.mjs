@@ -15,14 +15,14 @@ async function api(base,route,{key,body}={}) {
   return fetch(base+route,{method:body===undefined ? 'GET':'POST',headers:{'Content-Type':'application/json',...(key?{Authorization:'Bearer '+key}:{})},
     ...(body===undefined?{}:{body:JSON.stringify(body)})});
 }
-async function connect(base,id,key) {
+async function connect(base,id,key,updates=false) {
   const ws=new WebSocket(base.replace(/^http/,'ws')+`/api/rooms/${id}/socket`),messages=[],waiters=[];
   ws.addEventListener('message',event=>{
     const message=JSON.parse(event.data);messages.push(message);
     for(const wake of waiters.splice(0))wake();
   });
   await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true});});
-  ws.send(JSON.stringify({type:'hello',key}));
+  ws.send(JSON.stringify({type:'hello',key,updates}));
   async function until(predicate) {
     for(let i=0;i<30;i++) {
       const found=messages.find(predicate);if(found)return found;
@@ -190,4 +190,66 @@ test('Cloudflare preview serves browser assets without exposing server endpoints
   const seen=[];
   const response=await worker.fetch(new Request('https://prototype.test/tabletop/'),{ASSETS:{fetch:request=>{seen.push(new URL(request.url).pathname);return new Response('preview html');}}});
   assert.equal(await response.text(),'preview html');assert.deepEqual(seen,['/tabletop/']);
+});
+
+test('incremental subscribers get small private updates, presence only and command acknowledgements',async()=>{
+  await fs.mkdir(root,{recursive:true});
+  const directory=await fs.mkdtemp(path.join(root,'tabletop-sync-'));
+  const app=await createLocalServer({port:0,dataDir:directory,WebSocketServer:socketServer()});
+  const sockets=[];
+  try{
+    const {view,key}=await (await api(app.url,'/api/rooms',{body:{name:'Sync',ownerName:'DM'}})).json();
+    const id=view.id,url=app.url+'/api/rooms/'+id,guest='a'.repeat(64);
+    await api(app.url,'/api/rooms/'+id+'/join',{body:{name:'Scout',key:guest}});
+    const a=await connect(app.url,id,key,true);sockets.push(a.ws);
+    const b=await connect(app.url,id,guest,true);sockets.push(b.ws);
+    assert.equal(a.messages[0].updates,true);
+    const first=a.messages[0].view;
+    const presence=await a.until(m=>m.type==='presence');
+    assert.equal(presence.view,undefined);assert.equal(presence.online.length,2);
+    const post=async body=>{
+      const response=await fetch(url+'/command',{method:'POST',headers:{Authorization:'Bearer '+key,Accept:'application/vnd.odnd.ack+json'},body:JSON.stringify(body)});
+      assert.equal(response.status,200);return response.json();
+    };
+    const ack=await post({type:'chat.send',text:'Roll initiative'});
+    assert.deepEqual(ack,{id,revision:first.revision+1});
+    const frame=await a.until(m=>m.type==='delta' && m.revision===ack.revision);
+    assert.equal(frame.base,first.revision);assert.equal(frame.view,undefined);
+    assert.ok(JSON.stringify(frame).length<JSON.stringify(first).length/3);
+    const {applyDelta}=await import('../tabletop/web/view-sync.mjs');
+    const changed=applyDelta(first,frame);
+    assert.equal(changed.scene,first.scene);assert.equal(changed.log.at(-1).text,'Roll initiative');
+    assert.deepEqual(changed,await (await api(app.url,'/api/rooms/'+id+'/view',{key})).json());
+    const hidden=await post({type:'token.add',token:{name:'Secret target',kind:'npc',hidden:true,x:125,y:525}});
+    const message=await b.until(m=>m.revision===hidden.revision);
+    assert.doesNotMatch(JSON.stringify(message),/Secret target/);
+    const prior=applyDelta(b.messages[0].view,await b.until(m=>m.revision===ack.revision));
+    assert.deepEqual(applyDelta(prior,message),await (await api(app.url,'/api/rooms/'+id+'/view',{key:guest})).json());
+  }finally{for(const socket of sockets)socket.close();await app.close();await fs.rm(directory,{recursive:true,force:true});}
+});
+
+test('worker includes a simultaneous presence change with the delta and restores a full baseline on wake',async()=>{
+  const sockets=[],ctx={storage:new MemoryStore(),getWebSockets:()=>sockets};
+  const worker=new TabletopRoom(ctx,{});
+  function peer(key,actorId){
+    const frames=[];
+    sockets.push({readyState:1,deserializeAttachment:()=>({key,actorId,updates:true}),send:m=>frames.push(JSON.parse(m))});
+    return frames;
+  }
+  const gm=await worker.service.create('0123456789abcdef','Party','GM');
+  const first=peer(gm.key,'dm');
+  await worker.broadcast();
+  const key='e'.repeat(64),player=await worker.service.join(key,'Knight');
+  const second=peer(key,player.self.id);
+  await worker.broadcast();
+  assert.equal(first[1].type,'delta');
+  assert.deepEqual(first[1].online,['dm',player.self.id]);
+  assert.equal(second[0].view.self.id,player.self.id);
+  await worker.service.command(key,{type:'chat.send',text:'Hi'},{ack:true});
+  await worker.broadcast();
+  assert.equal(first[2].online,undefined,'Unchanged presence needs no extra bytes');
+  assert.equal(second[1].type,'delta');
+  await new TabletopRoom(ctx,{}).broadcast();
+  assert.equal(first[3].type,'state');
+  assert.deepEqual(second[2].view,JSON.parse(JSON.stringify(await worker.service.view(key))));
 });

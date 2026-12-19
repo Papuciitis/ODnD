@@ -1,4 +1,4 @@
-import {tokenGridStep} from './grid.mjs';
+import {tokenGridStep,edgeInset,fogLookup} from './grid.mjs';
 import {sceneIndex,firstWallContact} from './spatial-geometry.mjs';
 import {routeCells} from './route-preview.mjs';
 
@@ -30,12 +30,12 @@ export function planRoute({scene,token,points,index,metric=scene?.adventure?.met
   if(!Number.isFinite(token?.size) || token.size<=0)throw new RangeError('Token size must be positive.');
   if(!Array.isArray(points) || !points.length || points.length>MAX_POINTS)throw new RangeError('Use 1–256 normalized route points.');
   const anchors=points.map(point=>{
-    if(!Number.isFinite(point?.x) || !Number.isFinite(point?.y) || !Number.isFinite(point?.z ?? 0) || point.x<0 || point.y<0 || point.x>scene.width-1 || point.y>scene.height-1)throw new RangeError('Route centres must be finite and within the map.');
+    if(!Number.isFinite(point?.x) || !Number.isFinite(point?.y) || !Number.isFinite(point?.z ?? 0) || point.x<0 || point.y<0 || point.x>scene.width-edgeInset(scene) || point.y>scene.height-edgeInset(scene))throw new RangeError('Route centres must be finite and within the map.');
     return {x:point.x,y:point.y,z:point.z ?? 0};
   });
   if(force || anchors.length===1)return anchors;
   const geometry=wallPassage?null:index ?? sceneIndex(scene);
-  const revealed=!dm && scene.fog?.enabled?new Set(scene.fog.revealed ?? []):null;
+  const revealed=!dm && scene.fog?.enabled?fogLookup(scene.fog):null;
   const clear=(a,b)=>!(geometry && firstWallContact(geometry,{from:a,to:b,radius:footprint})) && (!revealed || routeCells(a,b,scene).every(id=>revealed.has(id)));
   const step=tokenGridStep(scene,token),tiny=token.size<1;
   const columns=Math[tiny?'floor':'ceil'](scene.width/step),rows=Math[tiny?'floor':'ceil'](scene.height/step);

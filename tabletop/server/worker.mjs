@@ -53,7 +53,11 @@ export class TabletopRoom {
   async broadcast() {
     const sockets=this.ctx.getWebSockets().filter(ws=>!ws.deserializeAttachment()?.closed && ws.readyState!==2 && ws.readyState!==3);
     const online=new Set(sockets.map(ws=>ws.deserializeAttachment()?.actorId).filter(Boolean));
-    await Promise.all(sockets.map(async ws=>{
+    const peers=sockets.filter(ws=>ws.deserializeAttachment()?.updates).map(ws=>({
+      socket:ws,key:ws.deserializeAttachment().key,close:()=>this.closeSocket(ws,1008,'Game access ended.')
+    }));
+    await this.service.broadcast(peers,[...online]);
+    await Promise.all(sockets.filter(ws=>!ws.deserializeAttachment()?.updates).map(async ws=>{
       const attachment=ws.deserializeAttachment();if (!attachment?.key) return;
       try {
         const view=await this.service.view(attachment.key);
@@ -128,7 +132,7 @@ export class TabletopRoom {
       if(current?.closed || current?.expired || ws.readyState!==1 || !this.ctx.getWebSockets().includes(ws))return;
       if(this.expirePending(ws)){await this.scheduleHelloAlarm();return;}
       if(this.connectionCount(true)>=SOCKET_LIMITS.authenticated)throw new RoomError('This room has too many connections.');
-      ws.serializeAttachment({...current,key:input.key,actorId:view.self.id,validating:false});
+      ws.serializeAttachment({...current,updates:input.updates===true,key:input.key,actorId:view.self.id,validating:false});
       await this.scheduleHelloAlarm();
       await this.broadcast();
     } catch {this.closeSocket(ws);await this.scheduleHelloAlarm();}

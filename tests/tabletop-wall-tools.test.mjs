@@ -391,3 +391,28 @@ test('polyline Finish availability and copied committed vertices are independent
   assert.deepEqual(commands,[{type:'walls.add',segments:[segment(0,0,100,0)]}]);assert.equal(tools.getState().canFinish,false);
   gate.resolve(null);await submission;assert.equal(tools.getState().canFinish,false);
 });
+
+test('overlapping Room drags make one walkable outline, preserve partitions and undo in one step',async()=>{
+  const f=await fixture(), t=f.tools;
+  t.command=async action=>{
+    f.commands.push(action);
+    const next=await f.service.command(f.key,action);t.setView(next,scope);return next;
+  };
+  const drag=async (x,y,u,v)=>{t.down(point(x,y));await t.up(point(u,v));};
+  t.setMode('room');await drag(50,50,250,200);
+  t.setMode('line');await drag(150,100,150,150);
+  const original=(await f.service.read()).scene.walls;
+  t.setMode('room');await drag(250,300,100,100);
+  const read=async()=> (await f.service.read()).scene.walls;
+  const lines=async()=> (await read()).map(({a,b})=>[a.x+','+a.y,b.x+','+b.y].sort().join('-')).sort();
+  const want=['50,50-250,50','250,50-250,300','250,300-100,300','100,300-100,200','100,200-50,200','50,200-50,50','150,100-150,150']
+    .map(line=>line.split('-').sort().join('-')).sort();
+  assert.deepEqual(await lines(),want);
+  assert.equal(f.commands.length,3);assert.equal(t.mode,'room');
+  const byId=(a,b)=>a.id.localeCompare(b.id);
+  await t.restore('back');assert.deepEqual((await read()).toSorted(byId),original.toSorted(byId));
+  await t.restore('forward');assert.deepEqual(await lines(),want);
+  await drag(150,250,350,400);
+  assert.equal((await read()).filter(w=>w.a.y===300 && w.b.y===300 && Math.max(w.a.x,w.b.x)>150).length,0);
+  const before=await lines();await drag(150,150,200,200);assert.deepEqual(await lines(),before);
+});

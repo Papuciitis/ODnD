@@ -46,12 +46,12 @@ export async function roomRequest(service,request,action,onChange=()=>{}) {
     }
     if (method==='GET' && action==='view') return json(await service.view(key));
     if (method==='GET' && action==='exploration') return json(await service.getExploration(key));
-    if (method==='POST' && action==='exploration') return json(await service.updateExploration(key,await readJSON(request,45000)));
+    if (method==='POST' && action==='exploration') return json(await service.updateExploration(key,await readJSON(request,176000)));
     if (method==='GET' && action==='backup') return json(await service.exportCampaign(key));
     if (method==='GET' && /^assets\/[a-f0-9-]{36}$/.test(action)) return assetResponse(await service.mapAsset(key,action.slice(7)));
     if (method==='POST') {
       let view;
-      if (action==='command') view=await service.command(key,await readJSON(request,LIMITS.command));
+      if (action==='command') view=await service.command(key,await readJSON(request,LIMITS.command),{ack:request.headers.get('Accept')==='application/vnd.odnd.ack+json'});
       else if (action==='artwork') view=await service.setArtwork(key,await readJSON(request,LIMITS.image+4096));
       else if (action==='map') view=await service.uploadMap(key,await readJSON(request,LIMITS.image+4096));
       else if (action==='import') view=await service.importCampaign(key,await readJSON(request,LIMITS.backup));

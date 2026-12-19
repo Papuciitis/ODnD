@@ -1,4 +1,4 @@
-import {snapToken,tokenRadius} from './grid.mjs';
+import {snapToken,edgeInset,tokenRadius} from './grid.mjs';
 import {sceneIndex,firstWallContact,clipPath} from './spatial-geometry.mjs';
 
 const MAX_POINTS=256;
@@ -20,7 +20,7 @@ export function normalizeRoute({scene,token,start,points,altitudeOnly=false}){
   if(!Array.isArray(points) || points.length>MAX_POINTS)throw new RangeError('Use at most 256 route points, including the start.');
   const read=(raw,previous)=>{
     const p={x:finite(raw?.x ?? (altitudeOnly?previous?.x:undefined),'Route X'),y:finite(raw?.y ?? (altitudeOnly?previous?.y:undefined),'Route Y'),z:finite(raw?.z ?? previous?.z ?? 0,'Route height')};
-    if(p.x<0 || p.y<0 || p.x>scene.width-1 || p.y>scene.height-1)throw new RangeError('Route centres must lie within the map.');return p;
+    if(p.x<0 || p.y<0 || p.x>scene.width-edgeInset(scene) || p.y>scene.height-edgeInset(scene))throw new RangeError('Route centres must lie within the map.');return p;
   };
   const first=read(start),result=[first];let previous=first;
   for(const raw of points){

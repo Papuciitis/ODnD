@@ -97,3 +97,11 @@ for(const boundary of ['server','room','actor'])test(`late previous ${boundary} 
   old.state({...h.http,revision:100});h.flush();assert.equal(h.calls.scene,before+1);assert.equal(h.scope.view.self.id,replacement.self.id);
   if(boundary==='room'){socket.state(h.http);h.scope.receive(h.http);assert.equal(h.calls.scene,before+1,'Even direct stale-room delivery cannot bypass the app room check.');}
 });
+
+test('a chat-only revision preserves the live board, tools and open panes',t=>{
+  const h=fixture(t),current=h.scope.view;let logs=0;h.scope.renderLog=()=>logs++;
+  h.scope.receive({...current,revision:current.revision+1,log:[{text:'Roll initiative'}]},['dm']);
+  assert.equal(logs,1);assert.equal(h.calls.scene,0);assert.equal(h.calls.slates,0);assert.equal(h.calls.tools,0);
+  assert.equal(h.scope.view.revision,3);
+  assert.equal(h.scope.board.view.revision,3,'The board must observe the revision even when its scene remains unchanged.');
+});

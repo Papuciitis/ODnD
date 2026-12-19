@@ -105,6 +105,20 @@
           <p class="field-note">Switch maps for everyone. Each map keeps its own walls, tokens and exploration.</p>
           <label class="button primary full upload-button"><svg class="icon"><use href="#i-plus"/></svg>Add map<input id="map-add" type="file" accept="image/png,image/jpeg,image/webp" class="file-input"></label>
           <details class="map-manage">
+            <summary>Blank battlefield</summary>
+            <label class="field">Map size in squares
+              <select id="battlefield-size">
+                <option value="50">50 × 50</option>
+                <option value="100">100 × 100</option>
+                <option value="250">250 × 250</option>
+                <option value="500">500 × 500</option>
+                <option value="1000">1,000 × 1,000</option>
+              </select>
+            </label>
+            <p class="field-note">Adds a new map for everyone. Zoom in to see individual squares.</p>
+            <button type="button" class="button secondary full" id="map-blank">Add battlefield</button>
+          </details>
+          <details class="map-manage">
             <summary>Manage maps</summary>
             <label class="field">Map name<input id="map-title" maxlength="60" required></label>
             <button id="map-rename" class="button secondary full" type="button">Rename map</button>
@@ -113,20 +127,20 @@
             <div id="map-remove-list"></div>
           </details>
         </section>
-        <div class="field-row grid-fields"><label class="field">Grid size (px)<input id="grid-size" type="number" min="20" max="160" value="50"></label>
+        <div class="field-row grid-fields"><label class="field">Grid size (px)<input id="grid-size" type="number" min="2" max="160" value="50"></label>
         <button class="button secondary" id="apply-grid">Apply</button>
         </div>
         <label class="check-field"><input type="checkbox" id="show-grid" checked>Show grid</label>
         <label class="check-field"><input type="checkbox" id="reveal-map" aria-describedby="reveal-map-note">Reveal whole map to everyone</label>
         <p class="field-note" id="reveal-map-note">Shows terrain through walls, darkness and fog, even without tokens. Creatures still use individual sight; movement restrictions stay. Turning this off restores the saved fog and vision limits.</p>
         <label class="check-field"><input type="checkbox" id="remember-terrain" aria-describedby="exploration-note" checked>Remember explored terrain</label>
-        <p class="field-note" id="exploration-note">Visited terrain stays dim. For each player, the map syncs across devices with their private link. Unseen terrain stays black. Turning this off pauses learning and hides remembered terrain without clearing it.</p>
+        <p class="field-note" id="exploration-note">Previously seen squares stay dim. Creatures disappear when they leave sight. For each player, the map syncs across devices with their private link. Unseen terrain stays black. Turning this off pauses learning and hides remembered terrain without clearing it.</p>
         <button class="button quiet" id="clear-exploration">Clear exploration</button>
         <label class="check-field"><input type="checkbox" id="fog-enabled" checked>Manual square fog</label>
         <div class="button-row"><button class="button quiet" id="reveal-all">Reveal all squares</button>
         <button class="button quiet" id="conceal-all">Conceal all squares</button>
         </div>
-        <p class="field-note">Square fog is an additional concealment layer; clearing squares still respects walls, lighting and token sight. Use the eye brushes above the map to edit it. Changing grid size clears revealed squares.</p>
+        <p class="field-note">Square fog is an additional concealment layer; clearing squares still respects walls, lighting and token sight. Use the eye brushes above the map to edit it. Resizing the grid resets painted fog and explored squares on this map.</p>
         </details>
       <section class="inspector-section initiative-section"><div class="section-title"><h3>Initiative</h3><span id="round-label">Exploring</span></div><p class="initiative-note">Enter your dice total, or roll a d20 with your bonus. Highest goes first.</p><div id="initiative-list"></div><div class="button-row" data-dm><button class="button secondary" id="start-combat">Start turns</button><button class="button secondary" id="next-turn" hidden>Next turn</button><button class="text-button" id="end-combat" hidden>End</button></div></section>
       <section class="inspector-section dice-section"><div class="section-title"><h3>Dice</h3><svg class="icon"><use href="#i-dice"/></svg></div><form id="dice-form"><label class="sr-only" for="dice-formula">Dice expression</label><input id="dice-formula" value="1d20" maxlength="16" autocomplete="off"><button class="button primary" type="submit">Roll</button></form><div class="quick-dice"><button data-dice="1d4">d4</button><button data-dice="1d6">d6</button><button data-dice="1d8">d8</button><button data-dice="1d10">d10</button><button data-dice="1d12">d12</button><button data-dice="1d20">d20</button></div><div id="game-log" class="game-log" role="log" aria-label="Shared dice and game log"></div></section>

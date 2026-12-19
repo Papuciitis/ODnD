@@ -192,3 +192,86 @@ export class WallHistory {
     if(this.back.length>20)this.back.shift();
   }
 }
+
+// A Room gesture owns a closed group of orthogonal edges. Reconstruct it
+// from the actual walls, so undo, imported rooms and subsequent cuts agree.
+function roomLoops(scene){
+  const groups=new Map(),key=p=>p.x+','+p.y;
+  for(const w of scene.walls){
+    if(!w.groupId)continue;
+    if(!groups.has(w.groupId))groups.set(w.groupId,[]);
+    groups.get(w.groupId).push(w);
+  }
+  const loops=[];
+  for(const group of groups.values()){
+    const ends=new Map();
+    const add=p=>ends.set(key(p),(ends.get(key(p)) || 0)+1);
+    for(const w of group){add(w.a);add(w.b);}
+    const doors=(scene.doors || []).filter(d=>ends.get(key(d.a))===1 && ends.get(key(d.b))===1);
+    for(const d of doors){add(d.a);add(d.b);}
+    const loop=group.concat(doors);
+    if(loop.length>=4 && [...ends.values()].every(n=>n===2) && loop.every(({a,b})=>a.x===b.x || a.y===b.y))loops.push(loop);
+  }
+  return loops;
+}
+
+function spansAt(loop,y){
+  const xs=loop.filter(({a,b})=>(a.y>y)!==(b.y>y)).map(w=>w.a.x).sort((a,b)=>a-b);
+  const spans=[];
+  for(let i=0;i<xs.length;i+=2)spans.push([xs[i],xs[i+1]]);
+  return spans;
+}
+
+// Sweep only at corner heights. Cost depends on the number of walls,
+// even when one room covers a million grid squares.
+export function mergeRoom(scene,points){
+  const xs=points.map(p=>p.x),ys=points.map(p=>p.y);
+  const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+  const levels=loops=>[...new Set(loops.flatMap(loop=>loop.flatMap(w=>[w.a.y,w.b.y])))].sort((a,b)=>a-b);
+  const rectangle=edges(points);
+  const overlaps=roomLoops(scene).filter(loop=>{
+    const cuts=levels([rectangle,loop]);
+    return cuts.some((y,i)=>i && y>top && cuts[i-1]<bottom &&
+      spansAt(loop,(y+cuts[i-1])/2).some(([a,b])=>b>left && a<right));
+  });
+  if(!overlaps.length)return null;
+  const loops=[...overlaps,rectangle],cuts=levels(loops),perimeter=[];
+  let above=[],vertical=new Map();
+  for(const [i,y] of cuts.entries()){
+    const below=[],next=cuts[i+1],active=new Map();
+    if(next!==undefined){
+      const spans=loops.flatMap(loop=>spansAt(loop,(y+next)/2)).sort((a,b)=>a[0]-b[0]);
+      for(const [a,b] of spans){
+        if(!below.length || a>below.at(-1))below.push(a,b);
+        else below[below.length-1]=Math.max(below.at(-1),b);
+      }
+    }
+    // Exactly one side occupied means an outside edge.
+    const corners=new Set(above);
+    for(const x of below){
+      if(!corners.delete(x))corners.add(x);
+      const edge=vertical.get(x) || {a:{x,y},b:{x,y}};
+      if(!vertical.has(x))perimeter.push(edge);
+      edge.b.y=next;active.set(x,edge);
+    }
+    const ends=[...corners].sort((a,b)=>a-b);
+    for(let j=0;j<ends.length;j+=2)perimeter.push({a:{x:ends[j],y},b:{x:ends[j+1],y}});
+    above=below;vertical=active;
+  }
+  // Leave doors, traps, secret walls and hand-drawn partitions in place.
+  const remove=overlaps.flat().filter(w=>!('open' in w) && !w.trapped && !w.hidden).map(w=>w.id);
+  const discard=new Set(remove),keep=scene.walls.filter(w=>!discard.has(w.id)).concat(scene.doors || []);
+  const walls=[];
+  for(const edge of perimeter){
+    const covered=keep.filter(w=>separation(edge,w)<=EPS).map(w=>interval(edge,w)).filter(([a,b])=>b>a).sort((a,b)=>a[0]-b[0]);
+    let cursor=0;
+    for(const [a,b] of covered){
+      if(a>cursor+EPS)walls.push(piece(edge,cursor,a));
+      cursor=Math.max(cursor,b);
+    }
+    if(cursor<1-EPS)walls.push(piece(edge,cursor,1));
+  }
+  const signature=rows=>rows.map(w=>[w.a,w.b].map(p=>p.x+','+p.y).sort().join(':')).sort().join('|');
+  if(signature(walls)===signature(scene.walls.filter(w=>discard.has(w.id))))return {unchanged:true};
+  return {remove,walls,doors:[]};
+}

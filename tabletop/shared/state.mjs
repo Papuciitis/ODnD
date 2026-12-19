@@ -1,5 +1,5 @@
 import {damagePlan} from '../web/damage.mjs';
-import {snapToken} from '../web/grid.mjs';
+import {snapToken,edgeInset,MAX_CELLS,SMALL_GRID,paintCells,fogHas} from '../web/grid.mjs';
 import Conditions from '../../web/character-conditions.js';
 import {createAdventure} from './adventure.mjs';
 import {BACKUP_BYTES} from '../web/campaign-backup.mjs';
@@ -8,7 +8,7 @@ import {normalizeSpatialProfile,normalizeSpatialRangeOverrides,effectiveSpatialP
 import {createVisibilityContext,visionForActor} from '../web/spatial-visibility.mjs';
 
 export const VERSION = 1;
-export const LIMITS = Object.freeze({players:12, tokens:128, cells:10000, image:1500000, backup:BACKUP_BYTES,command:70000});
+export const LIMITS = Object.freeze({players:12, tokens:128, cells:MAX_CELLS, image:1500000, backup:BACKUP_BYTES,command:70000});
 
 export class RoomError extends Error {
   constructor(message, status = 400) { super(message); this.status = status; }
@@ -47,8 +47,13 @@ export const cellCount = scene => columns(scene) * Math.ceil(scene.height / scen
 export function cellAt(scene,x,y) {
   return Math.floor(y/scene.gridSize)*columns(scene)+Math.floor(x/scene.gridSize);
 }
+export function emptyFog(scene,open){
+  const enabled=scene.fog.enabled,count=cellCount(scene);
+  if(count>SMALL_GRID)return {enabled,revealed:[],open,pages:{}};
+  return {enabled,revealed:open?Array.from({length:count},(_,i)=>i):[]};
+}
 export function isRevealed(scene,x,y) {
-  return !scene.fog.enabled || scene.fog.revealed.includes(cellAt(scene,x,y));
+  return !scene.fog.enabled || fogHas(scene.fog,cellAt(scene,x,y));
 }
 export function requireDM(actor) {
   if (actor.role !== 'dm') throw new RoomError('Only the DM can change this.',403);
@@ -255,7 +260,7 @@ export function tokenFrom(raw,scene) {
   const size=numeric(raw.size ?? 1,.25,6,'Token size');
   const sizeCategory=['Tiny','Small','Medium','Large','Huge','Gargantuan','Colossal'].includes(raw.sizeCategory)?raw.sizeCategory:
     size<1?'Tiny':size<2?'Medium':size<3?'Large':size<4?'Huge':size<6?'Gargantuan':'Colossal';
-  const position={x:numeric(raw.x ?? 325,0,scene.width-1,'Token X'),y:numeric(raw.y ?? 525,0,scene.height-1,'Token Y')};
+  const position={x:numeric(raw.x ?? 325,0,scene.width-edgeInset(scene),'Token X'),y:numeric(raw.y ?? 525,0,scene.height-edgeInset(scene),'Token Y')};
   if(size<1 && !raw.positionFree)Object.assign(position,snapToken(scene,{size},position));
   return {
     id: typeof raw.id === 'string' && /^[a-z0-9-]{6,64}$/i.test(raw.id) ? raw.id : uid(),
@@ -273,7 +278,7 @@ export function tokenFrom(raw,scene) {
 }
 export function initialScene() {
   const scene = {name:'The old watchtower',width:1600,height:1000,gridSize:50,showGrid:true,gridOpacity:.6,
-    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],doors:[],spatialRevision:0,lights:[],ambient:'daylight',revealMap:false,rememberTerrain:true,explorationId:uid(),
+    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],doors:[],spatialRevision:0,lights:[],ambient:'daylight',revealMap:false,rememberTerrain:true,explorationTiles:true,explorationId:uid(),
     fog:{enabled:true,revealed:[]},tokens:[],templates:[],notes:[],combat:{active:false,order:[],index:0,round:1}};
   for (let y=7;y<18;y++) for (let x=0;x<14;x++) scene.fog.revealed.push(y*32+x);
   scene.tokens = [
@@ -318,7 +323,11 @@ export function project(room,actor,runtime={}) {
   if (!dm) delete scene.combat.index;
   return {version:VERSION,id:room.id,name:room.name,revision:room.revision,savedAt:room.savedAt,
     self:{id:actor.id,name:actor.name,role:actor.role},players:copy(room.players),scene,
-    log:copy(room.log.filter(event=>(!event.privateTo || event.privateTo===actor.id) && (dm || !event.tokenId || visibleIds.has(event.tokenId))))};
+    log:projectLog(room,actor,visibleIds)};
+}
+export function projectLog(room,actor,visibleIds){
+  return copy(room.log.filter(event=>(!event.privateTo || event.privateTo===actor.id) &&
+    (actor.role==='dm' || !event.tokenId || visibleIds.has(event.tokenId))));
 }
 function tokenById(room,id) {
   const token = room.scene.tokens.find(t => t.id === id);
@@ -655,21 +664,27 @@ export function applyCommand(room,actor,command,runtime={}) {
       scene.rememberTerrain=flag(command.enabled);break;
     case 'fog.reset-exploration':
       if(Object.keys(command).some(key=>!['type','requestId'].includes(key)))throw new RoomError('Clear exploration accepts no additional settings.');
-      scene.explorationId=uid();break;
+      scene.explorationTiles=true;scene.explorationId=uid();break;
     case 'fog.paint': {
-      if (!Array.isArray(command.cells) || command.cells.length>LIMITS.cells) throw new RoomError('Invalid fog brush stroke.');
-      const reveal=flag(command.reveal), cells=new Set(scene.fog.revealed);
+      if (!Array.isArray(command.cells) || command.cells.length>SMALL_GRID) throw new RoomError('Invalid fog brush stroke.');
+      const reveal=flag(command.reveal);
+      if(scene.fog.pages){
+        for(const c of command.cells)whole(c,0,cellCount(scene)-1,'Map cell');
+        scene.fog=paintCells(scene.fog,command.cells,reveal);break;
+      }
+      const cells=new Set(scene.fog.revealed);
       for (const c of command.cells) { whole(c,0,cellCount(scene)-1,'Map cell'); reveal ? cells.add(c) : cells.delete(c); }
       scene.fog.revealed=[...cells].sort((a,b)=>a-b); break;
     }
-    case 'fog.all': scene.fog.revealed=flag(command.reveal) ? Array.from({length:cellCount(scene)},(_,i)=>i) : []; break;
+    case 'fog.all':
+      scene.fog=emptyFog(scene,flag(command.reveal));break;
     case 'scene.grid': {
       const before=[scene.gridSize,scene.distancePerSquare,scene.distanceUnit];
-      const grid=whole(command.gridSize ?? scene.gridSize,20,160,'Grid size');
+      const grid=whole(command.gridSize ?? scene.gridSize,2,160,'Grid size');
       if (Math.ceil(scene.width/grid)*Math.ceil(scene.height/grid)>LIMITS.cells) throw new RoomError('Choose a larger grid size.');
       if (grid!==scene.gridSize) {
-        scene.gridSize=grid; scene.fog.revealed=[];
-        for(const token of scene.tokens)if(token.size<1)Object.assign(token,snapToken(scene,token,token));
+        scene.gridSize=grid;scene.fog=emptyFog(scene,false);scene.explorationTiles=true;scene.explorationId=uid();
+        for(const token of scene.tokens)if(!token.positionFree)Object.assign(token,snapToken(scene,token,token));
       }
       if (command.showGrid!==undefined) scene.showGrid=flag(command.showGrid);
       if (command.gridOpacity!==undefined) scene.gridOpacity=numeric(command.gridOpacity,.2,.9,'Grid contrast');
@@ -710,15 +725,29 @@ export function validateImage(data) {
 export function importedScene(raw) {
   if (!raw || typeof raw !== 'object' || !raw.fog || !Array.isArray(raw.tokens)) throw new RoomError('The campaign has no valid scene.');
   const scene={name:label(raw.name,'Imported scene'),width:whole(raw.width,100,4096,'Map width'),
-    height:whole(raw.height,100,4096,'Map height'),gridSize:whole(raw.gridSize,20,160,'Grid size'),
+    height:whole(raw.height,100,4096,'Map height'),gridSize:whole(raw.gridSize,2,160,'Grid size'),
     showGrid:flag(raw.showGrid),gridOpacity:numeric(raw.gridOpacity ?? .6,.2,.9,'Grid contrast'),
     distancePerSquare:numeric(raw.distancePerSquare ?? 5,.01,10000,'Distance per square'),
     distanceUnit:raw.distanceUnit==='m'?'m':'ft',mapAsset:'sample',fog:{enabled:flag(raw.fog.enabled),revealed:[]},tokens:[],
     templates:[],notes:[],walls:[],spatialRevision:0,lights:raw.lights,ambient:raw.ambient,revealMap:raw.revealMap,rememberTerrain:raw.rememberTerrain,explorationId:uid(),combat:{active:false,order:[],index:0,round:1}};
-  if (cellCount(scene)>LIMITS.cells || raw.tokens.length>LIMITS.tokens || !Array.isArray(raw.fog.revealed) || raw.fog.revealed.length>LIMITS.cells) {
+  if (cellCount(scene)>LIMITS.cells || raw.tokens.length>LIMITS.tokens || !Array.isArray(raw.fog.revealed) || raw.fog.revealed.length>SMALL_GRID) {
     throw new RoomError('The imported scene exceeds the table limits.');
   }
   scene.fog.revealed=[...new Set(raw.fog.revealed.map(c=>whole(c,0,cellCount(scene)-1,'Map cell')))];
+  if(raw.explorationTiles!==undefined)scene.explorationTiles=flag(raw.explorationTiles);
+  if(cellCount(scene)>SMALL_GRID){
+    if(!scene.explorationTiles || !raw.fog.pages || typeof raw.fog.pages!=='object' || Array.isArray(raw.fog.pages) || scene.fog.revealed.length)
+      throw new RoomError('Invalid large map fog.');
+    scene.fog=emptyFog(scene,flag(raw.fog.open));
+    for(const [key,row] of Object.entries(raw.fog.pages)){
+      if(!/^(0|[1-9][0-9]{0,3})$/.test(key) || +key*1024>=cellCount(scene) || !Array.isArray(row) || row.length!==32)
+        throw new RoomError('Invalid fog page.');
+      scene.fog.pages[key]=row.map((value,i)=>{
+        const bits=Math.max(0,cellCount(scene)-(+key*1024+i*32));
+        return whole(value,bits>=32?-2147483648:0,bits>=32?2147483647:2**bits-1,'Fog word');
+      });
+    }
+  }
   scene.walls=raw.walls;scene.doors=raw.doors;
   spatialDefaults(scene);
   scene.tokens=raw.tokens.map(t=>{

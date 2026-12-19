@@ -15,9 +15,9 @@ async function nearCapacityCampaign() {
   const mapDataUrl='data:image/png;base64,YQ==';
   await service.uploadMap(dm.key,{dataUrl:mapDataUrl,width:800,height:600});
   const room=await service.read(),privateToken=room.scene.tokens.find(token=>token.id===own.id),count=40;
-  // Fill the player's actual 512 by 384 exploration mask so the near-limit
+  // Fill the player's actual 16 by 12 exploration mask so the near-limit
   // export includes every byte reserved for their private terrain.
-  const mask=Buffer.alloc(512*384/8,255).toString('base64');
+  const mask=Buffer.alloc(16*12/8,255).toString('base64');
   await service.updateExploration('b'.repeat(64),{explorationId:room.scene.explorationId,mask});
   const exploration={[guest.self.id]:mask};
   const snapshot=async current=>({...await service.campaignBackup(current),exploration});

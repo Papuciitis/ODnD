@@ -6,7 +6,7 @@ import * as Backup from '../tabletop/web/campaign-backup.mjs';
 
 const binary=(size,values={})=>Array.from({length:size},(_,i)=>String.fromCharCode(values[i] || 0)).join('');
 const b64=value=>Buffer.from(value,'latin1').toString('base64');
-const dimensions=scene=>{const scale=Math.min(1,512/Math.max(scene.width,scene.height)),width=Math.ceil(scene.width*scale),height=Math.ceil(scene.height*scale);return {width,height,bytes:Math.ceil(width*height/8)};};
+const dimensions=scene=>{const width=Math.ceil(scene.width/scene.gridSize),height=Math.ceil(scene.height/scene.gridSize);return {width,height,bytes:Math.ceil(width*height/8)};};
 class TrackedStore extends MemoryStore {
   constructor(){super();this.reads=[];this.writes=[];}
   async get(key){this.reads.push(key);return super.get(key);}
@@ -107,7 +107,7 @@ test('a failed room restore removes staged new-epoch masks and keeps the previou
 });
 
 test('sparse delta uses ordered uint16 little-endian byte runs, merges correctly and rejects malformed overlaps',async()=>{
-  assert.equal(typeof Backup.explorationDelta,'function');const h=await fixture(),old=binary(h.size,{0:1}),packed=binary(h.size,{0:1,15:3,16:128,1000:4});
+  assert.equal(typeof Backup.explorationDelta,'function');const h=await fixture(),old=binary(h.size,{0:1}),packed=binary(h.size,{0:1,15:3,16:128,77:4});
   assert.equal(Backup.explorationDelta(old,old),null);assert.equal(Backup.explorationDelta(binary(h.size),old),null,'No removed bit becomes a clearing operation.');
   const sparse=Backup.explorationDelta(packed,old);assert.equal(typeof sparse.runs,'string');assert.equal(sparse.mask,undefined);
   const bytes=Buffer.from(sparse.runs,'base64');assert.equal(bytes.readUInt16LE(0),15);assert.equal(bytes.readUInt16LE(2),2);assert.equal(bytes[4],3);assert.equal(bytes[5],128);
@@ -118,8 +118,9 @@ test('sparse delta uses ordered uint16 little-endian byte runs, merges correctly
   assert.deepEqual(Backup.explorationDelta('\xff\xff','\0\0'),{mask:b64('\xff\xff')});assert.throws(()=>Backup.explorationDelta('\u0100','\0'));
 });
 
-test('the 512-square maximum mask and final byte sparse offset fit the private request limit',async()=>{
+test('legacy 512-square image masks and their final sparse offset remain readable until a reset',async()=>{
   const h=await fixture();const view=await h.service.uploadMap(h.dm.key,{dataUrl:'data:image/png;base64,YQ==',width:4096,height:4096});h.epoch=view.scene.explorationId;
+  const legacy=await h.storage.get('room');delete legacy.scene.explorationTiles;await h.storage.put('room',legacy);
   const packed=binary(32768,{32767:128}),delta=Backup.explorationDelta(packed),bytes=Buffer.from(delta.runs,'base64');assert.equal(bytes.readUInt16LE(0),32767);
   assert.equal((await post(h,delta)).status,200);assert.equal((await h.api('GET')).body.mask,b64(packed));
   assert.equal((await post(h,{mask:b64(binary(32768,{0:1,32767:128}))})).status,200);assert.equal((await h.api('GET')).body.mask,b64(binary(32768,{0:1,32767:128})));
@@ -128,7 +129,25 @@ test('the 512-square maximum mask and final byte sparse offset fit the private r
 test('private masks reserve backup capacity without loading masks during save',async()=>{
   const h=await fixture(),backup=await h.service.campaignBackup(await h.service.read());
   const empty={...backup,exploration:{}},base=Buffer.byteLength(JSON.stringify(empty));
-  const candidate={...empty,padding:'x'.repeat(Backup.BACKUP_BYTES-base-1000)};assert.doesNotThrow(()=>Backup.campaignBackupJSON(candidate));
+  const candidate={...empty,padding:'x'.repeat(Backup.BACKUP_BYTES-base-150)};assert.doesNotThrow(()=>Backup.campaignBackupJSON(candidate));
   assert.throws(()=>h.service.validateBackup(candidate, h.room),/backup limit/,'Supported player masks must fit before a room is saved or imported.');
   assert.throws(()=>Backup.campaignBackupJSON({ok:true},Backup.BACKUP_BYTES),/backup limit/);
+});
+
+test('legacy player memory survives backup restore until an explicit reset moves the map to tiles',async()=>{
+  const h=await fixture(),legacy=await h.service.read();
+  delete legacy.scene.explorationTiles;
+  await h.storage.put('room',legacy);
+  const old=Buffer.alloc(512*320/8,9).toString('base64');
+  assert.equal((await post(h,{mask:old})).status,200);
+  const backup=await h.service.exportCampaign(h.dm.key);
+  await h.service.importCampaign(h.dm.key,backup);
+  assert.equal((await h.api('GET')).body.mask,old);
+  const reset=await h.service.command(h.dm.key,{type:'fog.reset-exploration'});
+  assert.equal(reset.scene.explorationTiles,true);
+  assert.equal((await h.api('GET')).body.mask,'');
+  const current={explorationId:reset.scene.explorationId,mask:Buffer.alloc(80,5).toString('base64')};
+  assert.equal((await h.api('POST',h.aKey,current)).status,200);
+  assert.deepEqual((await h.api('GET')).body,current);
+  assert.equal((await post(h,{mask:old})).status,409);
 });
