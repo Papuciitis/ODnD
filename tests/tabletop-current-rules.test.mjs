@@ -36,9 +36,11 @@ test('built tabletop loads typed vision after checks and derives only eligible c
     assert.equal(projected().normalVision,false);
     const ranges=()=>Object.fromEntries(projected().automaticSenses.map(row=>[row.kind,row.range.feet]));
     assert.deepEqual(ranges(),{aurasight:40,echosight:120});
-    monk.level=12;assert.deepEqual(ranges(),{aurasight:40,echosight:120});
+    monk.level=2;assert.deepEqual(ranges(),{aurasight:45,echosight:140});
+    monk.level=12;assert.deepEqual(ranges(),{aurasight:95,echosight:340});
     monk.build.choices[group.id].push(oracle.id);
-    assert.deepEqual(ranges(),{aurasight:45,echosight:140});
+    assert.deepEqual(ranges(),{aurasight:95,echosight:340});
+    monk.level=1;assert.deepEqual(ranges(),{aurasight:40,echosight:120});
     monk.build.choices[group.id]=[];assert.equal(projected().normalVision,true);
     const monsters=current.find(section=>section.key==='monsters').entries;
     const profileFor=name=>monsterSpatialProfile(monsters.find(entry=>entry.name===name));

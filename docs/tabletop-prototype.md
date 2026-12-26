@@ -377,7 +377,9 @@ identified constructs and undead. The GM can override these defaults.
 These are tabletop display conventions. Opaque walls, closed doors, manual
 fog and GM hiding still apply. A target outline alone never reveals terrain.
 Blind Oracle replaces ordinary sight with 40 ft aura vision and 120 ft
-echosight. Only another selection of that upgrade adds 5 ft and 20 ft.
+echosight at character level 1. Each character level after the first adds
+5 ft of aura vision and 20 ft of echosight, including levels in other classes.
+At level 12 the ranges are 95 ft and 340 ft. Echosight requires hearing.
 For an unknown or “perfect” range use **Set range**. **Clear range** returns
 it to unresolved. Conditional abilities and special circumstances may need
 manual activation or GM adjudication. Inventory comes from the owner's browser.
