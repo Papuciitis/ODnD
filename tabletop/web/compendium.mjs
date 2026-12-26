@@ -1,7 +1,10 @@
 import {Bestiary, byName, searchTerms} from './bestiary.mjs';
+import {CampaignEntities} from './campaign-entities.mjs';
 import {characterStats, monsterStats, monsterHP} from './resources.mjs';
 
 const pageSize = 40;
+const isEntity = kind => kind === 'entity' || kind === 'campaign';
+const isCreature = kind => kind === 'monster' || isEntity(kind);
 const labels = {type: 'Type', theme: 'Theme', family: 'Family', size: 'Size', cr: 'CR', sort: 'Sort'};
 const ordering = [['', 'Name'], ['cr', 'Lowest CR'], ['strongest', 'Highest CR']];
 
@@ -47,7 +50,7 @@ function searchNames(entries, kind, query) {
 }
 
 export class Compendium {
-  constructor({getView, getScope, sources, place, selectToken}) {
+  constructor({getView, getScope, sources, place, selectToken, requestEntities}) {
     Object.assign(this, {getView, getScope, sources, place, selectToken});
     this.revision = 0;
     this.element = element('section', 'compendium');
@@ -73,7 +76,9 @@ export class Compendium {
     this.kind = element('select');
     this.kind.id = 'compendium-kind';
     this.kind.setAttribute('aria-label', 'Compendium source');
-    setOptions(this.kind, [['all', 'All entries'], ['monster', 'Monster templates'], ['entity', 'Saved entities'], ['character', 'Saved characters']]);
+    setOptions(this.kind, [['all', 'All entries'], ['monster', 'Monster templates'], ['entity', 'Saved entities'],
+      ['campaign', 'Campaign entities'], ['character', 'Saved characters']]);
+    this.campaign = new CampaignEntities(this, requestEntities);
     this.builder = builderLink('Entity Builder');
     this.builder.id = 'compendium-builder';
     this.filters = element('div', 'compendium-filters');
@@ -86,7 +91,8 @@ export class Compendium {
     this.hint = element('p', 'slate-note compendium-hint');
     this.list = element('div', 'compendium-list');
     this.list.id = 'compendium-list';
-    this.element.append(heading, label, this.kind, this.builder, this.filters, this.hint, this.list);
+    this.element.append(heading, label, this.kind, this.builder, this.campaign.refresh, this.campaign.status,
+      this.filters, this.hint, this.list);
 
     const refresh = () => {
       this.limit = pageSize;
@@ -95,7 +101,7 @@ export class Compendium {
     this.search.oninput = refresh;
     this.kind.onchange = () => {
       this.limit = pageSize;
-      this.activate();
+      return this.activate();
     };
     for (const select of Object.values(this.selects)) select.onchange = refresh;
     this.resetSession();
@@ -136,7 +142,8 @@ export class Compendium {
   // A slow source read must not repopulate an invalidated catalog or another room.
   invalidate() {
     this.revision++;
-    this.book = this.catalog = this.references = this.loading = this.signature = null;
+    this.campaign.reset();
+    this.visibleBook = this.book = this.catalog = this.references = this.loading = this.signature = null;
     this.entityStamp = this.entityError = null;
     this.entityCount = 0;
     this.list.replaceChildren();
@@ -196,7 +203,14 @@ export class Compendium {
     this.entityError = error;
     this.entityCount = copies.length;
     this.signature = null;
-    for (const [key, choices] of Object.entries(this.book.options)) {
+  }
+
+  showBook(book) {
+    if (this.visibleBook === book) return;
+    this.visibleBook = book;
+    this.signature = null;
+    this.revision++;
+    for (const [key, choices] of Object.entries(book?.options || {})) {
       setOptions(this.selects[key], [['', 'Any'], ...choices]);
     }
   }
@@ -206,13 +220,18 @@ export class Compendium {
     return this.render(connected);
   }
 
-  entityEntry(source) {
+  localEntity(source) {
     const library = this.catalog?.entities;
     const row = library?.list().find(row => row.id === source.id);
     if (!row || row.revision !== source.entityRevision) {
       throw new Error('This entity changed or was removed. Reopen the compendium to choose a current copy.');
     }
-    return library.tableEntry(row);
+    return row;
+  }
+
+  entityEntry(source) {
+    const row = source.kind === 'campaign' ? this.campaign.lookup(source).draft : this.localEntity(source);
+    return this.catalog.entities.tableEntry(row);
   }
 
   render(connected = this.connected) {
@@ -226,13 +245,19 @@ export class Compendium {
     const view = this.getView();
     const dm = view.self.role === 'dm';
     this.kind.hidden = this.builder.hidden = !dm;
+    // Abandon an interrupted read or write. Reconnect may fetch the list,
+    // but must never resubmit a change with an uncertain result.
+    if (!connected && this.campaign.pending) this.campaign.reset();
     this.search.placeholder = dm ? 'Name or keyword' : 'Character or summon';
     if (dm && !this.book) {
       this.loading ??= this.load(this.revision);
       return this.loading;
     }
 
-    const includeMonsters = dm && this.kind.value !== 'character';
+    const campaign = dm && this.kind.value === 'campaign';
+    const book = campaign ? this.campaign.book : this.book;
+    this.showBook(book);
+    const includeMonsters = dm && this.kind.value !== 'character' && !!book;
     this.filters.hidden = !includeMonsters;
     const filters = {};
     if (includeMonsters) {
@@ -242,14 +267,14 @@ export class Compendium {
     }
     const secondary = ['family', 'size', 'cr', 'sort'].filter(key => filters[key]).length;
     this.moreLabel.textContent = secondary ? 'More filters (' + secondary + ')' : 'More filters';
-    const onlyMonsters = ['monster', 'entity'].includes(this.kind.value) || Object.keys(filters).some(key => key !== 'sort');
+    const onlyMonsters = isCreature(this.kind.value) || Object.keys(filters).some(key => key !== 'sort');
     const local = dm ? (onlyMonsters ? [] : this.sources.characters())
       : view.scene.tokens.filter(token => token.ownerId === view.self.id);
     const query = this.search.value;
     const signature = JSON.stringify([connected, query, this.kind.value, filters, this.limit, local]);
     if (signature === this.signature) return;
 
-    const rows = includeMonsters ? this.book.find(filters, query, this.kind.value) : [];
+    const rows = includeMonsters ? book.find(filters, query, this.kind.value) : [];
     if (local.length) {
       rows.push(...searchNames(local, dm ? 'character' : 'token', query));
       if (!filters.sort) rows.sort(byName);
@@ -257,14 +282,23 @@ export class Compendium {
     this.signature = signature;
     this.hint.textContent = dm ? 'Drag to the map or choose Place.' : 'Drag to move or select to inspect.';
     if (dm && this.kind.value === 'entity') this.hint.textContent = 'Drag to the map or choose Place. Each copy keeps its own stats.';
+    if (campaign) this.hint.textContent = 'Available on every map in this campaign. Placed copies keep their own stats.';
     this.count.textContent = String(rows.length);
     this.count.setAttribute('aria-label', rows.length + (rows.length === 1 ? ' entry' : ' entries'));
     const revision = this.revision;
     const current = () => this.current(revision) && signature === this.signature;
+    this.campaign.buttons = [];
     this.list.replaceChildren(...rows.slice(0, this.limit).map(row => this.card(row, current)));
+    this.campaign.sync();
+    if (campaign && !this.campaign.attempted && this.campaign.available()) return this.campaign.run('load');
+    if (campaign && !book) {
+      if (!this.catalog.entities) this.hint.textContent = 'Reload the page to use the entity library.';
+      return;
+    }
     if (!rows.length) {
       const emptyLibrary = dm && this.kind.value === 'entity' && !this.entityCount;
-      const message = emptyLibrary ? this.entityError || 'Save a creature in Entity Builder on this site in the same browser to see it here.'
+      const message = campaign && !book.rows.length ? 'In Saved entities, choose Save to campaign to add a creature here.'
+        : emptyLibrary ? this.entityError || 'Save a creature in Entity Builder on this site in the same browser to see it here.'
         : !dm && !local.length ? 'Ask the GM to assign a character or summon.'
         : 'No matches. Try another search or clear the filters.';
       this.list.append(element('p', 'slate-note', message));
@@ -287,7 +321,7 @@ export class Compendium {
     card.addEventListener('dragstart', event => {
       if (!this.connected || !current()) return event.preventDefault();
       const data = {kind: row.kind, id: row.id, revision: this.revision};
-      if (row.kind === 'entity') data.entityRevision = row.entityRevision;
+      if (isEntity(row.kind)) data.entityRevision = row.entityRevision;
       event.dataTransfer.setData('application/x-vara-source', JSON.stringify(data));
       event.dataTransfer.effectAllowed = token ? 'move' : 'copy';
     });
@@ -296,8 +330,8 @@ export class Compendium {
     const summary = element('summary');
     const title = element('span', 'compendium-title');
     let description = token ? row.entry.sizeCategory + ' · ' + row.entry.kind : 'Saved character';
-    if (row.kind === 'monster' || row.kind === 'entity') {
-      description = [row.kind === 'entity' && 'Saved entity', row.size, row.type].filter(Boolean).join(' · ');
+    if (isCreature(row.kind)) {
+      description = [row.kind === 'campaign' ? 'Campaign entity' : row.kind === 'entity' && 'Saved entity', row.size, row.type].filter(Boolean).join(' · ');
       const rating = element('span', 'compendium-cr');
       rating.append(element('small', '', 'CR'), element('span', '', row.challenge === null ? '—' : row.cr));
       summary.append(rating);
@@ -316,15 +350,17 @@ export class Compendium {
     });
     action.disabled = !this.connected;
     card.append(details, action);
+    if (isEntity(row.kind)) card.append(this.campaign.actions(row, current));
     return card;
   }
 
   describe(row, body) {
     try {
       let stats = row.entry;
-      if (row.kind === 'monster' || row.kind === 'entity') {
+      if (isCreature(row.kind)) {
         body.append(element('p', '', [row.family, ...row.themes].join(' · ')));
-        body.append(row.kind === 'entity' ? builderLink('Edit entity', 'entity', row.id) : builderLink('Build a copy', 'base', row.id));
+        if (row.kind === 'entity') body.append(builderLink('Edit entity', 'entity', row.id));
+        if (row.kind === 'monster') body.append(builderLink('Build a copy', 'base', row.id));
         stats = monsterStats(row.entry);
       } else if (row.kind === 'character') {
         const {rules, catalog} = this.references;
@@ -339,10 +375,10 @@ export class Compendium {
       }
       const text = stats.statblock?.rules || stats.statblock?.notes;
       if (text) body.append(element('p', '', text));
-      else if (row.kind !== 'entity') body.append(element('p', '', 'Open the linked sheet for full details.'));
+      else if (!isEntity(row.kind)) body.append(element('p', '', 'Open the linked sheet for full details.'));
     } catch (error) {
       const hp = row.entry.details?.hp;
-      const message = (row.kind === 'monster' || row.kind === 'entity') && !monsterHP(hp)
+      const message = isCreature(row.kind) && !monsterHP(hp)
         ? 'HP: ' + (hp || 'unknown') + '\nSet maximum HP when placing this creature.' : error.message;
       body.append(element('p', '', message));
     }

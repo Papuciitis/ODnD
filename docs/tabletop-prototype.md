@@ -400,7 +400,7 @@ A creature marker does not track the creature when it moves. Each scene supports
 64 static markers with labels up to 120 characters. Replacing the map clears its
 map-anchored walls, free lights and markers.
 
-### Personal creatures in Entity Builder
+### Personal and campaign creatures in Entity Builder
 
 The GM can open **Field guide → Entity Builder** in a second tab. Start from a
 blank creature, use **Build a copy** on a template or open a configured card
@@ -410,15 +410,30 @@ keeps the result in a separate library in this browser.
 
 In **Field guide → Saved entities**, drag a card onto the map or choose **Place**.
 Each token gets its own combat stats and rules. Editing or deleting the library
-entry leaves existing encounters alone. The room does not receive the library,
-its row IDs or the original recipe. Treat conditional rules as GM reminders.
+entry leaves existing encounters alone. Treat conditional rules as GM reminders.
 When a card has no usable maximum HP, enter one for the encounter.
+
+Choose **Save to campaign** on a saved creature to keep a reusable copy on the
+game server. Only the GM can open **Field guide → Campaign entities**. On a
+second device, open the same game with the link from **Game → Private DM access**.
+Both devices must be able to reach that server. A localhost address only works
+on the host computer. Keep this link private.
+
+Campaign entities work on every map. Choose **Place** or drag a card directly.
+For edits, choose **Copy to browser**, edit the new personal copy and save it
+back to the campaign. Confirm replacement for a matching name. Use **Refresh**
+to pick up changes from another device. Removing a campaign template leaves
+all placed tokens and personal copies intact.
+
+The library allows 256 templates, up to 128 KiB per template and 1.5 MiB
+combined, within the campaign backup limit. Backups include the campaign
+library. Restoring a backup replaces the library, including clearing it for
+older backups that contain no templates.
 
 The published site and a local game have different browser storage. Use
 **Export JSON** on the first site, then **Import JSON** and **Save entity**
 in the builder opened from the game. An import always starts a new draft.
-A campaign backup contains the placed tokens. Keep exported files for the
-reusable originals.
+Personal drafts stay on that device until you explicitly save a campaign copy.
 
 ### Token resources, statblocks and privacy
 
@@ -557,7 +572,7 @@ inside a local preview and choose **Clear spell preview** to dismiss it.
 Local saves live in `.tabletop-data/`, outside Git. Keep the private DM link from
 **Game → Private DM access** to recover control on another browser/device. Player
 invitations never contain that key. Campaign backups contain map pixels, tokens,
-DM-accessible stats and revealed areas, without authentication credentials.
+campaign entities, DM-accessible stats and revealed areas, without authentication credentials.
 Unshared player stats are omitted; keep personal character-sheet backups.
 Restoring a backup clears token ownership and sharing so the DM can assign the
 current players. Tokens whose stats were private restore with placeholder HP.

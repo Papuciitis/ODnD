@@ -1,3 +1,4 @@
+import {ENTITY_FILE_BYTES} from './entity-store.mjs';
 import {LIMITS,RoomError} from '../shared/state.mjs';
 
 export function json(value,status=200,headers={}) {
@@ -47,6 +48,8 @@ export async function roomRequest(service,request,action,onChange=()=>{}) {
     if (method==='GET' && action==='view') return json(await service.view(key));
     if (method==='GET' && action==='exploration') return json(await service.getExploration(key));
     if (method==='POST' && action==='exploration') return json(await service.updateExploration(key,await readJSON(request,176000)));
+    if (action==='entities' && method==='GET') return json(await service.entities(key));
+    if (action==='entities' && method==='POST') return json(await service.editEntities(key,await readJSON(request,ENTITY_FILE_BYTES+1024)));
     if (method==='GET' && action==='backup') return json(await service.exportCampaign(key));
     if (method==='GET' && /^assets\/[a-f0-9-]{36}$/.test(action)) return assetResponse(await service.mapAsset(key,action.slice(7)));
     if (method==='POST') {

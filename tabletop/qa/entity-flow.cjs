@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 
-// Two real tabs in one fresh browser context. The builder owns the library,
-// the GM owns placement and the room only gets the resulting combat stats.
+// The builder owns personal drafts. A second GM browser starts with just
+// the private session and loads only the templates explicitly saved to the game.
 module.exports = async function entities({create, pageFor, state, panel, point, command, settled, observe}) {
   const room = await create('The wandering bestiary');
   const {page, context} = await pageFor(room);
@@ -31,6 +31,8 @@ module.exports = async function entities({create, pageFor, state, panel, point, 
     await page.bringToFront();
     await card.locator('summary').click();
     assert((await card.getByRole('link', {name:'Edit entity'}).getAttribute('href')).includes(encodeURIComponent(id)));
+    await card.getByRole('button', {name:'Save to campaign'}).click();
+    await page.locator('#compendium-entity-status').filter({hasText:'Saved ' + name + ' to Campaign entities.'}).waitFor();
     await card.getByRole('button', {name:'Place'}).click();
     const waitCopies = count => page.waitForFunction(({name,count}) =>
       qaMainBoard.view.scene.tokens.filter(token => token.name === name).length === count, {name,count});
@@ -59,6 +61,38 @@ module.exports = async function entities({create, pageFor, state, panel, point, 
     await card.waitFor({state:'detached'});
     await page.locator('article[data-source-kind=entity]').filter({hasText:'Snow Sentinel'}).waitFor();
     assert.deepEqual(copies(await state(room)).map(token => token.hp), [5, 37]);
+
+    const other = await pageFor(room);
+    try {
+      const device = other.page, kind = device.locator('#compendium-kind');
+      await panel(device, 'compendium');
+      await kind.selectOption('entity');
+      const personal = device.locator('article[data-source-kind=entity]');
+      assert.equal(await personal.count(), 0);
+      await kind.selectOption('campaign');
+      const remote = device.locator('article[data-source-kind=campaign]').filter({hasText:name});
+      await remote.getByRole('button', {name:'Copy to browser'}).click();
+      await device.locator('#compendium-entity-status').filter({hasText:'Copied ' + name}).waitFor();
+      await kind.selectOption('entity');
+      await personal.filter({hasText:name}).waitFor();
+      await kind.selectOption('campaign');
+      await remote.getByRole('button', {name:'Place'}).click();
+      await waitCopies(3);
+      await panel(device, 'compendium');
+      device.once('dialog', dialog => dialog.accept());
+      await remote.getByRole('button', {name:'Remove from campaign'}).click();
+      await device.locator('#compendium-entity-status').filter({hasText:'Removed ' + name}).waitFor();
+      await remote.waitFor({state:'detached'});
+      await kind.selectOption('entity');
+      await personal.filter({hasText:name}).waitFor();
+      assert.deepEqual(copies(await state(room)).map(token => token.hp), [5, 37, 37]);
+
+      await page.locator('#compendium-kind').selectOption('campaign');
+      await page.locator('#compendium-refresh').click();
+      await page.getByText('In Saved entities, choose Save to campaign', {exact:false}).waitFor();
+    } finally {
+      await other.context.close();
+    }
   } finally {
     await context.close();
   }

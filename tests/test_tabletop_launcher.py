@@ -25,7 +25,7 @@ class TabletopLauncherTests(unittest.TestCase):
             (checkout / "odnd").mkdir()
             (checkout / "odnd/__init__.py").write_text("", encoding="ascii")
             (checkout / "odnd/build.py").write_text("pass\n", encoding="ascii")
-            for name in ("local", "room-service", "protocol", "socket-limits"):
+            for name in ("local", "room-service", "entity-store", "protocol", "socket-limits"):
                 target = checkout / f"tabletop/server/{name}.mjs"
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text("// startup fixture\n", encoding="ascii")
@@ -52,6 +52,7 @@ class TabletopLauncherTests(unittest.TestCase):
                 "VARA_TEST_CHANGED_SOURCE": {
                     "limits-changed": "tabletop/server/socket-limits.mjs",
                     "route-changed": "tabletop/web/route-preview.mjs",
+                    "entity-store-changed": "tabletop/server/entity-store.mjs",
                     "geometry-changed": "tabletop/web/spatial-geometry.mjs",
                     "backup-changed": "tabletop/web/campaign-backup.mjs",
                     "spatial-sources-changed": "tabletop/web/spatial-sources.mjs",
@@ -150,7 +151,7 @@ catch { $startupError=$_.Exception.Message }
         self.assertEqual(result["campaignPreserved"], {"preserve": "the campaign"})
 
     def test_editing_shared_geometry_or_backup_dependencies_restarts_the_verified_preview(self):
-        for mode in ("route-changed", "geometry-changed", "backup-changed", "spatial-sources-changed", "spatial-visibility-changed"):
+        for mode in ("route-changed", "entity-store-changed", "geometry-changed", "backup-changed", "spatial-sources-changed", "spatial-visibility-changed"):
             with self.subTest(mode=mode):
                 result = self.run_restart_fixture(mode)
                 self.assertIsNone(result["error"], result["error"])

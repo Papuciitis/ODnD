@@ -76,10 +76,12 @@ test('active map failures still permit retry and show their error',async()=>{
   await h.scope.loadMap();assert.equal(h.scope.loadedAsset,'');assert.deepEqual(h.notifications,['Current map failed']);
 });
 test('an active backup import still confirms, submits and applies its result',async()=>{
-  const h=fixture(),received=[];h.scope.readCampaignBackup=async()=>({name:'Current backup'});h.scope.receive=value=>received.push(value);
+  const h=fixture(),received=[],resets=[];h.scope.slates={compendium:{invalidate:()=>resets.push(true)}};h.scope.readCampaignBackup=async()=>({name:'Current backup'});h.scope.receive=value=>received.push(value);
   vm.runInContext(source.slice(source.indexOf("$('import-campaign').onchange="),source.indexOf("document.addEventListener('keydown'")),h.scope);
   await h.input.onchange();assert.equal(h.confirmations.length,1);assert.equal(h.requests.length,1);assert.equal(received.length,1);
   assert.match(h.notifications[0],/Campaign restored/);
+  assert.match(h.confirmations[0],/every map.*campaign entity library.*older backups.*empty/i);
+  assert.deepEqual(resets,[true]);
 });
 
 test('a scene replacement clears the prior image and owned blob before the new scene draws',()=>{

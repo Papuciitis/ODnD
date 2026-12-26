@@ -40,7 +40,7 @@ function creature(entry, views, entity) {
   ];
   return {
     entry, name: entry.name,
-    ...(entity ? {kind: 'entity', id: entity.id, entityRevision: entity.revision} : {kind: 'monster', id: monsterId(entry)}),
+    ...(entity ? {kind: entity.kind || 'entity', id: entity.id, entityRevision: entity.revision} : {kind: 'monster', id: monsterId(entry)}),
     types, type: meta.type, typeKey: normalize(meta.type), size: meta.size,
     cr: meta.cr.replace(/\s*\([^)]*\)$/, ''), challenge: meta.challenge,
     family, themes, search: normalize(keywords.flat().join(' ')),

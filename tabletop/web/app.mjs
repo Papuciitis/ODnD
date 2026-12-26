@@ -143,7 +143,8 @@ if(board.visionLayer)board.visionLayer.explorationRequest=()=>{
   session.setServer(api);
   return body=>session.request(`/api/rooms/${id}/exploration`,{key,body,keepalive:!!body && (body.mask || body.runs || '').length<64000});
 };
-slates=new Slates({getView:()=>view,getScope:()=>({server:client.api,generation:client.generation}),command,tools:tokenTools,board,selectToken,notify});
+slates=new Slates({getView:()=>view,getScope:()=>({server:client.api,generation:client.generation}),command,tools:tokenTools,board,selectToken,notify,
+  requestEntities:body=>client.room('entities',{body})});
 window.addEventListener('pagehide',event=>{if(!event.persisted)slates.destroy();});
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',restoreDialogFocus);
 
@@ -563,9 +564,14 @@ $('import-campaign').onchange=async()=>{
   try {
     const backup=await readCampaignBackup(file);if(!current())return;
     const total=backup.mapBook?.maps?.length || 1;
-    if(!confirm('Restore “'+backup.name+'” ('+total+(total===1?' map':' maps')+')? This replaces every map in this game. Reassign tokens after restoring. Private character sheets need separate backups.'))return;
+    if(!confirm('Restore “'+backup.name+'” ('+total+(total===1?' map':' maps')+')? This replaces every map and the campaign entity library. Older backups without a library restore an empty one. Reassign tokens after restoring. Private character sheets need separate backups.'))return;
     const next=await client.request(`/api/rooms/${session.id}/import`,{key:session.key,body:backup});
-    if(current()){receive(next);notify('Campaign restored. Reassign tokens to your current players.');}
+    if(current()){
+      slates.compendium.invalidate();
+      receive(next);
+      if(slates.groups?.get('data')?.active==='compendium')slates.compendium.render(slates.connected);
+      notify('Campaign restored. Reassign tokens to your current players.');
+    }
   }catch(error){if(current())notify(error.message,true);}finally{if(intent===importIntent)$('import-campaign').value='';}
 };
 document.addEventListener('keydown',event=>{

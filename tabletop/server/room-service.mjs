@@ -1,5 +1,6 @@
 import {VERSION,LIMITS,RoomError,copy,emptyFog,uid,secret,label,whole,hashKey,initialScene,
   project,projectLog,requireDM,applyCommand,validateImage,importedScene,addLog,tokenFrom,Adventure,spatialDefaults,advanceSpatialRevision} from '../shared/state.mjs';
+import {readEntities,changeEntities,restoredEntities,stageEntities} from './entity-store.mjs';
 import {snapToken} from '../web/grid.mjs';
 import {updateFrame} from '../web/view-sync.mjs';
 import {campaignBackupJSON,explorationSize,runFieldSize,binaryString} from '../web/campaign-backup.mjs';
@@ -181,7 +182,7 @@ export class RoomService {
   async save(room,{logOnly=false}={}) {
     // Chat only modifies the bounded event log, which is outside the backup.
     // Avoid loading the map image and projecting two GM scenes per message.
-    if(!logOnly)this.validateBackup(await this.campaignBackup(room),room,bookReserve(room)+(room.artwork?.bytes ?? 0));
+    if(!logOnly)this.validateBackup(await this.campaignBackup(room),room,bookReserve(room)+(room.artwork?.bytes ?? 0)+(room.entityLibrary?.bytes ?? 0));
     room.revision++;
     room.savedAt=new Date().toISOString();
     await this.storage.put('room',room);
@@ -470,11 +471,26 @@ export class RoomService {
     }
     return result;
   }
+  entities(key) {
+    return this.run(async()=>{
+      const room=await this.read();requireDM(await this.actor(room,key));
+      return {rows:await readEntities(this.storage,room)};
+    });
+  }
+  editEntities(key,input) {
+    return this.run(async()=>{
+      const room=await this.read();requireDM(await this.actor(room,key));
+      const rows=changeEntities(await readEntities(this.storage,room),input);
+      await this.publishMaps(room,(put,obsolete)=>stageEntities(room,rows,put,obsolete));
+      return {rows};
+    });
+  }
   exportCampaign(key) {
     return this.run(async()=>{
       const room=await this.read();requireDM(await this.actor(room,key));
       const backup={format:'vara-tabletop',version:VERSION,exportedAt:new Date().toISOString(),name:room.name,
         ...await this.exportMap(room,room.scene)};
+      if(room.entityLibrary)backup.entities=await readEntities(this.storage,room);
       if(room.artwork){
         const {id,custom,title,kicker,position}=room.artwork;
         const image=custom?await this.storage.get('asset:'+id):null;
@@ -508,6 +524,7 @@ export class RoomService {
         throw new RoomError('Choose a valid map book with up to 12 maps.');
       await this.publishMaps(room,async(put,obsolete)=>{
         for(const row of room.mapBook.maps)this.retire(room,row,obsolete);
+        await stageEntities(room,restoredEntities(backup.entities),put,obsolete);
         await this.stageArtwork(room,backup.artwork ?? null,put,obsolete);
         const scene=await this.restoreMap(room,backup,put);
         scene.spatialRevision=room.scene.spatialRevision;advanceSpatialRevision(scene);

@@ -16,7 +16,7 @@ const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.cla
 const button=(label,action,cls='button secondary')=>{const node=el('button',cls,label);node.type='button';node.onclick=action;return node;};
 
 export class Slates {
-  constructor({getView,getScope=()=>board.scope,command,tools,board,selectToken,notify}) {
+  constructor({getView,getScope=()=>board.scope,command,tools,board,selectToken,notify,requestEntities}) {
     Object.assign(this,{getView,getScope,command,tools,board,selectToken,notify});this.groups=new Map();this.connected=false;
     const party=document.querySelector('.party-panel'),table=el('div');
     table.append(...party.childNodes);party.classList.add('campaign-slate');party.id='campaign-slate';party.setAttribute('aria-label','Campaign');
@@ -29,7 +29,7 @@ export class Slates {
     this.mountChat(log);
     const inspector=$('inspector'),token=inspector.querySelector('.inspector-section'),scene=$('show-grid').closest('details');
     inspector.querySelector('.mobile-party').hidden=true;
-    this.compendium=new Compendium({getView,getScope,sources:tools.sources,place:row=>this.place(row),selectToken});
+    this.compendium=new Compendium({getView,getScope,requestEntities,sources:tools.sources,place:row=>this.place(row),selectToken});
     this.tabs('data','Reference',inspector,[['token','Token',token],['compendium','Compendium',this.compendium.element],['scene','Scene',scene]],'token');
     this.mountSpatialControls(this.groups.get('data').panels.get('scene'));
     this.mountLightControls(token,this.groups.get('data').panels.get('scene'));
@@ -410,7 +410,7 @@ export class Slates {
         return;
       }
       if(view.self.role!=='dm')throw new Error('The GM places compendium templates.');
-      const entity=source.kind==='entity',monster=entity || source.kind==='monster';
+      const entity=source.kind==='entity' || source.kind==='campaign',monster=entity || source.kind==='monster';
       let stats,name;
       if(monster){
         const entry=entity?this.compendium.entityEntry(source):(await this.tools.sources.monsters()).find(entry=>monsterId(entry)===source.id);
@@ -469,7 +469,7 @@ export class Slates {
       if(!this.notesList.childElementCount)this.notesList.append(el('p','slate-note',dm?'No notes yet. Write a private draft or share one with the party.':'The GM has not shared any notes.'));
     }
     if(!dm && this.groups.get('data').active==='scene')this.show('data','token');
-    if(this.groups.get('data').active==='compendium')this.compendium.render(this.connected);
+    if(this.groups.get('data').active==='compendium' || (!connected && this.compendium?.campaign?.pending))this.compendium.render(this.connected);
     this.adventure.render(connected);
   }
 }

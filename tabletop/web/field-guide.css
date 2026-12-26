@@ -138,6 +138,10 @@ body:has(#game:not([hidden])) #banner-art { margin-left:28%;width:36%; }
   background:var(--paper);
 }
 .compendium .field { font-size:13px; margin-bottom:8px; }
+#compendium-refresh { min-height:44px;margin-left:12px; }
+#compendium-entity-status { font-size:14px;overflow-wrap:anywhere; }
+.campaign-entity-actions { display:flex;flex-wrap:wrap;gap:6px;margin-top:8px; }
+.campaign-entity-actions .button { font-size:13px;min-height:44px;padding:5px 9px;white-space:normal; }
 .entity-builder-link {
   display:inline-flex;
   align-items:center;
