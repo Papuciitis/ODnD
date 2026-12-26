@@ -8,8 +8,8 @@ entries:
   - classes
   - Base class
   - Fighter
-  review_decision: Armor brace applies the armor item penalty to AC and starting-combat Block. Concussive
-    throw replaces critical damage only. Expose enemy flank is used on your turn with a bonus or move
-    action. Pack tactics is excluded from this review as instructed.
+  review_decision: A direct hit with a thrown bludgeoning weapon that cannot score critical hits deals
+    normal damage even on a natural 20. When the hit would otherwise be critical, Concussive throw can
+    force a save against a one-round stun. Expose enemy flank no longer repeats the weapon scope.
   review_questions:
-  - Review the corrected Armor brace, critical-only Concussive throw and own-turn Expose enemy flank wording.
+  - Which ability and DC should the target use for the Concussive throw save?

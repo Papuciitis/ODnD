@@ -5,7 +5,7 @@ entries:
     group: oath
     lvl: 0
     types: [evocation]
-    casting: "Reaction or bonus action"
+    casting: "Reaction"
     components: "None"
     range: 10ft
     effect: |-
@@ -415,7 +415,7 @@ entries:
     types: [illusion, enchantment]
     casting: "Reaction"
     components: "Verbal, somatic"
-    range: "Touch"
+    range: "30 feet"
     duration: 1 hour
     effect: |-
       As a reaction to a creature within 30ft insulting you, deal 1d8 psychic damage to it and force it to make a Wisdom save, becoming cursed for an hour on a failure, gaining the following modifiers:
@@ -530,7 +530,7 @@ entries:
     group: oath
     lvl: 3
     types: [evocation]
-    casting: "Action or reaction"
+    casting: "Reaction or bonus action"
     components: "Verbal"
     range: 10ft
     effect: |-

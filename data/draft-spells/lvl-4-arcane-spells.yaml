@@ -271,7 +271,7 @@ entries:
   types: [Enchantment, Illusion, Arcane 4]
   casting: 1 action
   components: verbal, somatic.
-  duration: instant.
+  duration: 1 minute or until the target is attacked
   range: 40 ft
   effect: |-
     As an action, force a creature within range to make a wisdom or constitution save. On a failure, the target is entranced and remains still for 1 minute. Flying targets fall. For the duration, attacks against the target have advantage and it automatically fails dexterity and wisdom saves. While under this effect, the target is immune to psychic damage and other enchantment spells and effects.

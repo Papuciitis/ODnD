@@ -1,5 +1,22 @@
 section: spells
 entries:
+- name: Private Phantasm
+  id: mystic_private_phantasm
+  group: mystic
+  lvl: '2'
+  types: [Illusion, Enchantment, concentration]
+  casting: Action
+  range: 60 feet, one visible creature and one apparent space within range
+  components: Verbal, somatic, material (fleece, reusable)
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Choose one creature you can see within range. Choose a point within range to attempt to summon a Lesser Phantasm to hunt it. The target makes an Intelligence save against your spell DC. On a success, the phantasm is resisted and the spell fizzles.
+
+    On a failure, you summon and control the Lesser Phantasm. It takes its turns normally. It perceives the rest of reality, but can interact with and harm only the mind of the spell's target. Only that target can interact with it. The target can use an action to disbelieve it, making an Intelligence save against your spell DC. On a success, the phantasm disappears and no longer exists for that target.
+
+    The Lesser Phantasm disappears at 0 HP or when this spell ends.
+  summon_links:
+  - Lesser Phantasm
 - name: Searing Retort
   id: occult_searing_retort
   group: occult

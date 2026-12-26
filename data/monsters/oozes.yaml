@@ -206,7 +206,9 @@ entries:
       At the start of its turn, it regains 10 HP if it has at least 1 HP. It regains no HP from this trait on a turn if, since the start of its previous turn, an effect would have dealt it cold damage before applying its cold immunity.
   - name: Temporary Offshoot
     description: |-
-      It cannot create more buds. When created by Brood Budding, current and maximum HP equal half the parent’s current HP at creation, rounded down, minimum 1; it expires after 1 minute, at 0 HP or when its parent dies. It follows the parent’s Shared Brood Turn. The printed 48 HP is the default standalone example. An independently placed bud has its own normal turn and still expires 1 minute after the encounter starts.
+      A bud cannot create more buds. A bud without a parent starts with 48 HP, takes its own turn and expires 1 minute after the encounter starts.
+
+      A bud created by Brood Budding starts with current and maximum HP equal to half its parent’s current HP, rounded down (minimum 1). It follows the parent’s Shared Brood Turn and expires after 1 minute, at 0 HP or when its parent dies.
   - name: Wall Climber
     description: It climbs difficult surfaces and hangs beneath ceilings without an ability check.
   actions:

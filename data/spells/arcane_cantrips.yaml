@@ -339,7 +339,7 @@ entries:
     components:
       - somatic
       - verbal
-    range: 10 ft
+    range: 10 feet, or 30 feet for Move Earth
     duration: instant
     casting: action
     effect: |-
@@ -573,7 +573,7 @@ entries:
       - verbal
     range: self
     duration: instant
-    casting: action
+    casting: Reaction when making a Block check
     effect: |-
       When making a block check, you may spend a reaction to roll a spell attack (1d20 + prof + casting bonus) in place of a block check.
     upgrades:

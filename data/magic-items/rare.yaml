@@ -327,13 +327,12 @@ entries:
   attunement: 'Yes'
   summons:
   - monster: "Summoned Arcane Elemental"
-    notes: 'Item summon: use the standalone reference profile, not the Summon elemental spell replacement. The band fixes
-      HP at 30 and supplies native-kind/immunity meanings, regeneration timing, melee reach and explicit Block DC 16, its
-      own initiative, commands and a ten-minute duration.'
+    notes: 'Use the Summoned Arcane Elemental with 30 HP and Block DC 16. The band determines its damage type,
+      immunities, regeneration, reach, initiative, commands and ten-minute duration.'
   desc: |-
-    While wearing this band, use an action to choose Fire, Water, Earth or Air and open a small portal in an unoccupied space you can see within 10 feet. One summoned arcane elemental steps out immediately. Use that canonical standalone creature profile, with 30 starting and maximum HP for this item. This is an item summon and does not use any spell-specific replacement profile or class spell slot.
+    While wearing this band, use an action to choose Fire, Water, Earth or Air and open a small portal in an unoccupied space you can see within 10 feet. One Summoned Arcane Elemental steps out immediately. It starts with 30 HP and has a maximum of 30 HP. The band uses no class spell slot. The changes listed under Summon Elemental Differences do not apply.
 
-    For this summoning, its native damage kind is fire for Fire, cold for Water, bludgeoning for Earth, or sonic for Air. Its printed melee attack uses that kind. The standalone trait’s phrase “elemental immunities” means immunity to poison damage and its chosen native damage kind for this summoning; it grants no other damage or condition immunity. Keep its other standalone statistics. While above 0 HP, it regains 3 HP at the start of its turn, up to 30. Its action makes one melee attack +6, reach 5 ft., one target; use the profile's explicit Block DC 16. An unblocked strike deals 1d6 +3 of its native kind.
+    Its native damage type is fire for Fire, cold for Water, bludgeoning for Earth or sonic for Air. It is immune only to poison damage and its native damage type. It has no condition immunities. While above 0 HP, it regains 3 HP at the start of its turn, up to 30. As an action, it makes one melee attack at +6 to hit, reach 5 ft., one target. Block DC 16. An unblocked strike deals 1d6 + 3 damage of its native type. Use the Summoned Arcane Elemental's other statistics unchanged.
 
     The elemental rolls its own initiative. It is friendly to you and your companions, understands your commands through the band, and follows a brief spoken command you give on your turn without an action. Without a command it avoids obvious danger and defends itself but does not choose new targets to attack. It remains for up to 10 minutes, then vanishes back to its plane. It also vanishes at 0 HP, if you end attunement, or if you dismiss it as a bonus action.
 
@@ -719,8 +718,8 @@ entries:
   attunement: 'Yes'
   summons:
   - monster: Juvenile Monstrous Spider
-    notes: 'Item summon: use the canonical standalone profile. Shares the wearer’s initiative and acts immediately afterward;
-      obeys the command, duration and recharge rules printed on the pendant.'
+    notes: 'Use the Juvenile Monstrous Spider’s statistics. It shares the wearer’s initiative and acts immediately
+      afterward. The pendant governs commands, duration and recharge.'
   desc: |-
     While wearing this pendant, use an action to summon one Juvenile Monstrous Spider in an unoccupied space you can see within 10 feet. Use its canonical Large-beast profile, including AC, HP, Block, attacks, senses and movement. It is friendly to you and your companions and understands your spoken commands through the pendant.
 

@@ -301,23 +301,21 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Elemental forces
   notes: |-
-    For a standalone encounter, use casting attribute total 16 and HP 49 (the rounded-down mean); the printed HP formula remains authoritative for spell creation. Reconstructed abilities do not recalculate printed attack, damage, Block, save or skill bonuses. Choose an elemental damage type for a standalone encounter. Creation, control, rest-die lock and the chosen elemental type's modifications remain governed by Summon greater elemental.
-
-    Source review: The printed profile does not state Slam reach or either attack's Block DC. Regeneration timing and the amount and timing of healing from its own elemental damage type are not specified.
+    Use a casting attribute total of 16 for 49 average HP. When summoned, use the caster's attribute total instead. Attack, damage, Block, save and skill bonuses are fixed. Summon Greater Elemental governs creation, control and the locked rest die.
   traits:
   - name: Death Saves
     description: A greater elemental has 2 death save slots and a +2 bonus to death saves.
   - name: Elemental Healing
-    description: Heals from the elemental damage of its own type.
+    description: Choose the elemental's damage type. It heals from damage of that type. When summoned, use the type chosen for Summon Greater Elemental and apply that option's changes to this profile.
   - name: Regeneration
     description: Regeneration 10.
   actions:
   - name: Elemental Ranged Attack
     description: |-
-      30/60 ft +8 ranged attack, dealing 2d8 + 7 damage of its elemental type. Standalone encounter only: one target; Block DC 16.
+      Ranged attack: +8 to hit, range 30/60 ft., one target. Block DC 16. An unblocked strike deals 2d8 + 7 damage of the elemental's type.
   - name: Slam
     description: |-
-      +7 slam attack, dealing 3d6 + 7 damage of its elemental type. Standalone encounter only: reach 5 ft., one target; Block DC 15.
+      Melee attack: +7 to hit, reach 5 ft., one target. Block DC 15. An unblocked strike deals 3d6 + 7 damage of the elemental's type.
 - name: "Greater Fire Elemental"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A14:P14
@@ -514,6 +512,7 @@ entries:
   cr: 1/8
   ac: 20
   hp: 4
+  block: 0 pool / +0 check
   speed: Fly 25 feet per round while following; fly 60 feet per round while bothering or protecting
   abilities:
     str: '1'
@@ -525,7 +524,7 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Elemental forces
   notes: |-
-    For an unsummoned encounter only, use Block 0 pool / +0 check. Conjure Minor Wisp lasts 3d20 minutes and allows one wisp at a time. The caster gives instructions as a bonus action. An instruction lasts until replaced or the spell ends. See Conjure Minor Wisp for higher-level effects.
+    Conjure Minor Wisp lasts 3d20 minutes and allows one wisp at a time. The caster gives instructions as a bonus action. An instruction lasts until replaced or the spell ends. See Conjure Minor Wisp for higher-level effects.
   traits:
   - name: Limited Actions and Target Awareness
     description: |-
@@ -533,7 +532,7 @@ entries:
   actions:
   - name: "Bother a Creature"
     description: |-
-      Pursue a creature the controlling caster can see or is keenly aware of at 60 feet per round. Once the wisp reaches the creature, the creature makes a Dexterity save every round. On a failure, it is distracted for that round and must remake any concentration check. Use the controlling caster's spell save DC; for an unsummoned encounter only, use DC 15.
+      Pursue a creature the controlling caster can see or is keenly aware of at 60 feet per round. Once the wisp reaches the creature, the creature makes a DC 15 Dexterity save every round. If a caster controls the wisp, use that caster's spell save DC instead. On a failure, the creature is distracted for that round and must remake any concentration check.
   - name: "Follow a Creature"
     description: |-
       Follow a creature the controlling caster can see or is keenly aware of, flying 25 feet per round.

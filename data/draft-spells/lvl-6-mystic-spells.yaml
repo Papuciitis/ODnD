@@ -149,7 +149,7 @@ entries:
   types: [Transmutation, Mystic 6]
   casting: "Action"
   components: Somatic, verbal, 1 rest die.
-  duration: "Instant"
+  duration: "Instantaneous healing, 3d4 minutes for the enchantment"
   range: 20 ft
   effect: |-
     As an action, spend 1 rest die and make you or a target creature within range make 2 death saves. Afterwards, they are healed for 1d20 HP and are enchanted for the next 3d4 minutes.
@@ -171,7 +171,7 @@ entries:
   group: mystic
   lvl: '6'
   types: [Transmutation, Mystic 6]
-  casting: "Action"
+  casting: "3 full-round actions"
   components: Somatic, verbal, material (corpse of eldritch, greater undead, or large or larger monstrosity)
   duration: 3 hours
   range: 3 mile radius

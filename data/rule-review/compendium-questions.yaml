@@ -286,9 +286,9 @@ entries:
   - monsters
   - id
   - mon-c6c16a4b8a6e16f6bf83
+  review_decision: "The creature card now includes Ethereal Walk, a 30-foot Haunt and the sunlight save."
   review_questions:
-  - 'Creating-Spell Questions: What Ethereal Walk procedure, Haunt range and sunlight-save DC apply to
-    the spell-created creature, beyond its separate standalone defaults?'
+  - "Review these procedures with the spell that creates the spirit."
 - name: Dragonite
   id: question-compendium-items-dragonite
   group: Equipment rule questions
@@ -343,11 +343,9 @@ entries:
   - conditions
   - other conditions
   - Fatigue
+  review_decision: "Each point of Fatigue beyond 8 requires a separate DC 20 Constitution save."
   review_questions:
-  - Does the DC 10 Constitution save and failed death save apply only when gaining fatigue beyond level
-    8, or whenever further fatigue is gained?
-  review_decision: Corrected the maximum to 8 and made the eight existing roll penalties consecutive;
-    the shared calculation configuration matches.
+  - "Review the failed death save on a failed Constitution save."
 - name: Frostbite
   id: question-compendium-conditions-frostbite
   group: Condition rule questions
@@ -449,10 +447,9 @@ entries:
   - monsters
   - id
   - mon-16e31e7ffc06ad0f41e1
+  review_decision: "The creature card gives the reach, range and Block DC for its two attacks."
   review_questions:
-  - 'Slam / Elemental Healing / Regeneration: Spell-created attack reach/Block DC and regeneration/own-element
-    healing timing and amount remain unspecified. What procedures apply to the spell-created creature,
-    beyond its separate standalone defaults?'
+  - "When does Regeneration 10 apply, and when and how much does damage of the elemental’s own type heal it?"
 - name: Greater Ice Elemental
   id: question-compendium-monsters-greater-ice-elemental
   group: Monster rule questions
@@ -555,9 +552,9 @@ entries:
   - classes
   - Base class
   - Monk
+  review_decision: "Blind Oracle starts at 40 feet of aura vision and 120 feet of echosight at character level 1. Each level after the first adds 5 feet and 20 feet respectively."
   review_questions:
-  - 'Blind Oracle: Blind oracle says its ranges increase by 5 ft and 20 ft respectively, but supplies
-    no progression interval. When do they increase?'
+  - "Review the ranges at higher character levels and the loss of ordinary sight."
 - name: Muse Caller
   id: question-compendium-classes-muse-caller
   group: Class rule questions
@@ -621,9 +618,9 @@ entries:
   - monsters
   - id
   - mon-f38e92fcfcbb11a9acdd
+  review_decision: "Bite has 5-foot reach and cannot be Blocked."
   review_questions:
-  - 'Bite: The printed attack starts “+1 1d3 piercing damage bite attack”. Is +1 its attack bonus, while
-    1d3 is its damage?'
+  - "Is +1 the attack bonus and 1d3 the piercing damage for Bite?"
 - name: Powder-Keeper
   id: question-compendium-classes-powder-keeper
   group: Class rule questions
@@ -644,11 +641,9 @@ entries:
   - spells
   - id
   - occult_power_word_nightmare
+  review_decision: "Casting takes an action. Initial damage is immediate and the curse lasts 3d6 minutes."
   review_questions:
-  - 'Reaction Trigger and Area: The casting field allows action or reaction, but no reaction trigger is
-    defined and the effect starts “As an action”. When can the reaction be used? The 50 ft area also lacks
-    a shape; what area is intended?'
-
+  - "What shape is the 50-foot area?"
 - name: 'Power Word: Perish'
   id: question-compendium-spells-power-word-perish
   group: Spell rule questions
@@ -668,10 +663,9 @@ entries:
   - conditions
   - Madness effects
   - Psychosis
+  review_decision: "A 3 on the d3 causes a skipped turn."
   review_questions:
-  - 'Chance die and death save: The d3 chance die is described as succeeding without naming a successful
-    face or threshold. Which result skips the turn, and is the low-attribute death save required on every
-    turn or only on that result?'
+  - "Does the low-attribute death save apply every turn or only on a roll of 3?"
 - name: Raised Undead
   id: question-compendium-monsters-raised-undead
   group: Monster rule questions
@@ -680,10 +674,9 @@ entries:
   - monsters
   - id
   - mon-d199fe1e9266c9843316
+  review_decision: "The minion retains one random proficiency from its past life."
   review_questions:
-  - 'Proficient Minion: “Proficient minion: if a raised undead retains 1 random proficiency from its past
-    life, and the caster can grant it proficiency…” begins an if-clause with no result. Is “if” stray,
-    or is a condition/consequence missing?'
+  - "Review how the retained proficiency and the skill granted by the caster work together."
 - name: Save
   id: question-compendium-weapon-rules-save
   group: Equipment rule questions
@@ -752,10 +745,9 @@ entries:
   - monsters
   - id
   - mon-fe58160cf70b28f2dc74
+  review_decision: "The creature card gives its ranges, saves and Curse duration."
   review_questions:
-  - 'Creating-Spell Questions: What Haunt save choice, Feed duration, Consume Light/Possess ranges, Curse
-    duration and activation/DC procedures apply to the spell-created creature, beyond its separate standalone
-    defaults?'
+  - "What does Feed expend, and when does that effect end?"
 - name: Shadow Mage
   id: question-compendium-classes-shadow-mage
   group: Class rule questions
@@ -774,9 +766,9 @@ entries:
   - conditions
   - fear effect conditions
   - Shaken
+  review_decision: "The trigger is becoming Shaken again."
   review_questions:
-  - 'Repeated application: The repeated-application rule refers to becoming demoralized again, while the
-    named condition is Shaken. Is demoralized an old name for Shaken or a separate trigger?'
+  - "Review the effect of applying Shaken a second time."
 - name: Shocked
   id: question-compendium-conditions-shocked
   group: Condition rule questions
@@ -785,9 +777,9 @@ entries:
   - conditions
   - loss of function conditions
   - Shocked
+  review_decision: "Fainting means falling Unconscious for 1d4 rounds."
   review_questions:
-  - 'Fainting: A failed Wisdom save can cause fainting, but no condition or duration is defined. Which
-    condition applies and how does the creature recover?'
+  - "Review the updated consequence of failing the Wisdom save."
 - name: Siege Golem
   id: question-compendium-spells-siege-golem
   group: Spell rule questions
@@ -796,10 +788,9 @@ entries:
   - spells
   - id
   - arcane_siege_golem
+  review_decision: "The casting time follows the spell text and takes one full-round action."
   review_questions:
-  - 'Creating-Spell Procedures: The creating rules leave construct immunities and the owner of the Arcana
-    bonus undefined, and give conflicting casting times (three full-round actions versus one). What are
-    the intended procedures?'
+  - "Which immunities does the construct have, and whose Arcana bonus applies?"
 - name: Smiling Mourner
   id: question-compendium-monsters-smiling-mourner
   group: Monster rule questions
@@ -890,11 +881,9 @@ entries:
   - classes
   - Sorcerer archetypes
   - Wildmage
+  review_decision: "The Wild Magic List now has numbered results from 1 to 100."
   review_questions:
-  - Review the STASIS 1d3 duration-type roll and GATHERING wording, which now applies Sylvan speech to all selected
-    creatures.
-  review_decision: Applied the author’s duration-selection and affected-creature clarifications; the updated Wildmage
-    rules remain available for final review.
+  - "Review the numbered results, including the STASIS duration roll and GATHERING’s effect on all selected creatures."
 - name: Wildshaper
   id: question-compendium-classes-wildshaper
   group: Class rule questions

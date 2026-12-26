@@ -237,7 +237,7 @@ entries:
   types: [Divination, Arcane 1]
   casting: reaction
   components: verbal, somatic
-  range: self/special
+  range: 60 feet
   effect: |-
     As a reaction to a roll made by a character within 60 feet, make a prediction about whether the roll will succeed or fail, and what specific number the roll's result will be. On a successful guess, you may, as a bonus action, bestow an ally within 60 feet advantage on their next d20 roll. If you guess the exact number correctly, you may immediately replace the outcome of the roll with whatever roll you wish (so long as it is possible. Someone with a +5 in athletics cannot roll a 26 or above even with a nat 20; subject to the GM) and restore 1 rest die to yourself.
   higher_levels: |-

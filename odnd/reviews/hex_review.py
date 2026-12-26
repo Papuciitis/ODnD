@@ -112,7 +112,7 @@ def apply_hex_review(sections):
     queue = sections['geomancy-review']['entries']
     used = {(entry['group'], entry['name']) for entry in queue}
     for section, collection in sections.items():
-        if section in {'geomancy-review', 'design-notes'}:
+        if section in {'geomancy-review', 'design-notes', 'ability-archive'}:
             continue
         for entry in collection['entries']:
             details = entry['details']

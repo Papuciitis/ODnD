@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-26 - Ability archive and rules review
+
+- Browse 70 creature ability ideas in the new [Ability archive](docs/ability-archive.md). Filter by timing and type or open several entries together.
+- Creature cards give the applicable values and explain how summoned versions differ. Private Phantasm joins the level 2 Mystic spells. Living Wraps, Beast Command and Enrich the Soil remain open for review.
+- Blind Oracle starts with 40 ft of aura vision and 120 ft of echosight at character level 1. Each later character level adds 5 ft and 20 ft respectively. These ranges also apply to linked tabletop characters.
+- Court Mage's Hex Familiarity is now Hex Training. Check the choice and its cantrip on existing builds and reselect them if needed. Wild Magic results are numbered.
+- Spell headers follow their effects where the two conflicted. Each point of Fatigue beyond eight requires a DC 20 Constitution save. Resolve this roll manually.
+
 ## 2026-12-26 - Pending reviews and creature rules
 
 - The Great Infernal Rune joins the level 3 Occult spells. Greater Windbinding moves to Arcane level 4. Cleanse now explains when the ally can save.

@@ -6,9 +6,8 @@ entries:
   group: occult
   lvl: '6'
   types: [Necromancy, Divination, Occult 6]
-  casting: "Action or reaction"
-  components: Verbal, Somatic, material (1 scroll or black page, a wand, 100 gold worth crystals or arcane
-    dust)
+  casting: "Action"
+  components: Verbal, somatic, material (sacrifice a spell, a wand and 100 gold worth of arcane components)
   duration: 6d10 minutes
   range: "Touch"
   effect: |-
@@ -20,7 +19,7 @@ entries:
   group: occult
   lvl: '6'
   types: [Necromancy, Divination, Occult 6]
-  casting: "Action or reaction"
+  casting: "Action"
   components: Verbal, Somatic, material (Corpse or remains)
   duration: "Special."
   effect: |-
@@ -55,7 +54,7 @@ entries:
   - Necromancy
   - Transmutation
   - Occult 6
-  casting: Action or reaction
+  casting: Action
   components: Verbal, Somatic, 1d4 HP worth of blood
   duration: Special
   range: 20 ft
@@ -94,9 +93,9 @@ entries:
   group: occult
   lvl: '6'
   types: [Necromancy, Occult 6]
-  casting: "Action or reaction"
+  casting: "Action"
   components: Verbal, Somatic
-  duration: "Instant."
+  duration: "Instantaneous initial damage, 3d6 minutes for the curse"
   range: "Special, 30 ft"
   effect: |-
     As an action, force creatures within a 50 ft area within range to make a Wisdom or Charisma save. On a failed save they take 6d6 + casting bonus psychic damage.
@@ -107,7 +106,7 @@ entries:
   group: occult
   lvl: '6'
   types: [Necromancy, Occult 6]
-  casting: "Action or reaction"
+  casting: "Action"
   components: Verbal, Somatic
   duration: "Instant."
   range: "Special, 30 ft"
@@ -123,7 +122,7 @@ entries:
   group: occult
   lvl: '6'
   types: [Necromancy, Occult 6]
-  casting: "Action or reaction"
+  casting: "Action"
   components: Verbal, Somatic, 1 death save
   duration: 3d4 * 10 minutes.
   range: 30 ft
@@ -140,7 +139,7 @@ entries:
   group: occult
   lvl: '6'
   types: [Necromancy, Occult 6]
-  casting: "Action or reaction"
+  casting: "Action"
   components: Verbal, Somatic
   duration: "Permanent."
   range: 30 ft

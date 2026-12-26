@@ -631,6 +631,7 @@ entries:
   speed: 30, spiderclimb
   ac: 13
   hp: 1
+  block: 0 pool / +0 check
   saving_throws: Automatically fails saves
   damage_immunities: poison
   abilities:
@@ -643,13 +644,11 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: [Forests, Jungles]
   notes: |-
-    For an unsummoned encounter only, use Block 0 pool / +0 check. Creation, control, lifetime, caster-triggered explosions and upgrades remain governed by Spawn spiderlings.
-
-    Source review: Bite has no printed reach.
+    Spawn Spiderlings governs creation, control, lifetime, caster-triggered explosions and upgrades.
   actions:
   - name: Bite
     description: |-
-      +1 1d3 piercing damage bite attack that cannot be blocked. Standalone encounter only: reach 5 ft., one target.
+      +1 1d3 piercing damage bite attack against one target within 5 ft. The bite cannot be blocked.
   traits:
   - name: Frail Spiderling
     description: |-

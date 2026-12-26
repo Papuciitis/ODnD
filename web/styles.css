@@ -1261,6 +1261,16 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
 .spell-page .spell-upgrade-option > :first-child { margin-top: 0; }
 .spell-page .spell-upgrade-option > :last-child { margin-bottom: 0; }
 
+/* Keep long archive categories together below the name on phones. */
+.ability-archive-index .comparison-body > :first-child { margin-top: 0; }
+.ability-archive-index .comparison-body .result-meta { margin-block: .6rem .2rem; }
+.ability-archive-index .comparison-body .comparison-open { margin-bottom: -.45rem; }
+@media (max-width: 40rem) {
+  .ability-archive-index .comparison-heading .result-meta { display: block; margin: .25rem 0 0 1.15rem; }
+  .ability-archive-index .filters .select-field { flex-basis: 7rem; }
+  .ability-archive-index .filters .select-field:has(#group) { flex-basis: 9.5rem; }
+}
+
 /* Character options retain the same hierarchy in page and comparison views. */
 :is(.races-index,.feats-index,.backgrounds-index) .comparison-heading { color: var(--green); font: 500 1.25rem/1.35 var(--serif); overflow-wrap: anywhere; }
 :is(.races-index,.feats-index,.backgrounds-index) .comparison-heading .result-name { font-weight: 500; }

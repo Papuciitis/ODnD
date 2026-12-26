@@ -2315,7 +2315,7 @@ entries:
   traits:
   - name: Brood Spawn
     description: |-
-      When created by Birth of Horror, obey that feature's lifespan, initiative and spawn cap. A standalone swarm uses normal turns.
+      The swarm takes normal turns. A swarm created by Birth of Horror follows that feature's lifespan, initiative and spawn cap.
   - name: Swarm
     description: |-
       May enter another creature's space and squeeze through gaps usable by a Tiny creature. It cannot regain HP or gain temporary HP.
@@ -3436,7 +3436,7 @@ entries:
   traits:
   - name: Brood Spawn
     description: |-
-      Standalone specimens use normal turns. A creature created by Birth of Horror instead obeys that feature's lifespan, initiative, control and immediate-attack limits.
+      The voidling takes normal turns. A voidling created by Birth of Horror follows that feature's lifespan, initiative, control and immediate-attack limits.
   actions:
   - name: Claw
     description: |-

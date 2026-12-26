@@ -18,12 +18,15 @@ def vision(**changes):
 
 
 class VisionSourceTests(unittest.TestCase):
-    def test_repeat_distance_is_typed_and_only_applies_to_finite_automatic_grants(self):
-        raw = yaml.load('vision:\n- key: oracle\n  kind: echosight\n  range: {mode: feet, feet: 120}\n  repeatFeet: 20\n  operation: grant\n  activation: automatic\n', Loader=RulesLoader)
-        self.assertEqual(mechanics(raw, 'Repeated sight')['vision'][0]['repeatFeet'], 20)
-        for changes in ({'repeatFeet': -1}, {'repeatFeet': True}, {'repeatFeet': 'NaN'}, {'activation': 'manual'}, {'operation': 'extend'}, {'range': {'mode': 'unknown'}}):
-            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, 'Repeated sight'):
-                mechanics({'vision': [vision(repeatFeet=5, **changes)]} if 'repeatFeet' not in changes else {'vision': [vision(**changes)]}, 'Repeated sight')
+    def test_character_level_growth_is_typed_and_requires_a_finite_automatic_sense_grant(self):
+        growing = vision(feetPerCharacterLevel=2.5)
+        raw = yaml.load(yaml.safe_dump({'vision': [growing]}), Loader=RulesLoader)
+        self.assertEqual(mechanics(raw, 'Growing sight')['vision'], [growing])
+        for changes in ({'feetPerCharacterLevel': -1}, {'feetPerCharacterLevel': True}, {'feetPerCharacterLevel': 'NaN'},
+                        {'activation': 'manual'}, {'operation': 'extend'}, {'operation': 'gain-or-extend'},
+                        {'range': {'mode': 'unknown'}}, {'range': {'mode': 'unbounded'}}, {'kind': 'light'}, {'repeatFeet': 5}):
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, 'Growing sight'):
+                mechanics({'vision': [{**growing, **changes}]}, 'Growing sight')
 
     def test_current_feat_fields_carry_selected_vision_without_printing_the_declaration(self):
         entry = {'name': 'Controlled feat', 'details': {'rules': 'Printed rules.', 'vision': [vision(when={'choice': 'gift', 'includes': 'night'})], 'choices': [{'key': 'gift', 'name': 'Gift', 'options': [{'id': 'night', 'name': 'Night'}, {'id': 'other', 'name': 'Other'}]}]}}
