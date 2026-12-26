@@ -103,7 +103,7 @@ entries:
       magic_class: Occult
       level: '4'
       casting: Action
-      components: Focus (required)
+      components: Verbal, somatic, focus (required)
       range: "90ft (88ft)"
       duration: Instantaneous
       effect: Choose a visible point within range. Each creature in a sphere with a radius of 25ft (8m) centered
@@ -193,30 +193,21 @@ entries:
     group: fist weapons
     notes: The mundane model is a martial fist weapon with 1d3 bludgeoning damage, glove and light properties,
       and the Quick Punches, Rapid Punch and Uppercut Punch maneuvers.
-  - section: conditions
-    name: Bleeding
-    group: other conditions
-    notes: Each stack deals one size-based damage die at the end of the creature’s turn. The condition lists the
-      Constitution save, Medicine check and healing-die trade that can remove a stack.
   review:
     status: needs-design
-    author_response: Rebuild Living Wraps as a Metal Knuckles remake with a maneuver that uses reach 1, conserving
-      at least one original maneuver.
+    author_response: Use magical +1 Metal Knuckles with all the original maneuvers and an additional lash with reach.
     decision: |-
-      Living Wraps. A martial magic fist weapon modeled after Metal Knuckles, using their 1d3 base damage die as piercing damage and retaining the glove and light properties.
+      Living Wraps (+1 Metal Knuckles). Martial fist weapon. Damage 1d3 bludgeoning. Properties: glove, light.
 
-      Maneuvers:
+      Keep all three Metal Knuckles maneuvers and gain Lash.
 
       * <b>Quick Punches</b>: Attack > Attack. If twinned > Attack > Attack. To all > no critical.
+      * <b>Rapid Punch</b>: Attack with block-. If strike > apply exposed.
       * <b>Uppercut Punch</b>: Attack with unwieldy > If crit > If CON save > apply stun.
-      * <b>Thorn Reach</b>: Attack with reach 1.
-
-      Proposed thorn effect. Once per round when you deal piercing damage with an unblocked Living Wraps strike against a creature that was already Bleeding before the strike, roll one Bleeding damage die for its size and deal the result as extra piercing damage. The creature keeps its existing Bleeding stacks and uses the ordinary timing and removal rules.
+      * <b>Lash</b>: Make a strike with the wraps. This attack has Reach I.
     questions:
-    - Confirm the inherited 1d3 base damage die, the retained Quick Punches and Uppercut Punch maneuvers, and the
-      proposed Thorn Reach replacement for Rapid Punch.
-    - Is one extra Bleeding die per round the right benefit against a target that is already Bleeding?
-    - What rarity and price should the weapon have, and should it require attunement or have an enchantment bonus?
+    - Does the +1 weapon with all three original maneuvers and Lash match the intended design?
+    - What rarity and price should the wraps have, and should they require attunement?
 - name: Brave
   group: Elf ability reuse
   kind: ability-proposal

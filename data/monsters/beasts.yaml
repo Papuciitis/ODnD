@@ -1373,7 +1373,8 @@ entries:
     effects:
       sizeSteps: 1
       maxHpDice: 3d12
-    effect: Increase the eidolon's size by one category and its maximum HP by 3d12. Its melee attacks and melee spell attacks deal an extra 1d6 damage. The spell also lists a separate +1 whose target is unspecified.
+      features: ['+2 to an attribute of your choice']
+    effect: Increase the eidolon's size by one category and its maximum HP by 3d12. Grant it +2 to an attribute of your choice. Its melee attacks and melee spell attacks deal an extra 1d6 damage.
   - name: Enchanted Eidolon
     id: eidolon:enchanted
     effect: The eidolon can see invisibility, gains aurasight to 50 feet, can communicate telepathically to 60 feet and learns an extra cantrip.

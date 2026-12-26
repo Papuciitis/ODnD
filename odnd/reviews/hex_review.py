@@ -151,6 +151,11 @@ def apply_hex_review(sections):
                             'review_origin': origin(section, entry, label),
                             'review_decision': 'Hex-system dependency. No change or deletion has been approved. Review the original ability and choose its replacement or removal.',
                             'review_questions': dependency_questions(text)}
+                    # Retain the review identity even after a grant has been rewritten.
+                    _, separator, option = label.rpartition(' / ')
+                    if separator and HEX.search(option) and not HEX.search(text.replace(option, '', 1)):
+                        body['review_decision'] = 'Only the option name mentions hexes. Check the current wording.'
+                        body['review_questions'] = ['Does this option work as written without the separate hex system?']
                     if full_text != text:
                         body['review_reference'] = {'title': 'Complete original feature',
                             'source_ref': f"{entry['source']} / {entry['name']} / {label.split(' / ')[0]}",

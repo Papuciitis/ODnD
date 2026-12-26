@@ -198,7 +198,7 @@ entries:
       - Arcane 1
       casting: action
       components: verbal, somatic
-      range: 20/40
+      range: 20/40 ft
       effect: |-
         As an action, make a ranged spell attack against a target creature within range. Dealing 1d6 + casting bonus lightning damage to the target. The damage cannot be blocked. On a successful hit, make the attack again against the closest enemy creature within range of the previously hit target, repeating the spell effect up to as many times as your casting bonus. You cannot retarget an already hit creature.
 
@@ -323,7 +323,7 @@ entries:
       duration: 1 week
       effect: |-
         As an action, curse a creature within range, forcing them to make a wisdom save. On a failure, you may apply one of the following conditions to the target:
-        * -2 to an ability score of the casters choice. Multiple lesser curses reduce an ability further than -2.
+        * -2 to an ability score of the casters choice. Multiple castings of Lesser Curse stack separately for each creature. Each casting that reduces the same ability score on that creature applies another -2.
         * disadvantage on a skill of the casters choice.
         * -1 penalty to AC and saves.
         * lose ability to speak a language of the casters choice.
@@ -517,7 +517,7 @@ entries:
       duration: instant
       range: 60 ft
       effect: |-
-        As a full-round action, enter a mental battle within the target in order to charm and twist their mind. At the start of the targets turns, until the spell ends, the target must make a wisdom save. On your turn, you must make a wisdom save at the start of your turn, forcing the target to reattempt the save on their next round, and extending the charms duration for 1 round.
+        As a full-round action, enter a mental battle within the target in order to charm and twist their mind. At the start of the targets turns, until the spell ends, the target must make a wisdom save. At the start of your turn, make a concentration check to extend the charm by 1 round and force the target to repeat the save on its next turn.
 
         If at any time the target fails, they are subject to one of the following effects:
 

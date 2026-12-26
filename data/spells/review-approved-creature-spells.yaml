@@ -73,10 +73,50 @@ entries:
   types:
   - Evocation
   casting: Action
-  components: Focus (required)
+  components: Verbal, somatic, focus (required)
   range: 90ft (88ft)
   duration: Instantaneous
   effect: Choose a visible point within range. Each creature in a sphere with a radius of 25ft (8m) centered on
     that point makes a Constitution save against your spell DC. On a failure, it takes 8d8 + your casting bonus
     force damage and is pushed up to 10 feet directly away from the point. It stops before any obstacle or occupied
     space. On a success, it takes half damage and stays in place.
+- name: The Great Infernal Rune
+  id: occult_the_great_infernal_rune
+  group: occult
+  lvl: '3'
+  types: [Transmutation, concentration]
+  casting: Action
+  range: 60 feet
+  components: Verbal, somatic, material (an iron filing and a live flame)
+  duration: Concentration, up to 1 hour
+  effect: |-
+    Place an infernal rune on one manufactured metal object you can see within range. If the object is worn or held by a creature that owns it, that creature makes a Constitution save against your spell DC. On a success, its will prevents the rune from affecting the object. On a failure, the object is affected as normal.
+
+    If the object is larger than you, make an Arcana check with DC 15, increased by 2 for each size category by which the object is larger than you. On a failure, the object's heat is centered on the rune at a range of twice your size, and you catch fire, gaining Burning. This fire can be extinguished only by dismissing the spell or by dispelling the fire against the same DC as this spell.
+
+    The affected metal becomes continuously hot. Its heat deals 1d6 fire damage at first, increasing by 1d6 each round to a maximum of 3d6. A creature in contact with the hot metal takes the current heat damage when the rune first heats the object, when it first touches the object in a round, or at the start of its turn while contact continues, but no more than once per round. Heating and contact damage require no further actions or bonus actions.
+
+    You can have only one of these runes active at a time. Creating another ends your previous rune. When concentration or the spell ends, the object cools and stops dealing this magical heat damage. The heat does not damage the object itself. This spell makes no attack and cannot be Blocked. Spend a 3rd-level or higher spell slot.
+
+    Learn one upgrade by spending 1 rest die during a rest and sacrificing an elemental's core, heart or essence, or a wizard's spellbook of spell level 2, 3 or 4. You can perform this learning procedure up to three times. Upgrades are learned through these sacrifices, rather than automatically at character levels.
+  higher_levels: With a level-4 spell slot, the maximum duration is 8 hours. With a level-5 or level-6 spell
+    slot, it is 1 day.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: When cast at 6th level, grant it an extra upgrade.
+    items:
+    - name: Chosen Hands
+      id: chosen_hands
+      desc: When you create the rune, choose one creature that is not harmed by its heat. Each pick lets you
+        choose one additional creature. Can be taken multiple times.
+      type: multi
+    - name: Distant Brand
+      id: distant_brand
+      desc: Increase the rune's casting range by 30 feet. Can be taken multiple times.
+      type: multi
+    - name: Gentle Forge
+      id: gentle_forge
+      desc: When you create the rune, you may cap its heat damage at 1d6 or 2d6 instead of 3d6. You can choose
+        a different cap for each casting.

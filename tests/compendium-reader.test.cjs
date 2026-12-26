@@ -907,6 +907,34 @@ test('a missing dwarf equipment reference shows the actual failure instead of dr
   assert.equal(h.reader.querySelector('[data-action="save-dude"]').disabled,true);
 });
 
+test('grouped class upgrades open independently, leave ordinary choices visible and print in full', async()=>{
+  const sections=[{heading:'Training',view:'grouped-upgrades',body:'Original printed options.',reader_groups:[
+    {body:'Choose your next step.'},
+    {heading:'Dawn',body:'* Morning - See.\n* Light - Shine.'},
+    {heading:'Dusk',body:'* Twilight - Hide.'},
+    {body:'Noon\n* Guard - Stand firm.'}
+  ]},{heading:'Other training',body:'Plain\n\n  * Step - Unchanged.'}];
+  const before=JSON.stringify(sections),h=boot({classes:[entry('Guide','Base class',{sections})]});
+  await h.route('#section=classes&entry=Guide&group=Base+class');
+  const groups=h.reader.querySelectorAll('.upgrade-group');
+  assert.deepEqual(groups.map(group=>group.querySelector('summary').textContent),['Dawn','Dusk']);
+  const groupFor=name=>groups.find(group=>group.querySelector('summary').textContent===name);
+  const dawn=groupFor('Dawn'),dusk=groupFor('Dusk');
+  assert.ok(groups.every(group=>!group.open));
+  assert.deepEqual(dawn.querySelectorAll('li').map(item=>item.textContent),['Morning - See.','Light - Shine.']);
+  assert.match(dusk.textContent,/Twilight - Hide/);
+  assert.doesNotMatch(dusk.textContent,/Guard|Noon|Morning|Light/);
+  assert.doesNotMatch(h.reader.textContent,/Original printed options/);
+  assert.match(h.reader.textContent,/Choose your next step.*Noon.*Guard - Stand firm.*Step - Unchanged/s);
+  dawn.open=true;
+  assert.ok(!dusk.open);
+  h.context.window.dispatch('beforeprint');
+  assert.ok(groups.every(group=>group.open));
+  h.context.window.dispatch('afterprint');
+  assert.ok(dawn.open && !dusk.open);
+  assert.equal(JSON.stringify(sections),before);
+});
+
 test('a class reader tree separates each skill rule and retains distinct prerequisite branches', async()=>{
   const fighter=entry('Fighter','Base class',{sections:[{heading:'Fighting skills',view:'skill-tree',body:'Original printed tree.',reader_tree:{intro:'Choose two skills.',nodes:[
     {name:'Armor',rules:'Armor - Gain +1 AC.',parent:null},
@@ -3121,4 +3149,28 @@ test('the configured review golem reaches Entity Builder without changing the so
   const chosen=h.context.MonsterViews.materialConfiguration(copy.details.material_options,copy.details.material_selection,copy.details.material_configuration).chosen;
   assert.equal(chosen.length,1);assert.equal(check.getAttribute('aria-label'),'Add '+chosen[0].name+' infusion');
   assert.equal(JSON.stringify(fixture.data),original);
+});
+
+test('magic weapon cards show the base maneuvers in the popup and detail without changing the editable item',async()=>{
+  const base=entry('Paper spear','Spears',{type:'simple',maneuvers:[{'Vault':'Jump a fence.'},{'Pin':'Secure a cloak.'}]});
+  const item={...entry('Amber spike','Rare',{type:'Weapon',base_item:'Paper spear',rarity:'Rare',desc:'Glows in the dark.'}),source:'magic-items/rare.yaml'};
+  const h=boot({'magic-items':[item],items:[base]});
+  await h.route('#section=magic-items&category=weapons&browse=all');
+  assert.deepEqual(h.calls,['magic-items']);
+  h.reader.querySelector('.result').click();await settle();
+  for(const text of ['Jump a fence.', 'Secure a cloak.', 'Glows in the dark.'])assert(h.document.querySelector('.entry-preview-body').textContent.includes(text),text);
+  await h.route('#section=magic-items&entry=Amber+spike&group=Rare');
+  assert.match(h.reader.textContent,/Secure a cloak/);
+  assert.equal(item.details.maneuvers,undefined);
+  assert.equal(h.sections.find(s=>s.key==='magic-items').entries[0].details.maneuvers,undefined);
+});
+
+test('a special weapon with its own complete maneuver list keeps its explicit replacement',async()=>{
+  const base=entry('Paper spear','Spears',{maneuvers:[{Vault:'Jump a fence.'}]});
+  const item={...entry('Amber spike','Rare',{type:'Weapon',base_item:'Paper spear',maneuvers:[{Trip:'Knock prone.'}]}),source:'magic-items/rare.yaml'};
+  const h=boot({'magic-items':[item],items:[base]});
+  await h.route('#section=magic-items&entry=Amber+spike&group=Rare');
+  assert.match(h.reader.textContent,/Knock prone/);
+  assert.doesNotMatch(h.reader.textContent,/Jump a fence/);
+  assert.deepEqual(h.calls,['magic-items']);
 });

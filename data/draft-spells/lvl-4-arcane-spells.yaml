@@ -231,6 +231,26 @@ entries:
     As an action, force a creature within 30 ft to make a Wisdom save. On a failure, they are in awe of some attribute of yours for 2d4 rounds and become charmed for the duration. While charmed, they cannot attack or cast harmful effects against you, or target creatures or objects you wish to include into the spell, and must use their reaction to defend you (if able) if you’re attacked.
 
     Alternatively, cast this spell on an object or artifact within range, forcing other non-ally creatures that notice it to become fascinated by it for the duration of the spell if they fail a wisdom check when first seeing it.
+- name: "Greater Windbinding"
+  id: arcane_greater_windbinding
+  group: arcane
+  lvl: '4'
+  types: [Divination, Arcane 4]
+  casting: 1 action
+  components: verbal, somatic
+  duration: 2 rounds
+  range: 60 ft
+  effect: |-
+    As an action, conjure one of the following:
+
+    * <b>Wind Wall</b> - Prevent up to 20 tiles as a wall, or any part of a 20 ft sphere around you to repel all projectiles, preventing attacks.
+    * <b>Dense Air</b> - Prevent fall damage for you and adjacent ally creatures for the next 2 rounds, and reduce all incoming physical damage within range by 1d10 for the duration, applies to everyone.
+    * <b>Storm Push</b> - Force creatures in a 20 ft sphere to make a strength save, moving 20 ft in a direction of the caster's choosing on a failure and falling prone and becoming disarmed on a critical failure.
+    * <b>Sky Leap</b> - You gain a jump distance equal to the spell's range, and take no fall damage for the duration.
+    * <b>Bind Winds</b> - Accelerate a sail driven craft by twice its normal speed.
+    * <b>Suffocate</b> - Force a creature within range to take 1d4 damage to fatigue and 2d12 necrotic damage, become winded, and become deafened. On a successful constitution save, the target takes half damage. On a critical failure, the target is exhausted for the duration.
+  higher_levels: |-
+    At 5th level, sky leap can affect all allies within 10 ft of you, suffocate deals 2d12 extra damage, and wind wall's area is doubled. At 6th level, you can choose to attempt to calm a storm instead, making a DC 22 arcana check (subject to the GM) to attempt to reduce the severity of weather.
 - name: Levitate
   id: arcane_levitate
   group: arcane

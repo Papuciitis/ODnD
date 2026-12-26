@@ -66,9 +66,7 @@ entries:
   review_kind: source-spell
   review:
     status: draft
-    decision: The Great Infernal Rune remains a draft. Added the larger-object Arcana check and persistent Burning
-      consequence, and formatted its three proposed upgrades as a native upgrade list. A 6th-level casting grants
-      an extra upgrade; the earlier sacrifice-based learning rule remains in the spell.
+    decision: Approved and published as the Occult 3 spell The Great Infernal Rune.
     conversion:
       name: The Great Infernal Rune
       magic_class: Occult
@@ -161,11 +159,11 @@ entries:
       components: Verbal, somatic, material (fleece, reusable)
       duration: Concentration, up to 1 minute
       effect: |-
-        Choose one creature you can see and one point within range for a Lesser Phantasm. The target makes an Intelligence save against your spell DC. On a failure, the phantasm exists for that creature; on a success, it does not exist for it.
+        Choose one creature you can see within range. Choose a point within range to attempt to summon a Lesser Phantasm to hunt it. The target makes an Intelligence save against your spell DC. On a success, the phantasm is resisted and the spell fizzles.
 
-        You control the Lesser Phantasm, using its linked statblock and resolving its turns normally. It perceives the rest of reality, but can interact with and harm only the mind of the target for which this casting exists. Only that target can interact with it. Its statblock describes how it can become visible to other creatures. The target can use an action to disbelieve it, making an Intelligence save against your spell DC. On a success, the phantasm disappears and no longer exists for that target.
+        On a failure, you summon and control the Lesser Phantasm. It takes its turns normally. It perceives the rest of reality, but can interact with and harm only the mind of the spell's target. Only that target can interact with it. The target can use an action to disbelieve it, making an Intelligence save against your spell DC. On a success, the phantasm disappears and no longer exists for that target.
 
-        At 0 HP, the Lesser Phantasm disappears. It also disappears when this spell ends, including when its duration expires. Other phantasm statblocks can provide different forms and abilities; this proposal summons the linked Lesser Phantasm.
+        The Lesser Phantasm disappears at 0 HP or when this spell ends.
       design_notes: 'Proposed types: Illusion and Enchantment, concentration. This is not a Conjuration spell. The
         Lesser Phantasm perceives reality, while its interactions are limited to the failed-save target. The linked
         creature carries its asleep-only psychic attack, breakout visibility and Phantasm Resistances. Its numerical

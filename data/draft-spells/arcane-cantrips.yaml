@@ -30,7 +30,7 @@ entries:
       - name: "Force Choke"
         id: upgrade_5
         desc: |-
-          Learn Force Choke - a target creature that is large or smaller within 30 range must make a strength save. On a failure, it takes 1 damage to fatigue and is hobbled.
+          Learn Force Choke - a target creature that is large or smaller within 30 feet must make a strength save. On a failure, it takes 1 damage to fatigue and is hobbled.
         type: solo
       - name: "More Force Strike Dice"
         id: upgrade_2
@@ -77,15 +77,15 @@ entries:
         desc: |-
           Increase range by 120 feet.
         type: solo
-      - name: "Mind Spike Damage"
+      - name: "Mental Attack Damage"
         id: upgrade_3
         desc: |-
-          Mind spike damage is increased by 1d6. Can be taken multiple times.
+          Mental Attack damage is increased by 1d6. Can be taken multiple times.
         type: multi
       - name: "Preserve Concentration"
         id: upgrade_4
         desc: |-
-          Telepathy and mind spike no longer interrupt concentration.
+          Telepathy and Mental Attack no longer interrupt concentration.
         type: solo
       - name: "Quadruple Telepathy Range"
         id: upgrade_2

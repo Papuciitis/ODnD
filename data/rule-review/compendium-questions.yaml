@@ -98,8 +98,7 @@ entries:
     are immune”, or something else?'
   - 'Gaze Into the Abyss: Gaze into the abyss has a heading ending “equal to your wisdom bonus” followed by “5
     (min 1.)”. What operation joins the Wisdom bonus and 5?'
-  review_decision: Applied the Cosmic weight instruction. The unrelated incomplete Undeath, Celestial curses and
-    Gaze Into the Abyss wording remains for review.
+  review_decision: "Expand a sphere to read its upgrades. Cosmic weight offers Arcane Chains as an alternate Accuse effect."
 - name: Blade Oil
   id: question-compendium-items-blade-oil
   group: Equipment rule questions
@@ -130,10 +129,9 @@ entries:
   - monsters
   - id
   - mon-622d3577b4b11aac4a80
+  review_decision: "Seek requires a known target on the same plane and has no distance limit. Suppress reaches 30 feet at DC 16. The creature’s abilities are on its monster card."
   review_questions:
-  - Review the shared profile after the supplied range, timing and sunlight corrections.
-  review_decision: The creating-spell profile uses the confirmed standalone defaults, with Suppress at
-    30 feet, same-plane Seek and 2d10 sunlight damage.
+  - "Review the revised Bound Wraith abilities alongside the summoning spell."
 - name: Brass Door Knob
   id: question-compendium-magic-items-brass-door-knob
   group: Equipment rule questions
@@ -209,11 +207,9 @@ entries:
   - spells
   - id
   - oath_cleanse
-  review_decision: Both cantrips now print the supplied shared Oath/Mystic alternate-effect paragraph.
+  review_decision: "An unwilling ally’s successful Constitution save prevents both effects. The damage-only effect allows no save. Extra cantrip upgrades can grant another pick."
   review_questions:
-  - Does an unwilling ally's successful Constitution save prevent both the damage and condition removal?
-  - Can the damage-only enemy effect be saved against or Blocked?
-  - When can Fiery Cleanse be selected again after the 7th-level upgrade choice?
+  - "Review both traditions with the revised save and repeat-pick rules."
 - name: Coalescent Ooze
   id: question-compendium-monsters-coalescent-ooze
   group: Monster rule questions
@@ -267,11 +263,9 @@ entries:
   - monsters
   - id
   - mon-5b597e75937e18bcbf64
+  review_decision: "Drain Magic applies a permanent −1 penalty. Overloading Resonance deals 8d8 force damage without a save."
   review_questions:
-  - How long does Drain Magic's item penalty last, and how can it be removed?
-  - Does Overloading Resonance allow a save, and what is its save procedure?
-  review_decision: Clarified the -1 magical item penalty and corrected Overloading Resonance to 8d8 force
-    damage.
+  - "Review the permanent penalty and the damage to surrounding creatures."
 - name: Crystal Ooze
   id: question-compendium-monsters-crystal-ooze
   group: Monster rule questions
@@ -396,9 +390,9 @@ entries:
   - races
   - ''
   - Ginasi
+  review_decision: "Emberborn can spend EMP once per turn in place of a move or bonus action. A reaction also lets you absorb damage matching your elemental affinity and heal instead."
   review_questions:
-  - Review the clarified EMP progression.
-  review_decision: The printed EMP progression is +1 maximum EMP at character levels 2, 4 and 6.
+  - "Review the new reaction alongside the existing EMP uses."
 - name: Goblin
   id: question-compendium-races-goblin
   group: Race rule questions
@@ -433,10 +427,9 @@ entries:
   - classes
   - Sorcerer archetypes
   - Graymage
+  review_decision: "Racial, bloodline and background drawbacks are intentional. Mend Trait lets a Graymage improve or remove one qualifying penalty within the listed limits."
   review_questions:
-  - Does the clarified downside-improvement feature provide an appropriate benefit for Graymage?
-  review_decision: Mend Trait improves or removes one existing penalty from the named character options,
-    with the printed limits and examples retained.
+  - "Are the examples clear about which drawbacks qualify for Mend Trait?"
 - name: Greater Crystal Elemental
   id: question-compendium-monsters-greater-crystal-elemental
   group: Monster rule questions
@@ -445,9 +438,9 @@ entries:
   - monsters
   - id
   - mon-58c809cc4384db937798
+  review_decision: "Heart-Core refers to the Greater Crystal Elemental itself."
   review_questions:
-  - 'Crystal Heart: Crystal Heart refers to a lightning elemental instead of this crystal elemental. Which
-    creature is intended?'
+  - "Review the new Heart-Core name and its effect."
 - name: Greater Elemental
   id: question-compendium-monsters-greater-elemental
   group: Monster rule questions
@@ -595,9 +588,9 @@ entries:
   - spells
   - id
   - mystic_necrofungus
+  review_decision: "Roll 1d6 at the end of each hour. The undead decays only on a 6."
   review_questions:
-  - 'Limited Lifespan: Limited Lifespan calls for an hourly 1d6 roll but does not state what the result
-    changes. What does that roll determine?'
+  - "Review Limited Lifespan with the hourly roll."
 - name: Occult Gnosis
   id: question-compendium-feats-occult-gnosis
   group: Feat rule questions
