@@ -25,6 +25,7 @@ SECTIONS = {
     "backgrounds": "Backgrounds",
     "monsters": "Monster manual",
     "design-notes": "Design notes",
+    "ability-archive": "Ability archive",
 }
 
 
@@ -111,6 +112,27 @@ def source_records(data):
                 yield section, name_text(fields['rarity'], f'{name} rarity'), name, fields
         else:
             yield from named_records(document["section"], document["entries"])
+
+
+def validate_archived_ability(entry):
+    """Archive records are non-playable source excerpts with editorial tags."""
+    name, details = entry['name'], mapping(entry['details'], entry['name'])
+    groups = {'Per rest', 'Per long rest', 'During rest', 'At will', 'At cost', 'At situation', 'Other'}
+    types = {'Offense', 'Defense', 'Mobility', 'Terrain', 'Items', 'Magic'}
+    if entry['group'] not in groups:
+        raise ValueError(f'{name}: choose an ability archive group from {sorted(groups)}')
+    tags = sequence(details.get('types'), f'{name} ability types')
+    if not tags or any(not isinstance(tag, str) or tag not in types for tag in tags) or len(set(tags)) != len(tags):
+        raise ValueError(f'{name}: choose one or more distinct types from {sorted(types)}')
+    name_text(details.get('description'), f'{name} description')
+    for creature in sequence(details.get('source_creatures', []), f'{name} source creatures'):
+        name_text(creature, f'{name} creature')
+    for field in ('source_ability', 'idea'):
+        if field in details:
+            name_text(details[field], f'{name} {field}')
+    extras = details.keys() - {'types', 'description', 'source_creatures', 'source_ability', 'idea'}
+    if extras:
+        raise ValueError(f'{name}: unexpected fields in archived ability: {sorted(extras)}')
 
 
 def apply_monster_overrides(documents, sections):
@@ -323,6 +345,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
                         if spell_id in spell_ids:
                             raise ValueError(f"{name}.id: duplicate spell ID {details['id']!r}")
                         spell_ids.add(spell_id)
+                    if section == 'ability-archive':
+                        validate_archived_ability(entry)
                     normalize_local_annotations(section, entry)
                     if section == "monsters":
                         mapping(details, f"{name} monster details")

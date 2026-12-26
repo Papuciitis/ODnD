@@ -371,7 +371,7 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional CR 5. With a casting attribute total of 16, the wraith has 48 HP on average, rounded down. Its ability scores are reconstructed. Bind Wraith governs its creation, purpose, servitude and recall. The ethereal type grants no additional immunity or movement power.
+    Use a casting attribute total of 16 for 48 average HP, rounded down. When summoned, use the caster's attribute total instead. Bind Wraith governs creation, purpose, servitude and recall. The ethereal type grants no additional immunity or movement power.
   traits:
   - name: "Hated by the Light"
     description: |-
@@ -471,30 +471,28 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional CR 2. Reference inputs (standalone only): casting bonus +3 and casting attribute bonus +3; 22 HP from the rounded-down mean of 3d8 +9; Stealth and Intimidation +3; reconstructed abilities. Printed saves, caster-dependent formulas and source DCs remain unchanged. Rile dark spirits retains creation, commands, duration and loss of control. The type label and standalone Ethereal walk add no unprinted immunity or attacks.
-
-    Source questions: Ethereal walk has no printed procedure, Haunt omits range, and the sunlight Constitution save omits a DC. Defaults beside those named abilities apply only to standalone encounters and do not supply rules to the creating spell.
+    Use a casting bonus of +3 and a casting attribute bonus of +3. This gives 22 average HP (3d8 + 9, rounded down) and +3 to Stealth and Intimidation. When summoned, use the caster's bonuses instead. Rile Dark Spirits governs creation, commands, duration and loss of control.
   traits:
   - name: "Ethereal Walk"
     description: |-
-      Standalone only: move through creatures and solid obstacles as difficult terrain, ending movement in an unoccupied space outside solid objects. This movement default grants no damage immunity and does not grant the general Ethereal condition; the creating spell names Ethereal walk without a procedure.
+      The dark spirit can move through creatures and solid obstacles as difficult terrain. It must end its movement in an unoccupied space outside solid objects. This grants no damage immunity or other effects of the Ethereal condition.
   - name: "Hated by the Light"
     description: |-
-      When exposed to direct open sunlight, make a Constitution save. On a failure, the dark spirit burns and takes 2d10 radiant damage. It cannot willingly enter the light unless commanded. Standalone only: the Constitution save is DC 15.
+      When exposed to direct open sunlight, the dark spirit makes a DC 15 Constitution save. On a failure, it burns and takes 2d10 radiant damage. It cannot willingly enter the light unless commanded.
   - name: Regards
     description: |-
-      If slain by a spell or weapon, the creature that slays a dark spirit takes 1d10 + casting bonus cold damage.
+      A creature that slays the dark spirit with a spell or weapon takes 1d10 + casting bonus cold damage.
   actions:
   - name: Beguile
     description: |-
-      Cause an unaware Medium or smaller creature within 30 ft to make a DC 18 Wisdom save. On a failure, the creature is convinced of a fact of the dark spirit's or caster's choice. Standalone only: uses one action.
+      As an action, choose one unaware Medium or smaller creature within 30 ft. It makes a DC 18 Wisdom save. On a failure, the creature is convinced of a fact of the dark spirit's or caster's choice.
   - name: "Cold Touch"
     description: |-
-      Attack +5; DC 16 block; 2d4 + casting bonus cold damage. Paralyze for 1 round on crit. Standalone only: uses one action and 5-ft. reach.
+      As an action, make a melee attack at +5 to hit, reach 5 ft. Block DC 16. An unblocked strike deals 2d4 + casting bonus cold damage. A critical hit paralyzes the target for 1 round.
   reactions:
   - name: Haunt
     description: |-
-      As a reaction to a spell, wand, or scroll being cast or a rest die being used, lose 1d6 HP to force the target to make a DC 18 concentration check. On a failure, it loses the action. Standalone only: the target must be within 30 ft.
+      When a creature within 30 ft. casts a spell, uses a wand or scroll, or spends a rest die, the dark spirit can use its reaction and lose 1d6 HP to force that creature to make a DC 18 concentration check. On a failure, it loses the action.
 - name: Deathshriek Bat
   group: Undead beasts
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 67 / Terrorgheist
@@ -1610,7 +1608,7 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional CR 1/4. Reference inputs (standalone only): casting bonus +3; 7 HP from the rounded-down mean of 1d8 +3; Medium size and reconstructed abilities. Printed saves, skills and tool proficiency remain independent of those abilities. Lesser skeleton retains creation, commands, proficiencies, duration and Lesser necromancy; spell-created HP uses the caster's bonus and explicit modifications.
+    A casting bonus of +3 gives 7 average HP (1d8 + 3, rounded down). When summoned, use the caster's bonus instead. Saves, skills and tool proficiency are fixed. Lesser Skeleton governs creation, commands, proficiencies, duration and Lesser Necromancy.
   skills: +1 to all
   traits:
   - name: Reconstitute
@@ -1621,7 +1619,7 @@ entries:
   actions:
   - name: "Claw or Wielded Weapon"
     description: |-
-      Has 1 attack at +4 bonus with 1d4 +2 slashing claws or weapons it wields. Standalone only: the claw uses one action, has 5-ft. reach and Block DC 12; a wielded weapon uses its own reach and properties.
+      Make one attack at +4 to hit with a claw or wielded weapon. A claw attack takes one action, has a reach of 5 ft. and Block DC 12, and deals 1d4 + 2 slashing damage. A wielded weapon uses its own reach and properties.
 - name: Miasmic Wraithshifter
   group: Recovered creature concepts
   reference: |-
@@ -1692,7 +1690,7 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional CR 3. Reference inputs (standalone only): casting bonus +3 and casting attribute bonus +3; 42 HP from the rounded-down mean of 6d10 +9; Perception and Investigation +3; Small size and reconstructed abilities. Small size uses the printed d4 attack dice; Necrofungus determines the corpse's actual size and Multi-form changes. Printed saves and caster-dependent formulas remain unchanged. Necrofungus retains infection, generations, obedience, limited lifespan and conditional Anti-magic growth; no feat, doubled bonuses or larger-corpse upgrade is assumed.
+    Use a casting bonus of +3 and a casting attribute bonus of +3. This gives 42 average HP (6d10 + 9) and +3 to Perception and Investigation. When raised by Necrofungus, use the caster's bonuses and the corpse's size. Apply the spell's Multi-form changes to the Small creature's bite and claw for each larger size category. The spell governs infection, generations, obedience, limited lifespan and Anti-magic growth.
   skills: casting bonus to perception and investigation
   traits:
   - name: "Anti-Magic"
@@ -1703,10 +1701,10 @@ entries:
   actions:
   - name: Bite
     description: |-
-      A grabbed target makes a DC 17 Dexterity save. On a failure they take 3d4 + casting bonus piercing damage and an instance of bleed, and the target is infected with necrofungus for 1d12 hours. Standalone only: uses one action and 5-ft. reach; infection otherwise follows Necrofungus.
+      As an action, bite a grabbed target within 5 ft. It makes a DC 17 Dexterity save. On a failure, it takes 3d4 + casting bonus piercing damage, suffers one instance of bleed and is infected with necrofungus for 1d12 hours. Resolve the infection as described in Necrofungus.
   - name: Claw
     description: |-
-      Claw attack +5; DC 17 block; 2d4 + casting bonus slashing damage. Grab on success. Standalone only: uses one action and 5-ft. reach.
+      As an action, make a claw attack at +5 to hit, reach 5 ft. Block DC 17. On a success, deal 2d4 + casting bonus slashing damage and grab the target.
 - name: Necroplague Rat
   group: Plague undead
   reference: Sewers Combat.docx / Necroplague Rat (CR 1/2)
@@ -2386,14 +2384,13 @@ entries:
     description: |-
       darkvision 60 ft, undead fortitude
   properties: |-
-    Proficient minion: if a raised undead retains 1 random proficiency from its past life, and the caster can grant it proficiency with one skill that the caster is proficient with.
+    Proficient Minion: A raised undead retains 1 random proficiency from its past life. The caster can grant it proficiency in one skill the caster is proficient in.
   actions:
   - name: Claw +5
     description: '1d4 +2s, DC 14; Bite +5: 1d6 +3p, lethal, deadly, DC 13'
   status: Incomplete draft
   notes:
-  - "The existing spell's rules and embedded creature statistics take priority where they differ."
-  - The source does not provide speed.
+  - "When raised by Create Undead, use that spell's proficiency rules and the changes listed under Create Undead Differences."
   speed: 30 ft.
 - name: River Lure Spirit
   group: Setting creature conversions
@@ -2538,11 +2535,11 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional CR 0. Reference inputs (standalone only): Tiny size, reconstructed abilities and zero Block. Printed AC, HP and floating speed remain unchanged. Meld to the void retains creation, control, use as an HP component, consumption to restore rest dice and the critical-failure variant; the encounter defaults add no attack or controller.
+    Meld to the Void governs creation, control, use as an HP component, consumption to restore rest dice and the critical-failure variant.
   actions:
   - name: "Carry or Tend"
     description: |-
-      Carry around one light object or tend to one simple task. Standalone only: this uses one action; continuing to carry the object uses the printed floating speed.
+      As an action, carry one light object or tend to one simple task. While carrying an object, the wisp floats at its usual speed of 20 ft.
 - name: Shadow
   group: Chronica · The Fuckening End
   reference: Chronica Tales of Custead pt.2 / The Fuckening End / entity 25835
@@ -2621,9 +2618,7 @@ entries:
   - Horror & hauntings
   - Elemental forces
   notes: |-
-    Provisional CR 6. Reference inputs (standalone only): casting bonus +3; 36 HP from the rounded-down mean of 6d10 +3; reconstructed abilities. Printed saves remain +5. Shadow apparition retains creation, control, decay, Feed and the spell-duration changes from Consume power, Consume light and Possess.
-
-    Source questions: Haunt does not specify who chooses Constitution or Wisdom; Feed says 'expends' the spell's duration. Consume light and Possess omit ranges, Curse omits duration, and several attacks omit DCs or activation costs. Defaults beside the named abilities apply only to standalone encounters and do not resolve those spell-source omissions.
+    A casting bonus of +3 gives 36 average HP (6d10 + 3). When summoned, use the caster's bonus instead. Shadow Apparition governs creation, control, decay, Feed and changes to the spell's duration.
   traits:
   - name: "Light Sensitivity"
     description: Takes 1d6 damage when exposed to sunlight or intense light.
@@ -2632,26 +2627,26 @@ entries:
   actions:
   - name: "Consume Light"
     description: |-
-      A target fire, light, engine, or energy crystal is extinguished, and the shadow apparition heals 2d10 HP. The creating spell retains its duration increase. Standalone only: uses one action and 30-ft. range.
+      As an action, extinguish one fire, light, engine or energy crystal within 30 ft. The apparition regains 2d10 HP. If summoned by Shadow Apparition, increase the spell's duration by 1d12 rounds.
   - name: Curse
     description: |-
-      A target within 30 ft must make an Intelligence save. On a failure, any time they cast a spell or cantrip, they take 1d10 psychic damage, and the shadow apparition can blink to a tile adjacent to the creature as a reaction. Standalone only: applying the curse uses one action and DC 15, and the curse ends when the encounter ends.
+      As an action, choose one target within 30 ft. It makes a DC 15 Intelligence save. On a failure, the target is cursed until the encounter ends. Each time it casts a spell or cantrip, it takes 1d10 psychic damage and the apparition can use Cursed Blink.
   - name: Haunt
     description: |-
-      A target within 10 ft must make a Constitution or Wisdom save. On a failure, they are blinded and afraid for 1d4 rounds. Standalone only: uses one action and DC 15, with the target choosing which save to make.
+      As an action, choose one target within 10 ft. The target chooses to make a DC 15 Constitution or Wisdom save. On a failure, it is blinded and afraid for 1d4 rounds.
   - name: Possess
     description: |-
-      A target item or object is possessed for 1d4 rounds, becoming hidden and untargetable for the duration. The creating spell retains its duration pause. Standalone only: uses one action and 30-ft. range; the apparition becomes hidden and untargetable while possessing the object.
+      As an action, possess an item or object within 30 ft. for 1d4 rounds. The apparition is hidden and untargetable while possessing the object. If summoned by Shadow Apparition, pause the spell's duration for that time.
   - name: Shriek
     description: |-
-      Deal 4d8 +3 sonic damage to creatures within 30 ft and force them to make a Constitution save. On a success, the damage is halved. On a failure, creatures are deafened, distracted, and shaken for 1d3 rounds. Standalone only: uses one action and DC 15.
+      As an action, deal 4d8 + 3 sonic damage to creatures within 30 ft. Each makes a DC 15 Constitution save. On a success, halve the damage. On a failure, the creature is deafened, distracted and shaken for 1d3 rounds.
   - name: "Two Claws"
     description: |-
-      Make 2 claw attacks at +6, each dealing 2d8 + 5 slashing + 2d8 psychic damage. Standalone only: uses one action, 5-ft. reach and Block DC 14 for each claw.
+      As an action, make two claw attacks at +6 to hit, each with a reach of 5 ft. and Block DC 14. Each unblocked strike deals 2d8 + 5 slashing damage and 2d8 psychic damage.
   bonus_actions:
   - name: "Consume Power"
     description: |-
-      As a bonus action, mute a magical item within 15 ft for 1d4 rounds. The creating spell retains its duration increase.
+      As a bonus action, mute a magical item within 15 ft. for 1d4 rounds. If summoned by Shadow Apparition, increase the spell's duration by 1 round.
   reactions:
   - name: "Cursed Blink"
     description: |-
@@ -3072,7 +3067,7 @@ entries:
   traits:
   - name: Frost Summon
     description: |-
-      Standalone wolves take normal turns. Wolves created by a Frostblade Sovereign or Primordial Frost Warden obey that creator's stated summon limits and duration.
+      A spectral wolf takes normal turns. If created by a Frostblade Sovereign or Primordial Frost Warden, it follows that creator's summon limits and duration.
   - name: Keen Hearing and Smell
     description: Advantage on hearing- or smell-based Wisdom (Perception) checks.
   - name: Pack Tactics
@@ -3409,7 +3404,7 @@ entries:
   traits:
   - name: "Create Undead Warrior Differences"
     description: |-
-      When created by Create undead warrior: HP 2d8 + 1d6 * casting bonus; Block +3 / casting bonus; INT uses the creating spell's roll instead of the standalone score; CHA modifier +2; Con and Wis saves +2; Athletics +6, Survival +2, Perception +4, all other skills +1; immunities poison, charm, sleep, sickened and poisoned. Attacks with wielded weapons or claws use +5 to hit.
+      When created by Create Undead Warrior, the warrior has 2d8 + 1d6 * casting bonus HP and Block +3 / casting bonus. Roll 4d4 for Intelligence. It has a Charisma modifier of +2, Constitution and Wisdom saves +2, Athletics +6, Survival +2, Perception +4 and all other skills +1. It is immune to poison, charm, sleep, sickened and poisoned. Attacks with wielded weapons or claws use +5 to hit.
   - name: Traits
     description: |-
       undead immunities, darkvision 100 ft, cold resistance, fire resistance, +3 to Perception, Survival and Athletics.

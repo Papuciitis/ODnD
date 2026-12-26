@@ -12,7 +12,7 @@ When supplying the JSON, say which changes you want applied. For each active req
 
 The compiler's applied-decision file below remains version 1. When applying a Dev JSON file, merge its `records` into that file using the existing format; handle `requests` as review cards separately. Archive the complete original version-2 export as evidence. Do not copy the whole version-2 download over the applied-decision file.
 
-The accumulated applied decisions are in `reference/reviews/pending-review-feedback.json`. The latest untouched Dev JSON export and its application record are kept in `reference/reviews/2026-12-26-feedback-6-1/`, outside the site; the earlier archives remain available. Decisions use the review's source, group and name. Unambiguous capitalization differences are accepted; unrelated or missing identities are not guessed.
+The accumulated applied decisions are in `reference/reviews/pending-review-feedback.json`. The latest untouched Dev JSON export and its application record are kept in `reference/reviews/2026-12-26-feedback-7/`, outside the site; the earlier archives remain available. Decisions use the review's source, group and name. Unambiguous capitalization differences are accepted; unrelated or missing identities are not guessed.
 
 Approved rules are written directly into their normal spell YAML. The recorded approvals then leave Pending reviews, together with rejected cards. A rejected comparison keeps the existing site spell; direct corrections in its notes can still be applied. More review keeps the draft pending and displays the author's notes under **Author review**, separately from each browser's **Your review** notebook. A cleared decision stays pending. Original sources and worksheet coverage remain available.
 
@@ -45,3 +45,11 @@ Aether Collapse becomes a normal spell. The rune, Private Phantasm, Living Wraps
 The 26 December export `odnd-dev-feedback (6) (1).json` has 73 decisions and notes and no separate requests. Of those, 34 already matched the registry and 11 matched earlier archived answers that had since been superseded. The application preserves the newer decisions, including the later approval of Binding. Nine new identities and 19 updates bring the registry to 443. The application record indexes each row of the unchanged export from zero.
 
 The 28 incoming changes include ten approvals, one rejection, eleven requests for further review and six entries with no decision. The Great Infernal Rune is published from the Heat Clamp proposal. Nine cards leave the queue and Blood Spell Invocatio returns for review under its historical card name. The existing corrected spell stays available. A new note can correct a current rule without approving every remaining question. Living Wraps and Private Phantasm remain proposals. No cost was inferred for Minor Telepathy's Mental Attack or for missing options in the Undeath sphere.
+
+## 26 December 2026, feedback 7
+
+The original export has 24 records and no separate requests. Sixteen updates and eight additions bring the registry to 451. The export contains nine approvals, one rejection, eight requests for more review and six notes without a decision. A later clarification keeps Living Wraps in review, giving eight effective approvals and nine requests for more review. The item still needs a decision on rarity, price and attunement. Blind Oracle scales by total character level.
+
+The application record maps Entreat Nature to Beast Command and Court Mage's Hex Familiarity to Hex Training. The original creature ability keeps its source name. Private Phantasm is published and Greater Rune of Chaos has been removed. The rejected draft stays with the export for reference.
+
+Seventy loose concepts moved to the [Ability archive](ability-archive.md). Seven questions about mismatched spell headers were resolved by applying the effect text. Pending reviews went from 194 to 108. A correction to an existing rule can leave a separate question open on its review card.

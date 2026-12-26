@@ -1,0 +1,175 @@
+{
+  "kind": "vara.pending-review-feedback",
+  "version": 2,
+  "records": [
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Greater Rune of Chaos",
+      "decision": "rejected",
+      "notes": "after thinking about it, just remove this. a big random button or chaos rune is too generic and hard to implement. remove it."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Private Phantasm",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/spell-components.yaml",
+      "group": "Spell rule questions",
+      "name": "Behold, the Eidolon — Casting Components",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Blood Spell Invocatio",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Bound Wraith",
+      "decision": "approved",
+      "notes": "approved, assuming you did not delete the spell that makes it."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Bramble Fists / Living Wraps",
+      "decision": "approved",
+      "notes": "change text to \"attack with reach+\" it means the same. otherwise approved as a magical item of some kind i guess. ask N."
+    },
+    {
+      "source": "classes/wizard/court-mage.yaml",
+      "group": "Hex-dependent abilities",
+      "name": "Court Mage — Art and Mastery / Hex Familiarity",
+      "decision": "approved",
+      "notes": "name should be changed to hex training. but otherwise its approved."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Cunning Artisan",
+      "decision": "",
+      "notes": "there should be a part separate from review that collects loose concepts like this(this is the only ability im commenting this on but it applies to others) with the ability to give them a few categorizations, such as its kind. The important metadata should be:\n* ability group - possible are: \n** per rest\n** per long rest\n** during rest\n** at will\n** at cost\n** at situation\n** other\n\n* ability type - can be multiple. Possible are:\n** offense\n** defense\n** mobility\n** terrain\n** items\n** magic\n\nthis way the misc abilities from the review can be stored there, and random things can be retired and stored there.\n\nfor example, this would be a during rest, item ability. take the other such similar abilities with no draft in review and format them accordingly."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Dark Spirit",
+      "decision": "",
+      "notes": "for ALL creatures, there should be no mention of \"standalone\" if something is standalone, it is meant to be the data. change and update the existing places where this shows up to either include the data if it exists somewhere or to use the most obvious value. Typically, if one is not given, it is 30 feet, the default range of the game."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Darkness",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Decentralize Karma",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Enrich the Soil",
+      "decision": "more-review",
+      "notes": "target must be grounded. The spell should require a wooden or bone focus. And also, the level should be 3 for mystic. The target should be allowed a wisdom save to halve the damage."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Entreat Nature",
+      "decision": "more-review",
+      "notes": "\"Choose one willing animal companion or friendly beast you can see within range that can hear your request or understand a simple gesture. It may spend its own reaction to move up to half its speed and make one of its listed melee attacks\"\n\nthis is enough.\n\nchange name to \"Beast command\" and it can have the following upgrades:\n* Increase range by 30ft. can be taken multiple times.\n* Can be cast as a reaction to grant the creature an advantage on a save.\n* The creature may spend a rest dice to gain an extra attack when performing the reaction.\n* Add your casting modifier to the attack damage of the creature's attack.\n\nthe cantrip should add upgrades at 2nd, 6th, and 10th level."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Condition rule questions",
+      "name": "Fatigue",
+      "decision": "approved",
+      "notes": "when you gain fatigue beyond lvl 8. per point, you make a save. it should be dc 20."
+    },
+    {
+      "source": "rule-review/fighter-remake.yaml",
+      "group": "Class rule questions",
+      "name": "Fighter — Fighting Skills Remake",
+      "decision": "more-review",
+      "notes": "the \"this applies to all weapons you wield\" is redundant. also, concussive throw is wrong. its meant to be that if you have a bludgeoning damage throwing weapon, which does not crit, so it deals normal damage on a 20, but if it were to  crit, it instead applies he save based stun effect."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Minor Telepathy",
+      "decision": "more-review",
+      "notes": "you removed the name for the damage upgrade. give it a name \"Mind power\". "
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Monk",
+      "decision": "more-review",
+      "notes": "perc character level."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Condition rule questions",
+      "name": "Psychosis",
+      "decision": "",
+      "notes": "3. its a 1/3 chance."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Raised Undead",
+      "decision": "",
+      "notes": "its not meant to start with \"if\" thats a mistake."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Resurrect",
+      "decision": "more-review",
+      "notes": "its meant to fully restore the body but the creature is at 1/2 hp."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Rile Dark Spirits",
+      "decision": "",
+      "notes": "its meant to be 3 actions. for all spells, if metadata disagrees with effect text, effect text takes priority and thats a mistake overall."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Condition rule questions",
+      "name": "Shaken",
+      "decision": "more-review",
+      "notes": "shaken, its meant to be shaken again. like gaining the ability again."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Condition rule questions",
+      "name": "Shocked",
+      "decision": "",
+      "notes": "becoming unconscious for 1d4 rounds."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Wildmage",
+      "decision": "more-review",
+      "notes": "wild magic should be a numbered list for easy reference."
+    }
+  ],
+  "requests": []
+}

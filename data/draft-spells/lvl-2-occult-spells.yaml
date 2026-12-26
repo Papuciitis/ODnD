@@ -73,7 +73,7 @@ entries:
   group: occult
   lvl: '2'
   types: [divination, transmutation, concentration]
-  casting: 1 round
+  casting: Action to begin the chant
   components: Verbal, Somatic, Focus (gemstone)
   duration: "Concentration"
   range: "Self, special"
@@ -241,7 +241,7 @@ entries:
   types: [abjuration]
   casting: 1 action
   components: Verbal, Somatic
-  duration: 1 hour
+  duration: 6d6 turns
   range: "Self, 30 ft aura"
   effect: |-
     As an action, engulf yourself in an aura. For the next 6d6 turns, any time you would take damage, deal 1 damage to up to 2 * your casting bonus creatures within 30 feet.

@@ -235,7 +235,7 @@ entries:
   casting: "Action"
   components: "Verbal, somatic"
   duration: "Concentration, up to 3 * casting bonus rounds (min 3)"
-  range: 30 feet sphere around the caster
+  range: 15-foot-radius circle, either following a target or stationary
   effect: |-
     Create a 15 foot radius circle. It can either follow a target as an aura, or remain in a static location. All attacks made by or against creatures in the circle have disadvantage and a block DC of 8. Whenever a creature within the area is damaged or damages another creature, you must remake a concentration check to not lose concentration on the spell.
 - name: "Seance of Prayer"

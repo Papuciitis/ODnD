@@ -160,7 +160,9 @@ entries:
   - name: Fatigue
     group: "other conditions"
     desc: |-
-      When an ability makes a character gain fatigue, record the damage as a condition with levels from 1 to 8, with 8 the highest. Each level of fatigue applies an increasing penalty to rolls. 1: -1 penalty. 2: -1d2 penalty. 3: -1d3 penalty. 4: -1d4 penalty. 5: -1d6 penalty. 6: -1d8 penalty. 7: -1d10 penalty. 8: -1d12 penalty. When gaining more fatigue, instead make a DC 10 Constitution save, and automatically fail a death save on a failure.
+      When an ability makes a character gain fatigue, record the damage as a condition with levels from 1 to 8, with 8 the highest. Each level of fatigue applies an increasing penalty to rolls. 1: -1 penalty. 2: -1d2 penalty. 3: -1d3 penalty. 4: -1d4 penalty. 5: -1d6 penalty. 6: -1d8 penalty. 7: -1d10 penalty. 8: -1d12 penalty.
+
+      For each point of fatigue you would gain beyond level 8, make a DC 20 Constitution save instead. Each time you fail, you automatically fail a death save.
 
       Fatigue is fully restored during a long rest. After a short rest, a number of levels of fatigue are lost equal to your con modifier (min 1). During a short rest, you can choose to spend 1 rest die to remove one level of fatigue.
   - name: Frostbite
@@ -289,12 +291,12 @@ entries:
     group: "fear effect conditions"
     desc: |-
       You have a -1d4 penalty to d20 rolls.
-    special: "If you become demoralized again, make a DC 14 Wisdom save, becoming afraid for the duration instead."
+    special: "If you would become Shaken again while already Shaken, make a DC 14 Wisdom save. On a failure, you become Afraid for the duration instead."
   - name: Shocked
     group: "loss of function conditions"
     desc: |-
       You cannot use reactions.
-    special: "If below 9 Constitution, make a DC 10 Wisdom save when becoming shocked, fainting on a failure."
+    special: "If your Constitution is below 9, make a DC 10 Wisdom save when you become Shocked. On a failure, you fall Unconscious for 1d4 rounds."
   - name: Sickened
     group: "disadvantage conditions"
     desc: |-

@@ -20,7 +20,7 @@ entries:
   group: oath
   lvl: '2'
   types: [evocation]
-  casting: "Action + bonus action"
+  casting: "Action, optionally preceded by a bonus action to take a deep breath"
   components: "Verbal, somatic, material (source of fire within 5 feet, such as a held torch or candle, or a bonfire)"
   range: "Special"
   effect: |-
@@ -125,7 +125,7 @@ entries:
   casting: "Action"
   components: "Verbal"
   duration: "Combat"
-  range: "Touch"
+  range: "30 feet"
   effect: |-
     As an action, cause a creature within 30 feet to make a Constitution save. On a failure, they take 3d8 psychic damage, and you can repeat the effect again on another creature within range so long as you do not move.
 - name: "Restore Fatigue"
@@ -148,7 +148,7 @@ entries:
   types: [abjuration]
   casting: "Action"
   components: "Verbal, somatic"
-  duration: "Combat"
+  duration: "Combat, with the +1 shield bonus lasting 1 day"
   range: "Touch"
   effect: |-
     As an action, bless a shield, granting it a temporary +1 bonus for 1 day, and allowing the wielder to spend 1 block to negate a ray or cone attack as a reaction while wielding it.

@@ -305,17 +305,6 @@ entries:
   - '"Perception, Insight, and Investigation checks made are at targets within the illuminated area" does not state
     any bonus, advantage or other effect. What benefit was intended?'
 
-- name: Illusory Decoy
-  id: question-arcane_illusory_decoy
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - arcane_illusory_decoy
-  review_questions:
-  - Duration header is “1” without a unit; effect has 1d4-turn decoy and 1d4+1-turn invisibility. Preserved.
-
 - name: Lesser Curse
   id: question-oath_lesser_curse
   group: Spell rule questions
@@ -327,17 +316,6 @@ entries:
   review_decision: "Repeated castings of Lesser Curse stack separately on each affected creature."
   review_questions:
   - "Review the per-creature stacking rule."
-- name: Major Curse
-  id: question-oath_major_curse
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - oath_major_curse
-  review_questions:
-  - The duration field says 1 minute; the effect curses for 1d8 days. Which duration applies?
-
 - name: Master Weapon Enchantment
   id: question-arcane_master_weapon_enchantment
   group: Spell rule questions
@@ -371,17 +349,6 @@ entries:
   review_decision: "The caster makes a concentration check, while the target makes the listed Wisdom save."
   review_questions:
   - "Does the ordinary concentration procedure cover this mental battle?"
-- name: Minor Geomancy
-  id: question-arcane_minor_geomancy
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - arcane_minor_geomancy
-  review_questions:
-  - Removed editorial sentence reports a bonus-action overview versus action casting field and action effects; confirm
-    the intended casting cost. Range field is 10 ft while Move Earth refers to 30 feet.
 - name: Minor Invisibility
   id: question-arcane_minor_invisibility
   group: Spell rule questions
@@ -422,7 +389,7 @@ entries:
   - spells
   - id
   - arcane_minor_telepathy
-  review_decision: "The upgrades modify Mental Attack, the option granted by Minor Telepathy."
+  review_decision: "Mind Power is the damage upgrade for Mental Attack."
   review_questions:
   - "What action does Mental Attack require?"
 - name: Moon Presence
@@ -501,17 +468,6 @@ entries:
   review_questions:
   - Both caster and target make an Insight check, but no DC or combined-success procedure is supplied.
 
-- name: Preach Death
-  id: question-oath_preach_death
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - oath_preach_death
-  review_questions:
-  - The range field says touch, while the effect initially targets a creature within 30 feet. Which range applies
-    to initial and repeated targets?
 - name: Primordial Roar
   id: question-mystic_primordial_roar
   group: Spell rule questions
@@ -531,10 +487,9 @@ entries:
   - spells
   - id
   - occult_pseudolycanthropy
+  review_decision: "The full-round casting time follows the effect."
   review_questions:
-  - Normal casting now follows the effect's full-round action. What triggers the separately listed reaction casting?
-  - The 6th-level text replaces +2 Strength and Dexterity, but the base benefit grants +2 Strength and Constitution.
-    Which attributes does that improvement replace?
+  - "The 6th-level text replaces +2 Strength and Dexterity, but the base benefit grants +2 Strength and Constitution. Which attributes does that improvement replace?"
 - name: Restore Fatigue
   id: question-oath_restore_fatigue
   group: Spell rule questions
@@ -554,10 +509,9 @@ entries:
   - spells
   - id
   - oath_resurrect
+  review_decision: "The body is fully restored and the creature returns with half its HP."
   review_questions:
-  - The introduction says fully heal, while the resolution restores 1/2 HP. Both caster and target roll a check,
-    but if the result exceeds 30 does not specify how the two results are used.
-
+  - "When the caster and target make their checks, which result or combination must exceed 30?"
 - name: Rile Dark Spirits
   id: question-mystic_rile_dark_spirits
   group: Spell rule questions
@@ -566,8 +520,9 @@ entries:
   - spells
   - id
   - mystic_rile_dark_spirits
+  review_decision: "Casting takes three full-round actions, as described in the effect."
   review_questions:
-  - Casting is listed as action, while the effect requires 3 full round actions. Which casting time applies?
+  - "Review the casting time in the revised spell."
 - name: Seismic Echo
   id: question-mystic_seismic_echo
   group: Spell rule questions
@@ -587,18 +542,9 @@ entries:
   - spells
   - id
   - oath_shield_of_dawn
+  review_decision: "The +1 bonus lasts one day."
   review_questions:
-  - The duration field says combat, but its temporary shield bonus lasts 1 day. Which duration applies to each benefit?
-- name: Shield of Pain
-  id: question-occult_shield_of_pain
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - occult_shield_of_pain
-  review_questions:
-  - The duration field is 1 hour, but the effect lasts 6d6 turns. Which duration is intended?
+  - "How long is the Block reaction available?"
 - name: Shielding Force
   id: question-oath_shielding_force
   group: Spell rule questions
@@ -609,16 +555,6 @@ entries:
   - oath_shielding_force
   review_questions:
   - The redirection requires a Wisdom save, but its outcome condition is not explicitly stated.
-- name: Soul Lantern
-  id: question-mystic_soul_lantern
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - mystic_soul_lantern
-  review_questions:
-  - Components require 1d4 HP while the effect sacrifices 1d8 HP. Which casting cost applies?
 - name: Spirit Sight
   id: question-oath_spirit_sight
   group: Spell rule questions
@@ -649,17 +585,6 @@ entries:
   - oath_stoneshell
   review_questions:
   - Temporary health is “3d6 + casting bonus (min 3d8 + 1.)”; minimum contains a different dice expression. Preserved.
-- name: Strike True
-  id: question-oath_strike_true
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - oath_strike_true
-  review_questions:
-  - The casting field says action; the effect requires a bonus and move action. Which action cost applies?
-
 - name: Summon Elemental
   id: question-arcane_summon_elemental
   group: Spell rule questions

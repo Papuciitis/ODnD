@@ -273,7 +273,7 @@ entries:
         children:
         - name: Concussive throw
           rules: |-
-            When a direct thrown weapon attack that deals bludgeoning or piercing damage critically hits, you may make a <strong>Concussive throw</strong>, stunning the target for 1 round instead of dealing critical damage. This does not apply to splash or AoE effects.
+            When you throw a bludgeoning weapon that cannot score critical hits, it deals normal damage even on a natural 20. If a direct hit would otherwise be critical, you may make a <strong>Concussive throw</strong> to force the target to make a save. On a failure, the target is Stunned for 1 round. This does not apply to splash or area damage.
         - name: Pinning throw
           rules: |-
             Your thrown weapon attacks can pin grounded targets on a critical hit if they deal piercing damage. The target has to make a strength save as an action or bonus action to break free if it is hit.
@@ -298,7 +298,7 @@ entries:
         children:
         - name: Expose enemy flank
           rules: |-
-            When critically striking an enemy on your turn, you may spend a bonus action or move action to make them <strong>exposed</strong>, granting the next attack against them advantage. This applies to all weapons you wield.
+            When critically striking an enemy on your turn, you may spend a bonus action or move action to make them <strong>exposed</strong>, granting the next attack against them advantage.
         - name: Quick swap
           rules: |-
             You may swap tiles with a willing ally as a free action when not attacked or targeted, once per round.

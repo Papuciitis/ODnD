@@ -38,7 +38,6 @@ DECLARATIONS = [
     ("classes/barbarian/shaman.yaml", ("Shaman", "Shaman’s Hex"), [sight("lesser-elixir-darkvision", "darkvision", activation="manual")]),
     ("classes/cleric/black-priest.yaml", ("Black Priest", "Crypt Priest"), [sight("crypt-priest-darkvision", "darkvision")]),
     ("classes/cleric/black-priest.yaml", ("Black Priest", "Penitent Priest"), [sight("penitent-darkvision", "darkvision", 100), sight("penitent-echosight", "echosight", 100, constraints={"hearing": True})]),
-    ("classes/monk/base.yaml", ("Monk", "Blind Oracle"), [sight("blind-oracle-aura", "aurasight", 40, repeatFeet=5), sight("blind-oracle-echo", "echosight", 120, repeatFeet=20, constraints={"hearing": True})]),
     ("classes/monk/ki-channeler.yaml", ("Ki Channeler", "Transformed Eyes"), [sight("transformed-eyes-aura", "aurasight", 30), sight("transformed-eyes-darkvision", "darkvision", 90)]),
     ("classes/monk/ki-channeler.yaml", ("Ki Channeler", "Siphon Auras"), [sight("siphon-auras", "aurasight", 500, "manual")]),
     ("classes/monk/disciple.yaml", ("Disciple", "Sense Aura"), [sight("focused-aura", "aurasight", 50, "manual")]),
@@ -108,7 +107,7 @@ class CurrentVisionGrantTests(unittest.TestCase):
                 node = named(node, name)
             self.assertEqual(node.get("option_automation", {}).get(option, {}).get("vision"), expected)
 
-    def test_current_model_binds_records_and_blind_oracle_repeat_choices_roundtrip(self):
+    def test_current_model_binds_records_and_character_level_senses_roundtrip(self):
         catalog = compile_data(ROOT / "data")
         metadata = compile_character_rules(catalog)
         all_records = [(source_id, row) for source_id, rule in metadata["automation"]["sources"].items() for row in rule.get("vision", [])]
@@ -130,23 +129,53 @@ class CurrentVisionGrantTests(unittest.TestCase):
         self.assertEqual(len(scent), 3)
         self.assertEqual(len({source_id for source_id, _ in scent}), 3)
         self.assertTrue(all(row == sight("enhanced-scent", "scent") for _, row in scent))
+        # Discover the option that disables ordinary sight by its runtime key.
+        # Its current owner, labels and distances come from the authored rule.
+        for path in (ROOT / 'data/classes').rglob('*.yaml'):
+            source = path.read_text(encoding='utf-8')
+            if 'blind-oracle-echo' not in source:
+                continue
+            for entry in yaml.safe_load(source)['entries']:
+                for feature in entry.get('sections', []):
+                    for option in feature.get('options', []):
+                        rows = option.get('automation', {}).get('vision', [])
+                        if any(row['key'] == 'blind-oracle-echo' for row in rows):
+                            self.check_level_senses(catalog, metadata, entry['name'], option['name'], rows)
+
+    def check_level_senses(self, catalog, metadata, owner, option, rows):
         driver = r'''
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),input=JSON.parse(fs.readFileSync(0,'utf8'));
 const b=vm.createContext({crypto:require('node:crypto').webcrypto,DND_RULES_CONFIG:input.configuration});
 for(const name of ['rules-config','rule-identities','character-ability-scores','entry-order','item-views','magic-items','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-selections','character-training','character-automation','character-feats','character-rules','character-checks','character-vision'])vm.runInContext(fs.readFileSync(path.join('web',name+'.js'),'utf8'),b);
-const rules=b.CharacterRules.create(input.metadata,input.catalog),monk=input.metadata.classes.find(row=>row.name==='Monk');let c=rules.enable(b.CharacterState.normalizeCharacter({level:1}));c.build.classId=monk.id;
-const group=rules.derive(c).choices.find(row=>row.options.some(option=>option.name==='Blind Oracle')),oracle=group.options.find(row=>row.name==='Blind Oracle');
-const snap=()=>{const v=b.CharacterVision.derive(c,rules.derive(c),input.catalog,input.metadata);return {normalVision:v.normalVision,ranges:v.automaticSenses.filter(row=>['aurasight','echosight'].includes(row.kind)).map(row=>row.range.feet)};};
-c.build.choices[group.id]=[oracle.id];const once=snap();c.level=12;const levelOnly=snap();c.level=1;c.build.choices[group.id]=[oracle.id,oracle.id];const twice=snap();c=rules.reconcile(c);c=b.CharacterState.importCharacter(b.CharacterState.exportCharacter(c));const restored=snap();c.build.choices[group.id]=[];const removed=snap();process.stdout.write(JSON.stringify({once,levelOnly,twice,restored,removed,saved:c.build.choices[group.id]}));
+const rules=b.CharacterRules.create(input.metadata,input.catalog);
+let c=rules.enable(b.CharacterState.normalizeCharacter({level:1}));
+c.build.classId=input.metadata.classes.find(row=>row.name===input.owner).id;
+const group=rules.derive(c).choices.find(row=>row.options.some(option=>option.name===input.option));
+const choice=group.options.find(row=>row.name===input.option);
+const declarations=input.metadata.automation.sources[choice.automationId].vision;
+const snap=()=>{
+  const v=b.CharacterVision.derive(c,rules.derive(c),input.catalog,input.metadata);
+  const senses=v.automaticSenses.filter(row=>row.sources.some(source=>source.declarationEntryId===choice.automationId));
+  return {normalVision:v.normalVision,ranges:Object.fromEntries(senses.map(row=>[row.kind,row.range.feet]))};
+};
+c.build.choices[group.id]=[choice.id];const once=snap();
+c.level=12;const leveled=snap();
+c.build.choices[group.id].push(choice.id);const duplicate=snap();
+c=b.CharacterState.importCharacter(b.CharacterState.exportCharacter(rules.reconcile(c)));const restored=snap();
+c.build.choices[group.id]=[];const removed=snap();
+process.stdout.write(JSON.stringify({declarations,once,leveled,duplicate,restored,removed}));
 '''
-        result = subprocess.run(["node", "-e", driver], input=json.dumps({"catalog": catalog, "metadata": metadata, "configuration": catalog.configuration}), cwd=ROOT, text=True, capture_output=True, timeout=30)
+        payload = {"catalog": catalog, "metadata": metadata, "configuration": catalog.configuration, "owner": owner, "option": option}
+        result = subprocess.run(["node", "-e", driver], input=json.dumps(payload), cwd=ROOT, text=True, capture_output=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
         output = json.loads(result.stdout)
-        self.assertEqual(output["once"], {"normalVision": False, "ranges": [40, 120]})
-        self.assertEqual(output["levelOnly"], output["once"])
-        self.assertEqual(output["twice"], {"normalVision": False, "ranges": [45, 140]})
-        self.assertEqual(output["restored"], output["twice"])
-        self.assertEqual(output["removed"], {"ranges": []})
+        self.assertEqual(output["declarations"], rows)
+        for label, level in (("once", 1), ("leveled", 12)):
+            expected = {row["kind"]: row["range"]["feet"] + (level - 1) * row["feetPerCharacterLevel"] for row in rows}
+            self.assertEqual(output[label], {"normalVision": False, "ranges": expected})
+        self.assertEqual(output["duplicate"], output["leveled"])
+        self.assertEqual(output["restored"], output["leveled"])
+        self.assertEqual(output["removed"], {"ranges": {}})
 
 
 if __name__ == "__main__":

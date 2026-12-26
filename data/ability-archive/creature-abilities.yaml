@@ -1,0 +1,621 @@
+# Reference ideas, not character grants. See docs/ability-archive.md for the group and type vocabulary.
+section: ability-archive
+entries:
+- name: Cunning Artisan
+  group: During rest
+  types: [Items]
+  description: During one short rest, normally a day, use a blade or suitable artisan’s tools and sufficient
+    bone or hide from a Small or larger dead beast, dragon, or monstrosity to craft one club, javelin,
+    Barrel shield, or 1d4 darts. One batch per rest; mundane items, with ordinary shield-training requirements.
+    The source expressly excludes free saleable treasure.
+  source_creatures:
+  - Bone Elf Carver
+- name: Dawn Flare
+  group: Other
+  types: [Offense, Magic]
+  description: Twice per day, use an action to choose creatures within 10 ft. Each makes a DC 14 Constitution
+    save, taking 4d6 radiant and becoming Blinded until its next turn ends on failure, or half damage
+    without Blinded on success. A Blinded target may spend an action to shield or clear its eyes and
+    end blindness early. Cannot be Blocked; recover after 24 hours.
+  source_creatures:
+  - Bright Elf Lightbearer
+- name: Forest Runner
+  group: At situation
+  types: [Mobility, Terrain]
+  description: During each of its move actions, the hunter ignores the extra movement cost of the first
+    5 ft. of difficult terrain it enters. The benefit renews for each move action and applies only to
+    that first segment. Other terrain costs and hazards continue to apply.
+  source_creatures:
+  - Wild Elf Hunter
+- name: Frenzied Spirit
+  group: Per rest
+  types: [Offense, Defense]
+  description: Once per short or long rest, seeing an ally within 30 ft. fall to 0 HP lets the avenger
+    enter a frenzy as a free action. Until the end of its next turn, its unblocked weapon strikes deal
+    +2 damage. Its own fall cannot trigger the ability.
+  source_creatures:
+  - Corrupted Elf Avenger
+- name: Gaze of the Stars
+  group: At situation
+  types: [Defense, Magic]
+  description: Gain advantage on saving throws against curses and against becoming Blinded. If the triggering
+    magical effect also belongs to one of Heavy Soul’s specified schools, that separate +1d6 save bonus
+    applies as well. This provides neither a curse immunity nor automatic success.
+  source_creatures:
+  - Star Elf Mindseer
+- name: Gills
+  group: At will
+  types: [Mobility, Terrain]
+  description: 'Breathes water rather than air. After leaving water it has 28 rounds of grace, then makes
+    Constitution saves at each turn’s end: DC 10, rising by 1 for every previous check. Failure reduces
+    it to 0 HP and dying; it cannot regain HP until breathing water. Immersion resets grace and checks;
+    air bubbles do not help. This suffocation procedure belongs to this NPC.'
+  source_creatures:
+  - Sea Elf Sentinel
+- name: Gloam Projection
+  group: At will
+  types: [Offense, Items, Magic]
+  description: 'While wielding its Short sword, projects a magical attack out to 30 ft. using Dexterity:
+    1d6 + 3 piercing plus 1d4 necrotic damage on an unblocked strike. This is a creature-specific projection,
+    not a thrown weapon.'
+  source_creatures:
+  - Gloamknife Satyr
+- name: Grave Resilience
+  group: At will
+  types: [Defense, Magic]
+  description: Local funerary rites grant the watcher necrotic damage resistance. The separately printed
+    necrotic resistance is this same defense. Heavy Soul supplies the watcher’s school-specific saving-throw
+    bonus; Grave Resilience adds neither a second necromancy saving-throw advantage nor any additional
+    darkvision.
+  source_creatures:
+  - Grave Elf Watcher
+- name: Great-bow / High-ground Training
+  group: At situation
+  types: [Offense, Terrain, Items]
+  description: 'The thornfletcher’s two-handed Great-bow attacks at +7, range 200/400 ft., Block DC 15;
+    an unblocked strike deals 2d6 +5 piercing. Its personal training grants advantage against lower-elevation
+    targets. The current weapon has arc and very inaccurate: disadvantage if the wielder moved since
+    its previous turn started. Reload III costs a separate full action after each shot, never a Multiattack
+    replacement; reaction shots require an already-loaded bow. No shield while firing.'
+  source_creatures:
+  - Woodland Elf Thornfletcher
+  source_ability: Great-bow and high-ground training
+- name: Green Tongue
+  group: Per long rest
+  types: [Terrain, Magic]
+  description: Once per long rest, an action begins a 10-minute conversation with plants within 30 ft.
+    The speaker exchanges simple ideas and receives impressions of sunlight, rain, injury, passage or
+    disturbance from the last day. Plants lack ordinary language and may know little; this grants no
+    control, movement, attack, friendship or communication beyond the range.
+  source_creatures:
+  - Green Elf Speaker
+- name: Grove Counsel
+  group: Other
+  types: [Terrain, Magic]
+  description: Spend 10 minutes communing with a natural site using the focus. Learn up to three broad
+    facts concerning terrain, bodies of water, major plant concentrations or obvious unnatural blight
+    within 1 mile. The communion provides no remote senses, hidden-creature names, mind reading or future
+    events. It cannot join Grove battlecasting. Recovers after 24 hours.
+  source_creatures:
+  - Elven Grove Sage
+  source_ability: Grove Counsel (1/day)
+- name: Growthbond
+  group: At situation
+  types: [Defense, Terrain]
+  description: While within 5 ft. of a conscious allied plant creature of Medium size or larger, attack
+    rolls against the nurturer have disadvantage. The protection ends immediately if that adjacency or
+    the ally’s consciousness ends. It does not stack with other disadvantage and does not itself summon,
+    heal or control a plant.
+  source_creatures:
+  - Woodland Elf Nurturer
+- name: Heat Aura
+  group: At will
+  types: [Offense, Magic]
+  description: While the warden is conscious, other creatures within 5 ft. take 1 fire damage at the
+    end of its turn. A bonus action suppresses or resumes the aura. The automatic damage cannot be Blocked
+    and inflicts no Fatigue or other condition; the aura does not distinguish friend from foe.
+  source_creatures:
+  - Ember Elf Warden
+- name: Heat Endurance
+  group: At situation
+  types: [Defense, Terrain]
+  description: Add 4 to Constitution saves made specifically against mundane environmental heat. A DC
+    12 Survival check estimates a day’s safe route and water requirement. The trait grants no fire damage
+    resistance and does not reduce the need for water, so its benefits concern heat survival and planning
+    rather than protection from fire attacks.
+  source_creatures:
+  - Desert Elf Rider
+- name: High-Pass Hardiness
+  group: At situation
+  types: [Defense, Mobility, Terrain]
+  description: Acquired acclimatization grants advantage on saving throws against disease and becoming
+    Afraid. Climbing natural rock costs no extra movement, while still requiring free hands and any checks
+    appropriate to a hazardous surface. This grants an efficient natural-rock climb rather than removing
+    the listed climbing requirements.
+  source_creatures:
+  - Mountain Elf Axeguard
+- name: Hunter’s Eye
+  group: At situation
+  types: [Offense, Items]
+  description: 'On an unblocked critical hit with a ranged weapon, add one additional weapon damage die
+    to the critical damage: +1d10 for Longbow or +1d4 for a thrown Dagger. Add this die only once and
+    do not multiply it. The trigger requires an unblocked ranged weapon critical.'
+  source_creatures:
+  - Bowsworn Elf Hunter
+- name: Intercessor’s Word
+  group: Other
+  types: [Defense]
+  description: When a visible creature within 30 ft. attacks someone other than the chamberlain, impose
+    disadvantage on that single attack if the attacker can hear and understand the chamberlain. This
+    reaction must occur before the attack resolves. It distracts briefly without imposing Charmed or
+    any continuing effect. Uses recover after 24 hours.
+  source_creatures:
+  - Elven Chamberlain
+  source_ability: Intercessor’s Word (2/day)
+- name: Keeper’s Guidance
+  group: Other
+  types: [Magic]
+  description: Choose one hearing ally within 30 ft. as a bonus action. Add 1d4 to its next ability check
+    made before the end of its next turn. Only one guidance can be active on a creature; the effect grants
+    no improved critical range or ancestry-based extra bonus. Uses recover after 24 hours.
+  source_creatures:
+  - Sun Elf Loremaster
+  source_ability: Keeper’s Guidance (3/day)
+- name: Land’s Stride
+  group: At will
+  types: [Defense, Mobility, Terrain, Magic]
+  description: Ignore nonmagical difficult terrain, movement penalties from nonmagical plants, and their
+    thorn or spine damage. Gain advantage on saves against magically manipulated plants that impede movement.
+    This bypasses neither solid trees, cliffs and traps nor harmful magical terrain; magical plant control
+    is resisted through its saving-throw benefit rather than automatically ignored.
+  source_creatures:
+  - Elven Grove Sage
+- name: Lift a Lesser Curse
+  group: Per long rest
+  types: [Defense, Magic]
+  description: Once per long rest, touch a willing creature for one minute to end one curse with originating
+    save DC 14 or lower. A curse without a DC qualifies only if explicitly removable by curse-removing
+    magic. Cannot remove artifact curses, willingly maintained oaths, curses requiring stronger removal,
+    or damage already done.
+  source_creatures:
+  - Radiant Elf Healer
+- name: Living Lacquer / Lacquered Blade
+  group: At will
+  types: [Offense, Items]
+  description: 'Living lacquer adds 2d6 slashing to each unblocked Longsword strike: +7 to hit, Block
+    DC 15, with 1d8 +4 base damage or 1d10 +4 two-handed. A natural 1 against metal armor breaks the
+    lacquer, removing the bonus from later strikes. Restoration requires 1 hour outside combat, woodcarver’s
+    supplies and fresh sap. Two hands prevent shield benefits; lacquer supplies no weapon regeneration
+    or free magic items.'
+  source_creatures:
+  - Woodland Elf Owlbound
+  source_ability: Living Lacquer and lacquered blade
+- name: Load-Bearing Stance / Hauling Harness
+  group: At situation
+  types: [Defense, Terrain, Items]
+  description: On firm ground, the hauler has advantage on checks and saves to resist being pushed, pulled
+    or knocked Prone. Its fitted harness can anchor a rope, with no automatic restraint of creatures.
+    The kit includes a horn-safe cap, harness, 50 ft. of rope, and block and tackle; no extra mechanical
+    benefit beyond the described load handling is granted.
+  source_creatures:
+  - Titanblood Elf Hauler
+  source_ability: Load-Bearing Stance and Hauling Harness
+- name: Marsh Resilience
+  group: At situation
+  types: [Defense]
+  description: Has advantage on saving throws against disease. It grants no immunity to disease or Poisoned
+    and no resistance to poison damage. Attuned Form’s separate +1 applies to checks interacting with
+    magical items, rather than ordinary crafting checks; it does not broaden this disease-specific saving-throw
+    benefit.
+  source_creatures:
+  - Swamp Elf Charmwright
+- name: Mastercraft Tack
+  group: At situation
+  types: [Mobility, Items]
+  description: With a separately supplied willing trained mount, the mount acts immediately after the
+    outrider on the same initiative and retains its own HP and actions. Once on its own turn, it may
+    use its own bonus action to Disengage. Tack grants no extra rider bonus action, attack, mount or
+    personal flight; spectral Outrider echoes appear on foot.
+  source_creatures:
+  - Sun Elf Outrider
+- name: Measured March
+  group: Per long rest
+  types: [Defense, Mobility, Terrain]
+  description: Twice per long rest, when a forced march would give the wayfarer Fatigue, it can prevent
+    one level of that Fatigue as a free action. Both uses return after a long rest. Other Fatigue sources
+    and normal marching limits still apply to it.
+  source_creatures:
+  - Silt Elf Wayfarer
+- name: Measured Parry
+  group: Other
+  types: [Defense, Items]
+  description: Three times per day, when hit by a visible melee attack while wielding a melee weapon,
+    add +4 AC against that attack, potentially turning it into a miss. If it still hits, ordinary Block
+    remains available; this reaction neither supplies nor refunds Block. Recover uses after 24 hours.
+  source_creatures:
+  - Elven Spellblade Master
+- name: Memory Torrent
+  group: At will
+  types: [Offense, Magic]
+  description: Verbal/somatic memory magic makes a ranged spell attack at +7, range 60 ft., Block DC
+    16. An unblocked strike deals 3d10 psychic, then requires DC 16 Intelligence save. Failure causes
+    Blinded and Deafened until the loremaster’s next turn ends. The target may spend an action grounding
+    itself in the present to end both early; successful Block prevents damage and both conditions.
+  source_creatures:
+  - Sun Elf Loremaster
+- name: Mindspeak
+  group: At will
+  types: [Magic]
+  description: Maintain telepathic communication with one creature at a time within 30 ft., provided
+    both share a language. The recipient may voluntarily reply while linked. The link does not translate,
+    read minds, control the recipient, supply special sight, or communicate through an opaque total barrier.
+  source_creatures:
+  - Star Elf Mindseer
+- name: Mire Acclimatization
+  group: At situation
+  types: [Defense, Mobility, Terrain]
+  description: Local physiology grants poison damage resistance and advantage on saving throws against
+    poison, including becoming Poisoned, without immunity to either. Mud and shallow marsh water cost
+    no extra walking movement, while deep water still requires swimming. The profile’s separate poison
+    resistance field is the same defense.
+  source_creatures:
+  - Mire Elf Netguard
+- name: Mobile
+  group: At situation
+  types: [Defense, Mobility]
+  description: After making a melee attack against a creature on its turn, the dancer’s movement provokes
+    no opportunity attacks from that creature until the turn ends. This works whether the attack misses,
+    is Blocked or strikes. Other creatures may still make opportunity attacks normally, and the protection
+    ends with the dancer’s turn.
+  source_creatures:
+  - Elven Severed Blade Dancer
+- name: Net
+  group: At will
+  types: [Offense, Items]
+  description: 'The netguard’s two nets target Large or smaller creatures at 15/30 ft. An unblocked hit
+    deals no damage and forces DC 12 Dexterity: failure causes Snared for 1 minute. The target or an
+    adjacent ally can spend an action on DC 12 Strength to remove it, or destroy it with slashing damage
+    (AC 10, 5 HP). Each net holds one creature; saving, escape, destruction or expiry frees it.'
+  source_creatures:
+  - Mire Elf Netguard
+- name: Occult Edge / Hex Dagger
+  group: At will
+  types: [Offense, Items, Magic]
+  description: The initiate’s Hex Dagger strikes count as magical and add 1 necrotic damage to an unblocked
+    piercing strike; that rider is already included in its printed attack. A successful Block prevents
+    the strike and its rider. This is the dagger’s occult enhancement, separate from ordinary Dagger
+    properties.
+  source_creatures:
+  - Elven Hexblade Initiate
+  source_ability: Occult Edge and Hex Dagger
+- name: Omen Study
+  group: Per long rest
+  types: [Items, Magic]
+  description: After ten minutes studying its charts, reserve +1d4 for one Investigation or Insight check
+    about a documented celestial omen before the next long rest. This preparation is available once per
+    long rest. The study supports interpretation of records and does not guarantee future events.
+  source_creatures:
+  - Star Elf Mindseer
+- name: Ominous Gaze
+  group: Per rest
+  types: [Offense, Magic]
+  description: Once per short or long rest, one creature within 30 ft. that can see the hexer makes a
+    DC 12 Wisdom save. Failure makes it Afraid of the hexer for up to one minute; it repeats the save
+    at each turn’s end, ending the effect on success. The save-only gaze cannot be Blocked.
+  source_creatures:
+  - Omen Elf Hexer
+- name: Overlapping Thoughts
+  group: Per long rest
+  types: [Offense, Magic]
+  description: Twice per long rest, target up to two visible creatures within 30 ft. Each makes a DC
+    14 Intelligence save, taking 2d6 psychic damage and becoming Dazed on failure, or half damage without
+    Dazed on success. Dazed prevents bonus actions until the end of that creature’s next turn. The save-only
+    effect cannot be Blocked.
+  source_creatures:
+  - Star Elf Mindseer
+- name: Overwhelming Pattern
+  group: Other
+  types: [Offense, Magic]
+  description: Action, verbal/somatic; choose a visible point within 60 ft. Creatures in a 15-ft.-radius
+    sphere make DC 18 Wisdom saves. Failure causes Dazed and Weakened for 1 minute; repeat the save at
+    each turn’s end to end both, and any damage also ends both immediately. Success has no effect. Save/area-only
+    and unblockable; imposes no Charmed, paralysis or ability drain. Uses recover after 24 hours.
+  source_creatures:
+  - Blue Elf Spellcatcher
+  source_ability: Overwhelming Pattern (2/day)
+- name: Pack Tactics
+  group: At situation
+  types: [Offense]
+  description: Has advantage on an attack while a non-Incapacitated ally is within 5 ft. of the target.
+  source_creatures:
+  - Pale Elf Bloodfeeder
+- name: Parry
+  group: At situation
+  types: [Defense, Items]
+  description: When a visible melee attack hits while the dancer wields a melee weapon, add 2 AC against
+    that attack, potentially turning it into a miss. If it still hits, the dancer may spend ordinary
+    Block normally. Parry consumes its reaction, grants no free Block and does not refund any Block already
+    spent.
+  source_creatures:
+  - Elven Severed Blade Dancer
+  source_ability: Reaction
+- name: Patient Guard
+  group: At cost
+  types: [Defense]
+  description: Spends 1 discipline point to impose disadvantage on attacks against it until the start
+    of its next turn. It shares a 3-point, long-rest discipline pool with Stunning Palm.
+  source_creatures:
+  - Half-Elf Vigilant Monk
+- name: Piercing Arrow
+  group: Per rest
+  types: [Offense, Items]
+  description: Fire one loaded Longbow arrow through a clear 30-by-5-ft. line, attacking each creature
+    separately at +5, Block DC 13. Each unblocked strike deals 1d10 +2 piercing plus 2d6 force. Total
+    cover stops it. May replace one Longbow attack; firing consumes the load and another shot requires
+    paid Reload I. Recovers after a one-day short rest or one-week long rest.
+  source_creatures:
+  - Elven Arcane Archer
+  source_ability: Piercing Arrow (1/short rest)
+- name: Powerful Hauling
+  group: At will
+  types: [Mobility, Items]
+  description: The hauler counts as Large solely when determining carrying, pushing, dragging and lifting
+    limits. It remains Medium for reach, occupied space, grappling, weapons and targeting, so the load
+    advantage does not confer those larger-creature benefits. Its Athletics expertise is already included
+    in its printed +8.
+  source_creatures:
+  - Titanblood Elf Hauler
+- name: Prayer of Recovery
+  group: Per long rest
+  types: [Defense, Magic]
+  description: Once per long rest, spend ten uninterrupted minutes of care to restore 2d8 + 4 missing
+    HP to each of up to three willing living nonconstruct creatures within 10 ft. The healer may include
+    itself. Interrupted care consumes the use and restores no HP.
+  source_creatures:
+  - Radiant Elf Healer
+- name: Predator’s Bound
+  group: Per long rest
+  types: [Mobility]
+  description: Twice per long rest, the hunter may use a bonus action to jump up to 15 ft. to an unoccupied
+    space it can see. It spends the distance from its available movement, but needs no running start.
+    The jump is not flight and still provokes normally; both uses return after a long rest.
+  source_creatures:
+  - Wild Elf Hunter
+- name: Protective Myth
+  group: Other
+  types: [Defense, Magic]
+  description: When a visible willing living ally within 60 ft. falls to 0 HP without outright death,
+    stabilize it in a harmless refuge for up to 1 minute. No HP/resources return; it cannot affect or
+    be affected by outside creatures. It may return at each turn’s end; expiry or loremaster death returns
+    it automatically, even if unable to act, to the nearest unoccupied safe supporting space. Only one
+    protected ally; another use waits for its return. It keeps actual HP and can resume dying if harmed
+    afterward. No unwilling imprisonment or reversal of prior death; recovers after 24 hours.
+  source_creatures:
+  - Sun Elf Loremaster
+  source_ability: Protective Myth (2/day)
+- name: Quiet the Restless
+  group: Per long rest
+  types: [Offense, Magic]
+  description: Twice per long rest, target one visible undead within 30 ft. with a DC 13 Wisdom save.
+    Failure deals 3d6 radiant damage and prevents reactions until the end of the undead’s next turn;
+    success halves the damage and prevents no reactions. This saving-throw effect cannot be Blocked;
+    both uses recharge after a long rest.
+  source_creatures:
+  - Grave Elf Watcher
+- name: Radiant Adaptation
+  group: At will
+  types: [Defense, Items, Magic]
+  description: Resist radiant damage. As an action, make one held object shed light in a 20-ft. radius
+    for one hour, or end that light; only one object can shine at a time. This illumination does not
+    blind, reveal hidden creatures, or count as sunlight.
+  source_creatures:
+  - Radiant Elf Healer
+- name: Read Intent
+  group: Other
+  types: [Defense, Magic]
+  description: Action; concentrate up to 1 minute on one visible creature within 30 ft. A failed DC 13
+    Wisdom save reveals its current surface emotional intent, such as fear or hostility. It reveals no
+    memories or truth and compels no speech or attitude change. Repeat the save each turn’s end and on
+    damage; any success ends the effect and grants 24-hour immunity to this chamberlain. Save-only, unblockable;
+    uses recover after 24 hours.
+  source_creatures:
+  - Elven Chamberlain
+  source_ability: Read Intent (3/day)
+- name: Read the Bargain
+  group: Per long rest
+  types: [Defense, Items]
+  description: Once per long rest, spend one minute listening to or reading a proposed agreement in a
+    known language. Gain advantage on one Insight or Investigation check to notice a hidden obligation
+    or misleading clause. The check cannot establish good faith or reveal magical facts absent from the
+    agreement’s text.
+  source_creatures:
+  - Horned Elf Pact Envoy
+- name: Read the Disturbance
+  group: At situation
+  types: [Terrain, Items]
+  description: The watcher has advantage on Investigation checks to identify recent tampering with a
+    grave, funerary vessel or corpse it can examine at close range. It reads physical signs of interference;
+    this does not automatically identify the culprit or detect invisible undead in the area.
+  source_creatures:
+  - Grave Elf Watcher
+- name: Read the Ruin
+  group: Other
+  types: [Defense, Terrain]
+  description: When a visible creature within 30 ft. triggers a nonmagical structural trap or collapsing
+    surface, warn one hearing creature affected by that event. Before its Dexterity save, grant advantage
+    on that one save. The warning neither disarms the trap nor protects every affected creature. Uses
+    recover after 24 hours.
+  source_creatures:
+  - Jungle Elf Ruinkeeper
+  source_ability: Read the Ruin (2/day)
+- name: Sea Swimming
+  group: At will
+  types: [Mobility, Terrain]
+  description: Has a 40-ft. swimming speed as a personal aquatic adaptation. Breathing remains governed
+    by Gills, including its separate grace period and suffocation procedure on land.
+  source_creatures:
+  - Sea Elf Sentinel
+- name: Seeking Arrow
+  group: Per rest
+  types: [Offense, Items, Magic]
+  description: 'Fire a loaded Longbow at a creature seen within the last minute: +5, Block DC 13, 1d10
+    +2 piercing plus 2d6 force on an unblocked strike. Its described route may turn corners and ignore
+    lesser cover, but every segment must be unobstructed and at least 5 ft. wide; total route length
+    is at most 340 ft. No long-range disadvantage. May replace one bow attack; pays Reload I afterward.
+    Recovers after one-day short or one-week long rest.'
+  source_creatures:
+  - Elven Arcane Archer
+  source_ability: Seeking Arrow (1/short rest)
+- name: Shadow Stealth
+  group: At situation
+  types: [Defense, Mobility, Terrain]
+  description: Attempts Hide in dim light or darkness using the normal cover/concealment rules. Darkvision
+    and other senses may still defeat that concealment. It shares the creature’s one bonus action with
+    Swift Short Sword.
+  source_creatures:
+  - Gloamknife Satyr
+- name: Sky-Drop Strike
+  group: At situation
+  types: [Offense, Mobility, Items]
+  description: When its owl carries it over a visible creature, dismount and fall up to 30 ft. into an
+    unoccupied space adjacent to that creature, then make one Lacquered Longsword attack with advantage.
+    Only an unblocked strike transfers up to 3d6 of actual fall damage it would take to the target, reducing
+    its own equally. A miss or Block leaves normal fall damage. Requires the owl, a legal landing, and
+    cannot remove damage beyond the 30-ft. drop. It remains dismounted, without free remount or flight.
+  source_creatures:
+  - Woodland Elf Owlbound
+- name: Slipshot
+  group: At situation
+  types: [Offense, Mobility, Items]
+  description: When a creature ends movement within 5 ft., move up to 10 ft. and make one already-loaded
+    Great-bow attack against it. This movement provokes opportunity attacks normally, and the bow’s very-inaccurate
+    movement disadvantage still applies. All range and loading rules remain; the reaction neither reloads
+    nor bypasses the normal one-reaction limit.
+  source_creatures:
+  - Woodland Elf Thornfletcher
+- name: Spirit Ward
+  group: Per long rest
+  types: [Defense, Magic]
+  description: Once per long rest, touch a willing creature as an action. For 1 minute while the exorcist
+    concentrates, aberrations, fae, fiends and undead have disadvantage on attacks against that creature,
+    and it has advantage on saves against being Charmed, Afraid or possessed by them. This ward does
+    not end existing effects.
+  source_creatures:
+  - Silver Elf Exorcist
+- name: Stretched Supplies
+  group: At will
+  types: [Mobility, Terrain, Items]
+  description: 'The wayfarer’s local adaptation halves its normal daily food and water requirement. Traveling
+    at a fast pace does not penalize its Perception. Both benefits apply to the wayfarer itself: they
+    do not reduce companions’ needs, remove their travel penalties or defeat concealment.'
+  source_creatures:
+  - Silt Elf Wayfarer
+- name: Study of the Bow
+  group: At will
+  types: [Offense, Items]
+  description: The Bowsworn hunter is trained with heavy bows, light bows and crossbows. Its carried
+    weapons remain the listed Longbow and Dagger; the broader training records what weapon groups it
+    can use without adding further weapons, ammunition or spellcasting to its current loadout.
+  source_creatures:
+  - Bowsworn Elf Hunter
+- name: Study of the Shadow
+  group: At will
+  types: [Defense, Mobility, Terrain, Items]
+  description: The infiltrator is trained with light armor and has Stealth expertise, already included
+    in its +7. It may attempt to hide when only darkness obscures it from the observer. It cannot hide
+    from a creature that sees it clearly through that darkness, so the observer’s sight still matters.
+  source_creatures:
+  - Shadow-Line Elf Infiltrator
+- name: Stunning Palm
+  group: At cost
+  types: [Offense]
+  description: Once per turn, after an unblocked Unarmed Strike, may spend 1 discipline point to force
+    a DC 13 Constitution save. Failure causes Stunned until the end of the monk’s next turn; that duration
+    expires without a recovery save. Its 3-point discipline pool is shared with Patient Guard and returns
+    after a long rest.
+  source_creatures:
+  - Half-Elf Vigilant Monk
+- name: Sunder Senses
+  group: Per long rest
+  types: [Offense, Magic]
+  description: Once per long rest, choose a visible creature within 30 ft. It makes a DC 13 Constitution
+    save; failure inflicts either Blinded or Deafened, chosen by the hexer, for up to one minute. Repeat
+    the save at each affected turn’s end to end it early. This save-only effect cannot be Blocked.
+  source_creatures:
+  - Omen Elf Hexer
+- name: Sure-Footed
+  group: At situation
+  types: [Defense]
+  description: Has advantage on Strength and Dexterity saves against being knocked Prone. This protection
+    grants no immunity to Prone and applies only when such a saving throw is made. If knocked Prone anyway,
+    the thornfletcher can spend a bonus action to stand under the ordinary rule.
+  source_creatures:
+  - Woodland Elf Thornfletcher
+- name: Teep Kick
+  group: At will
+  types: [Offense, Mobility]
+  description: A melee attack at +7 to hit, reach 5 ft., Block DC 15. An unblocked strike deals no damage
+    and instead pushes the target 5 ft. directly away into a legal unoccupied space, stopping at obstacles.
+    A target more than one size larger than the thornfletcher cannot be pushed.
+  source_creatures:
+  - Woodland Elf Thornfletcher
+- name: Theologian
+  group: At will
+  types: [Defense, Magic]
+  description: The exorcist has advantage on saving throws against becoming Afraid. Its Religion expertise
+    is already included in its printed +5. These are the two listed benefits of its theological training;
+    the fear protection applies when saving against becoming Afraid rather than granting general condition
+    immunity.
+  source_creatures:
+  - Silver Elf Exorcist
+- name: Thought Bulwark
+  group: Other
+  types: [Defense, Magic]
+  description: Three times per day, after failing a mental save it is able to make, add 1d8 to the result,
+    possibly turning failure into success. This cannot create a save against an effect that allows none,
+    or while Paralyzed.
+  source_creatures:
+  - Aether-Warped Elf Elder
+- name: Threshold Circle
+  group: Per long rest
+  types: [Defense, Terrain, Magic]
+  description: Once per long rest, spend 1 minute marking a 10-ft.-radius salt circle on solid ground.
+    For 1 hour while concentrating, an undead or fiend first trying to enter each turn needs DC 13 Charisma
+    or stops outside, retrying on later turns. Occupants leave freely; attacks, spells, forced movement
+    and teleportation pass. It cannot be Blocked. The kit supplies a silvered handbell, journal and daily
+    salt; replenishing materials restores no expended rite uses.
+  source_creatures:
+  - Silver Elf Exorcist
+- name: Travel by Sea
+  group: At situation
+  types: [Mobility, Terrain, Items]
+  description: Water-vehicle proficiency supplies +5 for Dexterity-based pilot checks or +2 for Intelligence-based
+    route checks. Use the ability appropriate to the task rather than substituting a generic vehicle
+    modifier. The mariner carries a tide chart and boat kit, but the profile supplies no boat.
+  source_creatures:
+  - Beach Elf Mariner
+- name: Vigilance
+  group: At situation
+  types: [Defense]
+  description: Has advantage on initiative and cannot be surprised while conscious and able to perceive
+    the threat. It grants no extra turn or reaction.
+  source_creatures:
+  - Half-Elf Vigilant Monk
+- name: Vigilant Tracker
+  group: At will
+  types: [Defense, Terrain]
+  description: Practiced vigilance adds +2 to the hunter’s passive Perception, already included in its
+    printed passive Perception 16. The increase is specific to passive observation and does not increase
+    active Perception checks. This is a distinct passive benefit alongside its other tracking and woodland
+    abilities.
+  source_creatures:
+  - Wild Elf Hunter
+- name: Weave Severance
+  group: At will
+  types: [Defense, Magic]
+  description: Cannot cast spells or attune to magic items, and has advantage on saves against spells
+    and magical abilities. This is the dancer’s personal severance rather than an ancestry immunity.
+    Other innate abilities and equipment cannot circumvent the casting or attunement prohibition; its
+    magical defenses do not grant immunity to spell effects.
+  source_creatures:
+  - Elven Severed Blade Dancer

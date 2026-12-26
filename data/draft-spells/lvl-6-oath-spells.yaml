@@ -266,9 +266,9 @@ entries:
   duration: "Full round action"
   range: "Touch"
   effect: |-
-    As a full round action, attempt to revive and fully heal and cleanse a creature that has died within the last 1d6 hours (determined when casting the spell, automatically failing if the duration is exceeded,) so long as most of their remains are intact.
+    As a full-round action, attempt to revive a creature whose remains are mostly intact. Roll 1d6 when you cast the spell. If the creature died more than that many hours ago, the spell automatically fails.
 
-    If the target is valid and the spell proceeds, the caster and target must make either an Insight or Religion check. If the result exceeds 30, the target is returned to life at 1/2 HP, their limbs and body are restored, and they are freed from curses and negative spells and conditions.
+    If the target is valid and the spell proceeds, the caster and target must make either an Insight or Religion check. If the result exceeds 30, the target returns to life with half its maximum HP. Its body and limbs are fully restored, and it is freed from curses and negative spells and conditions.
 
     Reaching beyond the veil is perilous and requires appeasing the spirits by spending 2 rest dice. To do so otherwise can invoke misfortune (Subject to the GM.)
 - name: "Today You Ascend!"

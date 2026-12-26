@@ -3174,3 +3174,28 @@ test('a special weapon with its own complete maneuver list keeps its explicit re
   assert.doesNotMatch(h.reader.textContent,/Jump a fence/);
   assert.deepEqual(h.calls,['magic-items']);
 });
+
+test('ability archive combines timing, type and search, preserving multiple types and source text', async()=>{
+  const h=boot({'ability-archive':[
+    entry('Needlework','During rest',{types:['Items','Magic'],description:'Stitch a cloak.',source_creatures:['Paper tailor']}),
+    entry('Flint','During rest',{types:['Items'],description:'Sharpen a stone.'}),
+    entry('Step','At will',{types:['Magic','Mobility'],description:'Travel by wind.'})
+  ]});
+  await h.route('#section=ability-archive');
+  assert.equal(h.reader.querySelectorAll('.comparison-entry').length,3);
+  await h.change('ability-type','Magic');
+  assert.deepEqual(names(h),['Needlework','Step']);
+  await h.change('group','During rest');
+  assert.deepEqual(names(h),['Needlework']);
+  assert.match(h.reader.querySelector('.comparison-heading').textContent,/During rest.*Items.*Magic/);
+  assert.match(h.reader.textContent,/Paper tailor/);
+  assert.equal(h.reader.textContent.split('During rest · Items · Magic').length,2,'Expanded text must not repeat its summary');
+  assert.match(h.reader.querySelector('.comparison-body').textContent,/Stitch a cloak/);
+  assert.match(h.reader.querySelector('.comparison-body').textContent,/From Paper tailor/);
+  await h.route('#section=ability-archive&view=pages&type=Items&filter=cloak');
+  assert.deepEqual(names(h),['Needlework']);
+  assert.match(h.reader.querySelector('.result-meta').textContent,/Items.*Magic/);
+  await h.route('#section=ability-archive&group=At+will&type=Items');
+  assert.match(h.reader.textContent,/No matching entries/);
+  assert.ok(h.link('Clear filters'));
+});

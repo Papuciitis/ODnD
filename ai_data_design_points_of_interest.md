@@ -759,3 +759,7 @@ Dire Eidolon's isolated +1 still lacks a named statistic. The size-form conflict
 ## 2026-12-15 — Monster copy audit
 
 Mistfolk Cursecaster's copied Palm of Force rule says a creature is "entering 15 of you" without a distance unit. The spelling correction to bludgeoning does not supply a unit or change the effect. Confirm the intended distance before revising this clause. Previously recorded Crystal Ooze, Raised Undead and Spellshroud Lammasu questions remain unchanged.
+
+## 2026-12-26 - Follow-up questions from feedback 7
+
+Keep Living Wraps in review until the author settles rarity, price and attunement. The Lash wording is settled. Beast Command and Enrich the Soil also remain proposals. Remaining mechanical questions include the ability and DC for Concussive Throw, Mental Attack's action cost, when Psychosis calls for a low-stat death save and how to combine Resurrect checks. See the current Pending reviews cards for the outstanding decisions. The ability archive holds unconverted ideas separately.

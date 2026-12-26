@@ -32,7 +32,7 @@
   const families = [
     ["Characters", ["classes", "races", "backgrounds", "feats"]],
     ["Magic & equipment", ["spells", "geomancy-review", "items", "magic-items", "weapon-rules"]],
-    ["At the table", ["rules", "conditions", "monsters", "design-notes"]]
+    ["At the table", ["rules", "conditions", "monsters", "design-notes", "ability-archive"]]
   ];
   let initialized = false;
   let initializing;
@@ -366,6 +366,7 @@
       }
       const level = section.key === "monsters" || geomancyReview?.isAbility(entry) ? "" : entryLevel(entry);
       if (level && !info.some(s => /cantrip/i.test(s) && level === "0")) info.push(levelLabel(level));
+      if (section.key === "ability-archive") info.push(...entry.details.types);
       if (section.key === "monsters" && order.challenge(entry) != null) info.push("CR " + entry.details.cr);
       if (section.key === "geomancy-review" && geomancyReview?.isReview(entry)) {
         a.append(geomancyReview.badge(entry, el));
@@ -416,7 +417,8 @@
     if (section.key === "classes") reader.classList.add("reference-index", "class-index");
     else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-index", "item-index");
     else if (section.key === "spells") reader.classList.add("reference-index", "spell-index");
-    else if (["races", "feats", "backgrounds", "rules", "conditions", "weapon-rules", "design-notes", "geomancy-review"].includes(section.key)) reader.classList.add("reference-index", section.key + "-index");
+    else if (["races", "feats", "backgrounds", "rules", "conditions", "weapon-rules", "design-notes", "ability-archive", "geomancy-review"].includes(section.key)) reader.classList.add("reference-index", section.key + "-index");
+    const archive = section.key === "ability-archive";
     const review = section.key === "geomancy-review";
     if (review && geomancyReview) {
       params = reviewFilters(section, params);
@@ -438,8 +440,8 @@
     const sort = selectedSort(params, kind, filter);
     const grouped = groups.filter(([name]) => name);
     const reviewCounts = review && geomancyReview ? geomancyReview.counts(reviewEntries).filter(({count}) => count) : [];
-    const compareEntries = ["races", "feats", "backgrounds", "geomancy-review"].includes(section.key);
-    const listView = compareEntries && (params.view === "list" || ["races", "geomancy-review"].includes(section.key) && params.view !== "pages");
+    const compareEntries = archive || ["races", "feats", "backgrounds", "geomancy-review"].includes(section.key);
+    const listView = compareEntries && (params.view === "list" || (archive || ["races", "geomancy-review"].includes(section.key)) && params.view !== "pages");
     const monsterNewest = section.key === "monsters" && params.newest === "1";
     const monsterList = section.key === "monsters" && monsterViews && (monsterNewest || params.view !== "pages");
     const monsterHome = monsterList && monsterViews.isFamilyOverview(params);
@@ -464,7 +466,12 @@
       head.append(link("Browse all class entries", {...base, browse: "all"}, "text-link"));
     }
     reader.append(head);
+    if (archive) {
+      head.append(el("p", "index-intro", "Explore retired rules and ideas for new abilities. Creature stats are examples only."));
+      if (params.type || group || filter) head.append(link("Clear all filters", base, "text-link"));
+    }
     if (review) {
+      if (sectionByKey.has("ability-archive")) head.append(link("Browse the ability archive", {section:"ability-archive"}, "text-link"));
       reader.append(geomancyNotice(section));
       if (geomancyReview && section.entries.some(entry => geomancyReview.isReview(entry))) {
         const choices = el("nav", "geomancy-review-statuses");
@@ -569,7 +576,7 @@
     }
     if (compareEntries || section.key === "monsters" || category?.key === "weapons" && !group) {
       const [field, select] = labelledSelect("Display", "entry-view");
-      const options = section.key === "monsters" ? [["families", "Creature families"], ["list", "Expandable list"], ["pages", "Pages"]] : compareEntries ? [["pages", "Pages"], ["list", "Expandable list"]] : [["tree", "Weapon groups"], ["pages", "Pages"]];
+      const options = section.key === "monsters" ? [["families", "Creature families"], ["list", "Expandable list"], ["pages", "Pages"]] : compareEntries ? [["pages", "Pages"], ["list", archive ? "List" : "Expandable list"]] : [["tree", "Weapon groups"], ["pages", "Pages"]];
       for (const [value, text] of options) select.append(new Option(text, value));
       select.value = section.key === "monsters" ? monsterHome ? "families" : monsterList ? "list" : "pages" : compareEntries ? listView ? "list" : "pages" : weaponTree ? "tree" : "pages";
       select.addEventListener("change", () => openFilters(section.key === "monsters" && select.value === "families" ? base : {...params, ...(section.key === "monsters" ? {newest:""} : {}), view: select.value, page: "", browse: "all"}));
@@ -583,12 +590,21 @@
       select.addEventListener("change", () => openFilters({...params, group: select.value, browse: "all", page: ""}));
       secondary.append(field);
     } else if (grouped.length > 1 && !baseClassView && !["magic-items", "monsters"].includes(section.key) && !itemHome) {
-      const [field, select] = labelledSelect("Group", "group");
+      const [field, select] = labelledSelect(archive ? "Ability group" : "Group", "group");
       select.append(new Option("All groups", ""));
       for (const [title] of grouped) select.append(new Option(cap(title), title));
       select.value = group;
       select.addEventListener("change", () => openFilters({...params, group: select.value, browse: "all", page: ""}));
       secondary.append(field);
+    }
+    if (archive) {
+      const [field, select] = labelledSelect("Ability type", "ability-type");
+      select.append(new Option("All types", ""));
+      const types = new Set(section.entries.flatMap(entry => entry.details.types));
+      for (const type of [...types].sort(collate.compare)) select.append(new Option(type, type));
+      select.value = params.type || "";
+      select.addEventListener("change", () => openFilters({...params, type: select.value, page: ""}));
+      form.append(field);
     }
     if (section.key === "spells" || review && !["abilities", "questions"].includes(params.kind)) {
       const levelEntries = review && geomancyReview ? section.entries.filter(entry => !geomancyReview.isAbility(entry)) : section.entries;
@@ -762,6 +778,7 @@
         (!baseClassView || entry.group === "Base class") &&
         (!group || (magicClass ? order.magicClass(entry) === magicClass : browseGroup(section, entry.group) === group)) && (!level || entryLevel(entry) === level) &&
         (!category || categoryViews.category(entry) === category.key) &&
+        (!archive || !params.type || entry.details.types.includes(params.type)) &&
         (section.key !== "magic-items" || ((!params.rarity || entry.details?.rarity === params.rarity) && (!params.type || entry.details?.type === params.type))) &&
         (section.key !== "monsters" || !monsterViews || monsterViews.matches(entry, params, monsterMetadata(entry))) &&
         (!review || !geomancyReview || geomancyReview.matches(entry, params)));
@@ -1035,6 +1052,16 @@
       return;
     }
     const value = entry.details;
+    if (layout === "ability-archive") {
+      if (!target.closest(".comparison-body")) {
+        target.append(el("p", "result-meta", [entry.group, ...value.types].join(" · ")));
+      }
+      target.append(prose(value.description));
+      if (value.idea) target.append(el("p", "archive-idea", value.idea));
+      const origin = [value.source_ability, ...(value.source_creatures || [])].filter(Boolean);
+      if (origin.length) target.append(el("p", "result-meta", "From " + origin.join(" · ")));
+      return;
+    }
     if (plain(value) || Array.isArray(value) || isTable(value)) {
       target.append(renderValue(value, 2, entry.name));
       return;
@@ -1376,7 +1403,7 @@
     if (section.key === "classes") reader.classList.add("reference-page", "class-page");
     else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-page", "item-page");
     else if (section.key === "spells") reader.classList.add("reference-page", "spell-page");
-    else if (["races", "feats", "backgrounds", "rules", "conditions", "weapon-rules", "design-notes", "geomancy-review"].includes(section.key)) reader.classList.add("reference-page", section.key + "-page");
+    else if (["races", "feats", "backgrounds", "rules", "conditions", "weapon-rules", "design-notes", "ability-archive", "geomancy-review"].includes(section.key)) reader.classList.add("reference-page", section.key + "-page");
     const base = {section: section.key};
     const parts = [[section.title, base]];
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;

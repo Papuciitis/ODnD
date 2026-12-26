@@ -60,12 +60,15 @@
       const item = el("details", "comparison-entry");
       const summary = el("summary", "comparison-heading");
       summary.append(el("span", "result-name", cap(entry.name)));
-      if (entry.group) summary.append(el("span", "result-meta", cap(entry.group)));
+      const meta = section.key === "ability-archive" ? [entry.group, ...entry.details.types].join(" · ") : entry.group;
+      if (meta) summary.append(el("span", "result-meta", cap(meta)));
       const body = el("div", "comparison-body");
       const open = link("Open entry", entryRoute(section, entry), "text-link comparison-open");
       open.setAttribute("aria-label", "Open " + entry.name + " entry");
-      body.append(open);
-      renderDetails(entry, body);
+      const archive = section.key === "ability-archive";
+      if (!archive) body.append(open);
+      renderDetails(entry, body, false, section.key);
+      if (archive) body.append(open);
       item.append(summary, body);
       list.append(item);
     }
