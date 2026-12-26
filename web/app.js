@@ -921,9 +921,25 @@
   }
   function isSections(value) {
     return Array.isArray(value) && value.length && value.every(x => x && typeof x.heading === "string" &&
-      Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body", "level", "view", "reader_tree"].includes(k)));
+      Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body", "level", "view", "reader_tree", "reader_groups"].includes(k)));
+  }
+  function groupedUpgrades(groups) {
+    const output = fragment();
+    for (const group of groups) {
+      if (!group.heading) {
+        output.append(prose(group.body));
+        continue;
+      }
+      const disclosure = el("details", "chapter upgrade-group");
+      const summary = el("summary");
+      summary.append(inline(group.heading));
+      disclosure.append(summary, prose(group.body));
+      output.append(disclosure);
+    }
+    return output;
   }
   function readerSection(section) {
+    if (section.reader_groups) return {heading: section.heading, body: section.reader_groups, renderBody: groupedUpgrades};
     return section.reader_tree && globalThis.ClassSkillTree ? {
       heading: section.heading, body: section.reader_tree,
       renderBody: (tree, _depth, title) => globalThis.ClassSkillTree.render(tree, {el, prose, title})
@@ -993,7 +1009,18 @@
     "range", "duration", "components", "cooldown", "target", "weight", "cost", "attribute_bonuses", "tradition", "school", "status",
     "prerequisite", "prerequisites", "requirements", "save", "base ac", "ac bonus", "current_rules", "rarity", "attunement",
     "price", "base_item", "magic_bonus", "category", "bulk", "block", "slow", "protection", "bolster"]);
+  function needsBaseMoves(entry, section) {
+    return section === "magic-items" && entry?.details?.base_item &&
+      entry.details.maneuvers === undefined && sectionByKey.has("items");
+  }
   function details(entry, target = reader, original = false, layout = "") {
+    if (needsBaseMoves(entry, layout) && loadedSections.has("items")) {
+      // Use the sheet's exact base-item match, but keep inherited fields out
+      // of the editable magic item and its source export.
+      const profile = globalThis.MagicItems?.equipment({...entry, section:layout}, [sectionByKey.get("items")]);
+      const moves = profile?.details?.maneuvers;
+      if (moves?.length) entry = {...entry, details:{...entry.details, maneuvers:moves}};
+    }
     if (!original) geomancyReview?.sourceFlags(entry, target, {el, link});
     if (!original) for (const summary of globalThis.RulesConfig.mechanicsSummary(entry.ruleMechanics)) target.append(el("p", "state-message", "On the character sheet: " + summary));
     if (!original && geomancyReview?.isReview(entry)) {
@@ -1599,6 +1626,7 @@
         required.add("spells");
         if (entry.details?.review_kind === "rule-question" && !entry.details.review_target_missing) required.add(entry.details.review_origin?.section);
       }
+      if (needsBaseMoves(entry, section.key)) required.add("items");
       if (entry.details?.summons?.length && !hasReviewBuilder(entry)) required.add("monsters");
       // An unavailable linked catalog must not hide this entry's own rules.
       await Promise.all([...required].filter(key => sectionByKey.has(key)).map(key => loadSection(key).catch(() => null)));
@@ -1747,6 +1775,12 @@
           await Promise.all(contexts.map(loadSection));
           if (version !== drawVersion) return false;
         }
+      }
+      if (!searching && needsBaseMoves(entry, section?.key) && !loadedSections.has("items")) {
+        await loadSection("items").catch(error => {
+          if (error?.code === "RULES_UPDATED") throw error;
+        });
+        if (version !== drawVersion) return false;
       }
       if (!searching && entry?.details?.summons?.length && !hasReviewBuilder(entry) && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
         loading("Loading summoned creatures");

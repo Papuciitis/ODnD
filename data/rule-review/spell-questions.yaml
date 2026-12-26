@@ -132,10 +132,9 @@ entries:
   - spells
   - id
   - occult_blood_spell_invocatio
-  review_decision: Corrected the current spell name to Blood Spell Invocation; the original review identity
-    is retained for its approval.
+  review_decision: "The current title is Blood Spell Invocation. Calculate the HP cost using the next spell’s level before increasing it."
   review_questions:
-  - The corrected spell name and current pre-boost HP cost are approved.
+  - "What still needs to change in the corrected spell?"
 - name: Call Order
   id: question-occult_call_order
   group: Spell rule questions
@@ -270,9 +269,9 @@ entries:
   - spells
   - id
   - arcane_geomancy
+  review_decision: "Earthshatter deals force damage. The target makes a Dexterity save or a Block check against the spell DC."
   review_questions:
-  - What damage type does Earthshatter deal?
-  review_decision: Earthshatter allows a Dexterity save or a Block check against the spell DC.
+  - "Review Earthshatter with its damage type and defense options."
 - name: Greater Windbinding
   id: question-arcane_greater_windbinding
   group: Spell rule questions
@@ -281,9 +280,9 @@ entries:
   - spells
   - id
   - arcane_greater_windbinding
+  review_decision: "Greater Windbinding is an Arcane 4 spell. Its higher-level benefits begin at 5th level."
   review_questions:
-  - Level-5 spell has an “At 5th level” higher-level clause; unclear whether this is baseline, character-level scaling
-    or a mistaken slot level. Preserved.
+  - "Check the level 4 spell and its 5th-level benefits."
 - name: Hold
   id: question-oath_hold
   group: Spell rule questions
@@ -325,9 +324,9 @@ entries:
   - spells
   - id
   - oath_lesser_curse
+  review_decision: "Repeated castings of Lesser Curse stack separately on each affected creature."
   review_questions:
-  - Multiple lesser curses reduce an ability further than -2 is retained literally; does the author intend stacking
-    without a stated limit?
+  - "Review the per-creature stacking rule."
 - name: Major Curse
   id: question-oath_major_curse
   group: Spell rule questions
@@ -369,9 +368,9 @@ entries:
   - spells
   - id
   - arcane_mind_override
+  review_decision: "The caster makes a concentration check, while the target makes the listed Wisdom save."
   review_questions:
-  - Caster must make a Wisdom save on each turn, but consequences of caster success/failure are not stated. Preserved
-    rather than supplying a resolution.
+  - "Does the ordinary concentration procedure cover this mental battle?"
 - name: Minor Geomancy
   id: question-arcane_minor_geomancy
   group: Spell rule questions
@@ -412,9 +411,9 @@ entries:
   - spells
   - id
   - arcane_minor_telekinesis
+  review_decision: "Force Choke reaches targets within 30 feet."
   review_questions:
-  - Force Choke says “within 30 range” without a unit. Retained the number and wording rather than supplying a range
-    unit.
+  - "Review the corrected range."
 - name: Minor Telepathy
   id: question-arcane_minor_telepathy
   group: Spell rule questions
@@ -423,9 +422,9 @@ entries:
   - spells
   - id
   - arcane_minor_telepathy
+  review_decision: "The upgrades modify Mental Attack, the option granted by Minor Telepathy."
   review_questions:
-  - Upgrades refer to Mind Spike, while the base option is Mental Attack; confirm whether these upgrades modify
-    Mental Attack or the separate spell Mind Spike. Mental Attack also has no explicit action cost.
+  - "What action does Mental Attack require?"
 - name: Moon Presence
   id: question-occult_moon_presence
   group: Spell rule questions
@@ -445,9 +444,9 @@ entries:
   - spells
   - id
   - arcane_necromantic_plague
+  review_decision: "An infected creature takes the listed damage at the start of its turn."
   review_questions:
-  - 'Damage timing is incomplete: “at the start of their, or half on a successful constitution save.” Did not supply
-    “turn” or another timing.'
+  - "Review the start-of-turn damage and Constitution save."
 - name: Open Eyes
   id: question-oath_open_eyes
   group: Spell rule questions

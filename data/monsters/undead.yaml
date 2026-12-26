@@ -371,9 +371,7 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Horror & hauntings
   notes: |-
-    Provisional CR 5. Reference inputs (standalone only): casting attribute total 16; 48 HP from the rounded-down mean of 5d12 +16; reconstructed abilities. Printed physical and mental saves remain unchanged. Bind wraith retains creation, purpose, servitude and recall. The ethereal type label adds no unprinted immunity or movement power.
-
-    Suppress has a 30-ft. range and DC 15. Seek works at any range on the same plane. Sunlight Burning deals 2d10 damage. The action procedures, sunlight save and regeneration timing below also apply when the wraith is created by Bind wraith.
+    Provisional CR 5. With a casting attribute total of 16, the wraith has 48 HP on average, rounded down. Its ability scores are reconstructed. Bind Wraith governs its creation, purpose, servitude and recall. The ethereal type grants no additional immunity or movement power.
   traits:
   - name: "Hated by the Light"
     description: |-
@@ -393,10 +391,10 @@ entries:
       As an action, become invisible until dispelled or making an attack.
   - name: Seek
     description: |-
-      As an action, immediately know the path to your designated target at any range on the same plane.
+      As an action, choose a target you know of on the same plane. You immediately know the path to it, regardless of distance.
   - name: Suppress
     description: |-
-      As an action, a target within 30 ft. makes a DC 15 Wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds.
+      As an action, a target within 30 ft. makes a DC 16 Wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds.
   - name: "Wraith Touch"
     description: |-
       Attack +8; unblockable; 3d8 cold damage. Paralyze for 1d3 rounds on crit. Uses one action and 5-ft. reach.
@@ -1695,8 +1693,6 @@ entries:
   encounter_theme: Horror & hauntings
   notes: |-
     Provisional CR 3. Reference inputs (standalone only): casting bonus +3 and casting attribute bonus +3; 42 HP from the rounded-down mean of 6d10 +9; Perception and Investigation +3; Small size and reconstructed abilities. Small size uses the printed d4 attack dice; Necrofungus determines the corpse's actual size and Multi-form changes. Printed saves and caster-dependent formulas remain unchanged. Necrofungus retains infection, generations, obedience, limited lifespan and conditional Anti-magic growth; no feat, doubled bonuses or larger-corpse upgrade is assumed.
-
-    Source question: Limited-lifespan requires 1d6 each hour without assigning an outcome; this remains unresolved in the creating spell.
   skills: casting bonus to perception and investigation
   traits:
   - name: "Anti-Magic"

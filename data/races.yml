@@ -595,9 +595,10 @@ entries:
       - name: "Dual-Elemental"
         rules: Choose a second elemental affinity.
       - name: "Emberborn"
-        rules: You gain a number of elemental magic (EMP) points equal to your CHA bonus +2 (min 1.)
-          You regain all EMP during a long rest. You can spend 1 EMP in place of a bonus action or movement
-          action. You cannot spend more than 1 per turn.
+        rules: |-
+          You gain elemental magic points (EMP) equal to your Charisma bonus + 2 (minimum 1). You regain all EMP during a long rest.
+
+          You can spend up to 1 EMP per turn. Spend 1 EMP in place of a bonus action or a movement action. Alternatively, when you would take damage of the type you chose for Elemental Affinity, you can use your reaction and spend 1 EMP to absorb that damage and heal from it instead.
       - name: "Enchanted Birth"
         rules: 'At lvl 1, you have 1 elemental magic point (EMP.) At 1/3/5/7 character lvl you
           gain a new upgrade: At lvl 1 - Learn a cantrip and lvl 1 spell of choice. At lvl 3/5/7 you learn

@@ -965,8 +965,8 @@
       "source": "spell-review/creature-source-spells.yaml",
       "group": "Creature-source spells",
       "name": "Heat Clamp",
-      "decision": "",
-      "notes": "If something that is an upgrade can be taken multiple times, it can be said with a simple \"Can be taken multiple times.\" Otherwise there is no need to state that an upgrade can be taken only once. this applies to all spells.\n\nThe upgrade description text(the one that explains that its sacrifice and rest action related) needs to be fixed. Just state that when cast at 6th level, grant it an extra upgrade.\n\nAnd there needs to be one last clause where, if the object is larger than the caster, the caster must make a DC arcana check, where the DC is 15 and is increased by 2 per size difference. On a failure, the objects heat is centered on a rune at a range of 2x the casters size, but the caster catches fire(same as burning condition) which cannot be extinguished except by dismissing the spell, or by dispelling the fire, which has the same DC as the spell.\n\nand upgrades should be properly syntaxed. Otherwise its coming along quite well. We have turned a warcrime into a train engine generator. The real power of this spell will show up when heat generation for multiple hours is necessary."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C360",
@@ -1049,8 +1049,8 @@
       "source": "spell-review/creature-source-spells.yaml",
       "group": "Creature-source spells",
       "name": "Private Phantasm",
-      "decision": "",
-      "notes": "Slight correction, the phantasm perceives the rest of reality, its just that only the subjects who failed the spell can interact with it. Its like its reality is semi-split. Its a hallucination/illusion that is semi-real. So with that in mind, the illusion can see and perceive the rest of reality, it just can only interact with peoples minds.\n\nthe statblock is good, though it should also have a big attack thats only valid if the target becomes asleep. Like 5d10 psychic damage if the target is asleep, and if that reduces the target to 0, the phantasm also forces it to make 2 death saves, and then the phantasm breaks free into reality, becoming visible to other creatures.\n\nIt also needs ethereal resistances, or perhaps something called \"Phantasm resistances\", which means it is immune to non-magical physical damage.\n\nAnd as a final thing, the phantasm obviously disappears once the spell duration ends."
+      "decision": "more-review",
+      "notes": "should be \"point to attempt to summon a Lesser Phantasm to hunt it.\" and \"On a success, the phantasm is resisted and the spell fizzles.\"\n\njust \"only the mind of the spells target.\" will suffice in the second paragraph.\n\nthis part is unnecessary: \"Its statblock describes how it can become visible to other creatures. \" remove it.\nthis part \"Other phantasm statblocks can provide different forms and abilities; this proposal summons the linked Lesser Phantasm.\" is also unnecessary. Spells do not need to describe their details like programs. Implied knowledge is key."
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C42",
@@ -1701,7 +1701,7 @@
       "group": "5th level",
       "name": "Geochemical Golem",
       "decision": "more-review",
-      "notes": ""
+      "notes": "This is something you should communicate with N. For creatures that are like the geoalchemical golem(creatures with checkboxes) it might be important to be able to save them in browser memory so that the tabletop client can use them as instanced monsters. Bring this up to him when inspecting this data, as it is likely going to take place from his terminal. My proposal is that creature boxes in general should be \"extrudable\" to some sort of in-between area, separate from the table-top or rules compendium or character builder, but still linked to it. Perhaps a monster/npc editor. An entity editor. So I can take a goblin, link it into the editor, have its base types, and have all the components as editable or taken from pre-existing data entries. This way you can have a tab, as the gm, in the tabletop, which lets you pull in the entity editor character.\n\nleave golem for further review here as is."
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C110",
@@ -2142,7 +2142,7 @@
       "group": "Elf ability reuse",
       "name": "Aether Collapse",
       "decision": "approved",
-      "notes": "There is no need to say \"this effect cannot be blocked\" It is only relevant for abilities that either have an attack roll component(require you to roll something vs a targets AC) which explicitly dont have a block check, or for abilities that you KNOW are so bad that even some fighter with shield blocking abilities vs rays and dex save spells wouldnt block it. In this case, the \"cannot be blocked\" is unnecessary. Otherwise it is approved."
+      "notes": " yes it should have verbal + somatic components. Otherwise its approved."
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2197,8 +2197,8 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Class rule questions",
       "name": "Alchemist",
-      "decision": "more-review",
-      "notes": "The overall look is correct. And the levels for those menus should be correct. Change the wording to just \"At 4th level, choose your 1st archetype.\" etc. The archetype mechanics imply that you can only pick one and only of the valid kinds. \n\nAnd one more thing, can you please capitalize the various upgrade list item names? like the essence names(caustic essence, etc) and the alchemy methods lists."
+      "decision": "approved",
+      "notes": "its fine. approved as is."
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2505,8 +2505,8 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Class rule questions",
       "name": "Black Priest",
-      "decision": "",
-      "notes": "Make cosmic weight to cast the arcane chains spell on the target as an alternate accuse effect. "
+      "decision": "more-review",
+      "notes": "can the spheres be collapsible first? As in, they can be expanded to show the mini upgrades? I am unsure what system is best to employ here. but this may be reused similarly for other archetypes."
     },
     {
       "source": "rule-review/compendium-questions.yaml",
@@ -2526,8 +2526,8 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Blood Spell Invocatio",
-      "decision": "approved",
-      "notes": "its blood spell \"invocation\" so just fix that, and it should be approved then."
+      "decision": "more-review",
+      "notes": ""
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2618,14 +2618,14 @@
       "group": "Elf ability reuse",
       "name": "Bramble Fists / Living Wraps",
       "decision": "more-review",
-      "notes": "rebuild as a metal knuckle remake which has a maneuver that uses \"reach 1.\" magic weapons should be based off of the original weapon type, conserving at least one of the original maneuvers of the base weapon."
+      "notes": "no, this is not what an item should look like. In fact, weapon cards need some work. \n\nIf something is a magical weapon that is based off of a weapon type(like rapier, trident, dagger, halberd, metal knuckles, etc) it should maintain the maneuvers of the original effect. This allows for multi-layered upgrade paths. You can write it down in some of your AI understanding docs so you can better grasp the big picture:\n\nA weapon in the past could only really have a +x upgrade(an increase to power) or an ability(active or passive)\nBut now since a weapons baseline is a property and maneuver list, the weapon can be upgraded in the following ways: a +1 bonus, an extra maneuver, an extra beneficial property, an ability(active or passive), or even one less negative property.\n\nThis means that some semi-magical or special weapons can effectively be a side-grade: They have one less maneuver but it is replaced by another, or it has a +1 bonus but it has one core maneuver removed and replaced with another, or it just has an extra property or ability but one less maneuver.\n\nIn this case it could be a kind of +1 sidegrade of metal knuckles. They can be magical, but retain the maneuver list of the original, and add one maneuver which gives the lash attack with the reach property."
     },
     {
       "source": "ability-review/elves.yaml",
       "group": "Elf ability reuse",
       "name": "Branchgold Quarterstaff",
       "decision": "rejected",
-      "notes": ""
+      "notes": "on second reading, reject. I have no idea what this even is."
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2800,7 +2800,7 @@
       "group": "Spell rule questions",
       "name": "Behold, the Eidolon — Casting Components",
       "decision": "more-review",
-      "notes": "tiny and large should be mutually exclusive. Otherwise its good."
+      "notes": "it should be +2 to an attribute of choice, instead of just \"+1\". please fix."
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -2813,8 +2813,8 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Spell rule questions",
       "name": "Cleanse",
-      "decision": "",
-      "notes": "Ok, replace the \"As an alternative...\" end of the effect text with this:\n\n\"This spell has an alternate effect, depending on if it was learned as an Oath or Mystic cantrip. As an oath cantrip, it may instead be used to touch an undead creature and deal 3d4 fire damage to it. As a mystic cantrip, it may instead be used to touch an aberration and deal 3d4 fire damage to it.\""
+      "decision": "approved",
+      "notes": "damage only effect has no save. Ally save negates both. The can-be-taken multiple times part is because there are external ways to earn extra cantrip upgrades."
     },
     {
       "source": "rule-review/spell-components.yaml",
@@ -2869,8 +2869,8 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Monster rule questions",
       "name": "Bound Wraith",
-      "decision": "more-review",
-      "notes": "suppress has a range of 30 and DC same as standalone. Seek is whatever range so long as its on the same plane. Sunlight damage should be 2d10. Basically beyond that the standalone data is accurate."
+      "decision": "",
+      "notes": "seek is whatever range. you just have to know of a target.\nSuppress is 30ft. DC is 16.\n\nwhy is there a standalone only option text? What is that? No, if a spell has an old block attached to it, it needs to be a monster and not in the spells text.  just remove standalone part from the text, leave the abilities."
     },
     {
       "source": "rule-review/compendium-questions.yaml",
@@ -2883,8 +2883,8 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Class rule questions",
       "name": "Brewer",
-      "decision": "",
-      "notes": "that last part is broken text and is a mistake. Just remove the +2 to damaged creature bit."
+      "decision": "approved",
+      "notes": "approved."
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2897,15 +2897,15 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Condition rule questions",
       "name": "Compulsion",
-      "decision": "",
-      "notes": "make it DC 20. On a success this time. Its meant to be that you are resisting the effect, becoming stunned when compelled."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Consecrate",
-      "decision": "more-review",
-      "notes": "It is meant to be that there is 1 save to overcome the field, which the enemy can make once. If it succeeds, it can enter. If not, it is magically barred from entry. Making the attempt itself deals 3d8 radiant damage. The damage cannot be healed until rest. Creatures cannot blink or teleport into the area if they are undead or aberrations, the spells or abilities simply fizzle.\n\n"
+      "decision": "approved",
+      "notes": "yes its approved."
     },
     {
       "source": "rule-review/compendium-questions.yaml",
@@ -2918,8 +2918,8 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Monster rule questions",
       "name": "Cosmic Trigon",
-      "decision": "",
-      "notes": "a -1 penalty is a magical penalty. When an item has a flat \"+x\" or \"-x\" it means thats is magical bonus or penalty. a +1 sword has that bonus to all valid stats: attack rolls and DC and damage from weapons, AC and block for armor, AC and block bonus from shields. Other items are either basic, or just damaged. An item is destroyed once it reaches a -4 penalty in most cases, except for magical damaged items. A magical item that is damaged lists its damage penalty. So for example, a +3 sword that has taken -6 damage is a \"Longsword +3(-6)\" this means that once it hits its -7, it is destroyed.\n\nresonance is meant to be 8d8 force damage."
+      "decision": "approved",
+      "notes": "It is permanent.\n\nThe 8d8 cannot be saved. It is a cosmic entity, it just deals 8d8."
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -2995,8 +2995,8 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Geomancy",
-      "decision": "",
-      "notes": "its meant to be either a dex save or a block check."
+      "decision": "more-review",
+      "notes": "Earthshatter deals force damage."
     },
     {
       "source": "rule-review/spell-components.yaml",
@@ -3010,7 +3010,7 @@
       "group": "Race rule questions",
       "name": "Ginasi",
       "decision": "",
-      "notes": "Its just meant to be \"You gain +1 max EMP at 2/4/6 character level.\""
+      "notes": "emberborns EMP, in addition to being spendable as a move or bonus action replacement(this should have a 1/turn limit) should also be usable to absorb  damage associated with your affinity, healing from it instead, as a reaction to receiving it.."
     },
     {
       "source": "rule-review/compendium-questions.yaml",
@@ -3024,7 +3024,7 @@
       "group": "Class rule questions",
       "name": "Graymage",
       "decision": "more-review",
-      "notes": "no no, it needs better wording. if somewhere you get a penalty for something, this lets you upgrade or improve that trait. Like the sorcerer downside can be made better. the goblin hopeless can be removed entirely. Im unsure how useful this is but its meant to help let you make a downside-heavy character and then fix it later."
+      "notes": "well, sorcerer bloodlines and some races and backgrounds were meant to provide downsides. Whats the issue? "
     },
     {
       "source": "rule-review/compendium-questions.yaml",
@@ -3039,6 +3039,69 @@
       "name": "Greater Lightning Elemental",
       "decision": "",
       "notes": "its meant to be a single lightning strike."
+    },
+    {
+      "source": "classes/wizard/court-mage.yaml",
+      "group": "Hex-dependent abilities",
+      "name": "Court Mage — Art and Mastery / Hex Familiarity",
+      "decision": "more-review",
+      "notes": "Make hex familiarity to grant a cantrip from arcane or mystic cantrips, but it must scale with dexterity."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Greater Crystal Elemental",
+      "decision": "",
+      "notes": "its the crystal elemental. idk, call it a heart-core"
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Greater Windbinding",
+      "decision": "approved",
+      "notes": "its a mistake. The spells level should be 4. approved otherwise."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Lesser Curse",
+      "decision": "",
+      "notes": "stacking should be possible, but it should be per-creature. "
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Mind Override",
+      "decision": "",
+      "notes": "it is meant to be a concentration check."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Minor Telepathy",
+      "decision": "",
+      "notes": "then update the upgrades to refer to mental attack"
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Minor Telekinesis",
+      "decision": "approved",
+      "notes": "30ft. please, when missing, it is typically feet. pls fix for this and others, if appropriate."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Necrofungus",
+      "decision": "more-review",
+      "notes": "oh its meant to be that on a 6 the undead decays. so 1/6 chance per hour for those downsides. pls fix."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Necromantic Plague",
+      "decision": "more-review",
+      "notes": "turn."
     }
   ]
 }

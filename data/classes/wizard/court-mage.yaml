@@ -37,7 +37,20 @@ entries:
         Gain a +2 bonus to checks made to manage and run a venture or enterprise. Gain proficiency with a set of tools of choice.
     - name: "Hex Familiarity"
       rules: |
-        Gain a +1 bonus to wisdom.
+        Gain a +1 bonus to Wisdom. Learn one Arcane or Mystic cantrip of your choice. Use Dexterity for all of that cantrip’s scaling.
+      bonuses:
+        abilities:
+          wis: 1
+      automation:
+        choices:
+        - key: learn-cantrip
+          label: Arcane or Mystic cantrip
+          type: spell
+          level: 0
+          traditions: [arcane, mystic]
+          grantSpell:
+            ability: dex
+            resource: free
     - name: "Husbandry Knowledge"
       rules: |
         Gain proficiency with handle animal and nature. Gain a +2 bonus to checks made to examine, identify, or determine the locations of the lairs and nests of beasts.

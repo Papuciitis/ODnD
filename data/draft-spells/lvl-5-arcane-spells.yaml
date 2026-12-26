@@ -195,26 +195,6 @@ entries:
     * Ensnare all creatures within a 30 ft radius area on a surface connected to the stone, requiring a strength save to break free as an action.
 
     You can attempt an arcana check after casting the spell to attempt to maintain it, allowing you to repeat the effect next turn.
-- name: "Greater Windbinding"
-  id: arcane_greater_windbinding
-  group: arcane
-  lvl: '5'
-  types: [Divination, Arcane 5]
-  casting: 1 action
-  components: verbal, somatic
-  duration: 2 rounds
-  range: 60 ft
-  effect: |-
-    As an action, conjure one of the following:
-
-    * <b>Wind Wall</b> - Prevent up to 20 tiles as a wall, or any part of a 20 ft sphere around you to repel all projectiles, preventing attacks.
-    * <b>Dense Air</b> - Prevent fall damage for you and adjacent ally creatures for the next 2 rounds, and reduce all incoming physical damage within range by 1d10 for the duration, applies to everyone.
-    * <b>Storm Push</b> - Force creatures in a 20 ft sphere to make a strength save, moving 20 ft in a direction of the caster's choosing on a failure and falling prone and becoming disarmed on a critical failure.
-    * <b>Sky Leap</b> - You gain a jump distance equal to the spell's range, and take no fall damage for the duration.
-    * <b>Bind Winds</b> - Accelerate a sail driven craft by twice its normal speed.
-    * <b>Suffocate</b> - Force a creature within range to take 1d4 damage to fatigue and 2d12 necrotic damage, become winded, and become deafened. On a successful constitution save, the target takes half damage. On a critical failure, the target is exhausted for the duration.
-  higher_levels: |-
-    At 5th level, sky leap can affect all allies within 10 ft of you, suffocate deals 2d12 extra damage, and wind wall's area is doubled. At 6th level, you can choose to attempt to calm a storm instead, making a DC 22 arcana check (subject to the GM) to attempt to reduce the severity of weather.
 - name: "Hemomancy Touch"
   id: arcane_hemomancy_touch
   group: arcane
@@ -275,7 +255,7 @@ entries:
   effect: |-
     As an action, target a 30 ft diameter sphere within range. Creatures within must make a constitution save, becoming infected by necromantic plague on a failure, which lasts up to 1 hour. This is a magical disease effect.
 
-    An infected creature takes 1d10 + casting bonus necrotic damage at the start of their, or half on a successful constitution save.
+    An infected creature takes 1d10 + casting bonus necrotic damage at the start of their turn, or half on a successful Constitution save.
 
     Creatures slain while under the effect of this spell remain contaminated for up to 1 day. Creatures that come within melee range of a contaminated corpse contract the Necromantic plague unless they succeed on a constitution save.
 

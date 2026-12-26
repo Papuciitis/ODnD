@@ -87,6 +87,17 @@ class HexReviewMechanismTests(FixtureTestCase):
         self.assertCountEqual([e['name'] for e in sections['geomancy-review']['entries']],
                               ['Unclear resource', 'Old curriculum'])
 
+    def test_hex_only_in_the_option_title_does_not_request_a_second_replacement(self):
+        sections = hex_review_fixture(('classes', 'Ward keeper', {'sections': [{
+            'heading': 'Study', 'body': 'Choose one:\n\n* Hex Lore - Learn one cantrip.\n* Hex Bond - Learn a minor hex.',
+        }]}, 'Fixture archetypes'))
+        apply_hex_review(sections)
+        current, legacy = sections['geomancy-review']['entries']
+        self.assertEqual(current['name'], 'Ward keeper — Study / Hex Lore')
+        self.assertIn('option name', current['details']['review_decision'])
+        self.assertNotIn('replace', ' '.join(current['details']['review_questions']))
+        self.assertIn('replace', ' '.join(legacy['details']['review_questions']))
+
     def test_hex_draft_carries_both_proposed_traditions_without_publishing_a_spell(self):
         conversion = {'name': 'Evening chime', 'magic_class': ['Mystic', 'Occult'], 'level': '0',
                       'casting': 'Action', 'components': 'Verbal', 'range': 'Self',

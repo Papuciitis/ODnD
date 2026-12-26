@@ -81,7 +81,7 @@ entries:
   traits:
   - name: "Summon Cosmic Trigon Differences"
     description: |-
-      When created by Summon cosmic trigon: size Large; HP 88; BLOCK +8, 8 block; all saves +8; fly speed 80 ft. and levitates; does not make skill checks. Overloading resonance deals 8d8 force damage. Drain magic also heals 4d10 health.
+      When created by Summon cosmic trigon: size Large; HP 88; BLOCK +8, 8 block; all saves +8; fly speed 80 ft. and levitates; does not make skill checks. Overloading Resonance deals 8d8 force damage without a save. Drain magic also heals 4d10 health.
   - name: Traits
     description: |-
       elemental immunities, resistance to non-enchanted physical damage, resistance to spell damage, true-sight 200 ft, Immune to psychic, immune to necrotic, immune to fire
@@ -89,13 +89,13 @@ entries:
   actions:
   - name: "Drain Magic"
     description: |-
-      As an action, cause a magical object or item within 80 ft to acquire a -1 magical item penalty and take 2d8 radiant damage. Apply the penalty to all valid item statistics: attack rolls, attack DCs and damage for weapons; AC and Block for armor; AC and Block bonus for shields.
+      As an action, cause a magical object or item within 80 ft to acquire a permanent -1 magical item penalty and take 2d8 radiant damage. Apply the penalty to all valid item statistics: attack rolls, attack DCs and damage for weapons; AC and Block for armor; AC and Block bonus for shields.
   - name: "Energy Beam"
     description: |-
       As an action, deal 8d8 radiant damage in a 100 ft line.
   - name: "Overloading Resonance"
     description: |-
-      As an action, cause a 20 ft sphere area within 200 ft to detonate, dealing 8d8 force damage to all creatures within range.
+      As an action, cause a 20 ft sphere area within 200 ft to detonate, dealing 8d8 force damage to all creatures in the area. This damage allows no save.
   - name: "Self-Reconstruct"
     description: |-
       As an action, heal 5d10 health.
@@ -104,8 +104,6 @@ entries:
       Cause all moving small or large objects to stop in a 20 ft area around the cosmic trigon as a reaction, creatures' movements are interrupted, ranged attacks are interrupted, and collapsing structures are dampened. Deals 2d8 cold damage to creatures caught in the effect.
   notes:
   - "The existing spell's rules and embedded creature statistics take priority where they differ."
-  - |-
-    Source review: Drain Magic does not state the penalty's duration or recovery procedure. Overloading Resonance does not specify a saving-throw procedure.
 - name: Djinn Enchanter
   group: Djinn
   reference: Let's call this location _The Shimmering Hollows_.docx / Djinn Beats
@@ -272,14 +270,13 @@ entries:
   - name: Traits
     description: elemental immunities, fire and cold resistance, advantage on saves vs spells, sonic weakness
   properties: |-
-    Crystal heart: All critical strikes that hit a lightning elemental have their damage multiplier increased by 1.
+    Heart-Core: All critical strikes that hit this crystal elemental have their damage multiplier increased by 1.
   actions:
   - name: "Crystal Fists +7"
     description: |-
       2d4 + 6 b, pummel, slam, spike, lunge; Counter-resonate: 3 times per rest, can attempt to dispel a magic effect within 15 ft as a full round action.
   notes:
   - "The existing spell's rules and embedded creature statistics take priority where they differ."
-  - 'Source review: Crystal heart refers to a lightning elemental; the intended subject is unresolved.'
 - name: "Greater Elemental"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-6-arcane-spells.yaml / Summon greater elemental

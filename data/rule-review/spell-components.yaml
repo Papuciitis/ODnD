@@ -19,9 +19,9 @@ entries:
   - spells
   - id
   - oath_behold_the_eidolon
-  review_decision: Critter and Dire Eidolon are mutually exclusive in the spell and creature options.
+  review_decision: "Dire Eidolon grants +2 to one attribute of your choice. Critter and Dire Eidolon remain mutually exclusive."
   review_questions:
-  - Which statistic is increased by Dire Eidolon's isolated '+1'?
+  - "Review the revised Dire Eidolon choice alongside the other upgrades."
 - name: Cold Presence — Casting Components
   id: question-components-oath_cold_presence
   group: Spell rule questions

@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-26 - Pending reviews and creature rules
+
+- The Great Infernal Rune joins the level 3 Occult spells. Greater Windbinding moves to Arcane level 4. Cleanse now explains when the ally can save.
+- Court Mage grants its Wisdom bonus and a choice of one Arcane or Mystic cantrip using Dexterity. Black Priest groups upgrades by sphere so you can open one group at a time.
+- Magic weapons show the maneuvers of the base weapon when they have no special list of their own.
+- The latest review notes are in the compendium. Nine resolved cards leave Pending reviews and one spell returns for another look.
+
 ## 2026-12-26 - Entity Builder
 
 - Choose **Open in Entity Builder** on a creature card to keep a personal copy with its selected options. Start from a blank creature or a manual entry, then copy individual abilities and actions from other creatures.

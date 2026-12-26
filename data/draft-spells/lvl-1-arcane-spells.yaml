@@ -38,7 +38,7 @@ entries:
   types: [Evocation, Arcane 1]
   casting: action
   components: verbal, somatic
-  range: 20/40
+  range: 20/40 ft
   effect: |-
     As an action, make a ranged spell attack against a target creature within range, dealing 1d6 + casting bonus lightning damage to the target. The damage cannot be blocked. On a successful hit, make the attack again against the closest enemy creature within range of the previously hit target, repeating the spell effect up to as many times as your casting bonus. You cannot retarget an already hit creature.
 
@@ -182,7 +182,7 @@ entries:
   types: [necromancy, Arcane 1]
   casting: 1 action
   components: verbal, somatic, material (medium skeleton or decaying corpse)
-  range: '15'
+  range: 15 feet
   effect: |-
     As an action, animate a medium undead skeleton. The skeleton is subservient to you and can understand your commands, but cannot speak.
   higher_levels: |-
