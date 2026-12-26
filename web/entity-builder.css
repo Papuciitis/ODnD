@@ -1,0 +1,96 @@
+/* Entity Builder shares the reader's Lexend type and monster statblock. */
+.entity-page > #entry-title { font-size: clamp(1.65rem, 3vw, 2.15rem); }
+.entity-from-card.button-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .75rem; cursor: pointer; color: var(--green); }
+.entity-shelf-link.panel-link { font-weight: 600; color: var(--teal); background: var(--reference-tint); }
+.entity-shelf-link.panel-link:hover { background: #e0ead9; }
+.entity-builder { --entity-gap: clamp(.85rem, 2vw, 1.65rem); overflow-wrap: anywhere; }
+.entity-intro { margin: .35rem 0 1.1rem; max-width: 90ch; color: var(--muted); line-height: 1.5; }
+.entity-shelf { padding: .9rem 1rem; border-block: 1px solid var(--line); background: var(--reference-tint); }
+.entity-tools, .entity-picker, .entity-actions, .entity-caption { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; min-width: 0; }
+.entity-shelf > .entity-picker { margin-top: .8rem; }
+.entity-field { display: grid; align-content: start; gap: .3rem; min-width: 0; color: var(--green); font-weight: 500; font-size: .9rem; }
+.entity-tools .entity-field, .entity-picker .entity-field { flex: 1 1 9rem; }
+.entity-picker .entity-field:nth-child(2) { flex-grow: 2; }
+.entity-field :is(input, select, textarea), .entity-button {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #a1ae9b;
+  border-radius: 4px;
+  background: var(--paper);
+  padding: .45rem .6rem;
+  color: var(--ink);
+  font: 400 .96rem/1.35 var(--sans);
+}
+.entity-field :is(input, select, textarea) { width: 100%; }
+.entity-field textarea { resize: vertical; }
+.entity-field textarea:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.entity-button { font-weight: 550; color: var(--green); font-size: .9rem; cursor: pointer; }
+.entity-button:hover:enabled { background: #edf2e6; border-color: var(--teal); }
+.entity-button:disabled { opacity: .63; cursor: default; }
+.entity-button.entity-primary { background: var(--green); color: var(--paper); border-color: var(--green); padding-inline: 1rem; }
+.entity-button.entity-primary:hover { background: var(--teal); }
+.entity-button.entity-danger { color: var(--burgundy); border-color: transparent; background: transparent; }
+.entity-button.entity-danger:hover { color: var(--burgundy); background: #faedeb; border-color: #dbb8b2; }
+.entity-actions { align-items: center; padding-block: .85rem; background: var(--page); }
+.entity-status, .entity-hint, .entity-sample, .entity-origin { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+.entity-hint, .entity-sample { flex-basis: 100%; }
+.entity-sample { border-inline-start: 2px solid var(--gold); padding-inline-start: .65rem; max-height: 7rem; overflow: auto; white-space: pre-line; color: var(--ink); }
+.entity-status { flex: 1 1 8rem; }
+.entity-status:empty { display: none; }
+.entity-error { color: var(--burgundy); font-weight: 600; }
+.entity-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: var(--entity-gap); }
+.entity-editor, .entity-preview, .entity-card { min-width: 0; }
+.entity-section { border: 1px solid var(--line); background: var(--paper); }
+.entity-section + .entity-section { margin-top: .75rem; }
+.entity-section > summary, .entity-component-row > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: .65rem .85rem;
+  font-size: 1rem;
+  font-weight: 550;
+}
+.entity-section > summary:hover, .entity-component-row > summary:hover { background: var(--reference-tint); }
+.entity-section[open] > summary { background: var(--reference-tint); border-left: 3px solid var(--green); }
+.entity-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; padding: .85rem; }
+.entity-fields > :is(.entity-picker, .entity-tools, .entity-rows, .entity-abilities, .entity-field:has(textarea)) { grid-column: 1 / -1; }
+.entity-abilities { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .45rem; }
+.entity-abilities input { padding-inline: .35rem; }
+.entity-fields > .entity-tools { padding-top: .75rem; border-top: 1px solid var(--line); }
+.entity-rows:empty { display: none; }
+.entity-component-row { border-top: 1px solid var(--line); }
+.entity-component-row > summary { padding-inline: .2rem; font-size: .92rem; }
+.entity-component-row > .entity-fields { padding-inline: .2rem; grid-template-columns: minmax(0, 2fr) minmax(6rem, 1fr); }
+.entity-component-row .entity-danger { justify-self: start; }
+.entity-card { border-top: 2px solid var(--gold); }
+.entity-caption { align-items: center; justify-content: space-between; padding-block: .6rem; }
+.entity-caption > h2 { font-size: 1.1rem; margin: 0; font-weight: 550; }
+.entity-preview > .monster-parchment { margin: 0; }
+.entity-jump { display: none; }
+
+@media screen and (min-width: 980px) and (min-height: 640px) {
+  .entity-actions { position: sticky; top: 0; z-index: 3; }
+  .entity-editor :is(input, select, textarea, button, summary) { scroll-margin-block-start: 6rem; }
+  .entity-card { position: sticky; top: 5rem; overflow: auto; max-height: calc(100dvh - 6rem); padding-inline: .2rem; }
+}
+@media (max-width: 979px) {
+  .entity-layout { grid-template-columns: minmax(0, 1fr); }
+  .entity-jump { display: inline-block; margin-inline-start: auto; }
+}
+@media (max-width: 600px) {
+  .entity-shelf, .entity-fields { padding: .65rem; }
+  .entity-abilities { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .entity-picker .entity-field, .entity-shelf .entity-field { flex-basis: 100%; }
+  .entity-tools .entity-button, .entity-actions .entity-button { flex: 1 1 auto; }
+  .entity-actions .entity-status { order: 1; flex-basis: 100%; }
+  .entity-caption { gap: .4rem; }
+  .entity-origin { flex-basis: 100%; order: 1; }
+}
+@media (max-width: 380px) {
+  .entity-section .entity-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .entity-from-card, .entity-intro, .entity-shelf, .entity-actions, .entity-editor, .entity-caption { display: none !important; }
+  .entity-layout { display: block; }
+  .entity-card { border: 0; }
+}

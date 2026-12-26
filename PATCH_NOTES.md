@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-26 - Entity Builder
+
+- Choose **Open in Entity Builder** on a creature card to keep a personal copy with its selected options. Start from a blank creature or a manual entry, then copy individual abilities and actions from other creatures.
+- **Save entity** keeps the result in this browser without changing the manual. Use **Export JSON** and **Import JSON** to move an entity to another browser or to the local tabletop.
+- The GM can place independent copies from **Field guide → Saved entities**. Editing the saved creature leaves existing tokens alone.
+
 ## 2026-12-18 - Character sheets and rule links
 
 - Switching characters resets the damage amount, health pool and filters. Built characters start with automatic damage order.

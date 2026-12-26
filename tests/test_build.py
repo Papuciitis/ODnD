@@ -174,6 +174,21 @@ class BuildTests(unittest.TestCase):
         self.assertTrue((self.output / "character.html").is_file(),
                         "The build must include the character sheet, not just the compendium")
 
+    def test_entity_builder_includes_its_library_and_styles_in_both_reader_outputs(self):
+        normal = Assets((self.output / 'index.html').read_text(encoding='utf-8')).external
+        def asset(name):
+            matches = [item for item in normal if item.startswith('assets/' + name + '.') and item.endswith('.js')]
+            self.assertEqual(len(matches), 1, name)
+            return matches[0]
+        self.assertLess(normal.index(asset('monster-views')), normal.index(asset('entity-library')))
+        self.assertLess(normal.index(asset('entity-library')), normal.index(asset('entity-builder')))
+        self.assertLess(normal.index(asset('entity-builder')), normal.index(asset('app')))
+        self.assertTrue(any(item.startswith('assets/entity-builder.') and item.endswith('.css') for item in normal))
+        portable = (self.output / 'offline/index.html').read_text(encoding='utf-8')
+        for name in ('entity-library.js', 'entity-builder.js', 'entity-builder.css'):
+            source = (Path(__file__).resolve().parents[1] / 'web' / name).read_text(encoding='utf-8')
+            self.assertTrue(source in portable, name)
+
     def test_patch_notes_are_generated_from_the_shared_history_and_linked_on_both_pages(self):
         notes = (self.output / "patch-notes.html").read_text(encoding="utf-8")
         history = (builder.ROOT / 'PATCH_NOTES.md').read_text(encoding='utf-8').splitlines()
