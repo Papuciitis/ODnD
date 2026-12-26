@@ -28,18 +28,19 @@ function options(labels) {
   return [...unique.values()].sort(names.compare).map(label => [label, label]);
 }
 
-function creature(entry, views) {
+function creature(entry, views, entity) {
   const meta = views.metadata(entry);
   const family = views.family(entry);
   const themes = views.themes(entry);
   // The reader treats a named custom type as both its own label and an unknown type.
   const types = meta.types;
   const keywords = [
-    entry.name, entry.keywords, entry.details?.keywords, entry.details?.tags,
+    entry.name, entry.group, entry.keywords, entry.details?.keywords, entry.details?.tags,
     meta.summary, meta.type, meta.size, meta.alignment, meta.cr, family, ...themes
   ];
   return {
-    entry, kind: 'monster', id: monsterId(entry), name: entry.name,
+    entry, name: entry.name,
+    ...(entity ? {kind: 'entity', id: entity.id, entityRevision: entity.revision} : {kind: 'monster', id: monsterId(entry)}),
     types, type: meta.type, typeKey: normalize(meta.type), size: meta.size,
     cr: meta.cr.replace(/\s*\([^)]*\)$/, ''), challenge: meta.challenge,
     family, themes, search: normalize(keywords.flat().join(' ')),
@@ -48,8 +49,9 @@ function creature(entry, views) {
 }
 
 export class Bestiary {
-  constructor(entries, views) {
-    this.rows = entries.map(entry => creature(entry, views)).sort(byName);
+  constructor(entries, views, entities = []) {
+    const templates = entries.map(entry => creature(entry, views));
+    this.rows = templates.concat(entities.map(row => creature(row.entry, views, row))).sort(byName);
     this.challenge = views.challenge;
     const types = new Map();
     const ratings = new Map();
@@ -72,7 +74,7 @@ export class Bestiary {
     };
   }
 
-  find(filters = {}, query = '') {
+  find(filters = {}, query = '', kind = 'all') {
     const words = searchTerms(query);
     const type = normalize(filters.type);
     const theme = normalize(filters.theme);
@@ -82,6 +84,7 @@ export class Bestiary {
     const cr = this.challenge(filters.cr);
     if (rated && cr === null && filters.cr !== 'unrated') return [];
     const matches = this.rows.filter(row =>
+      (kind === 'all' || kind === row.kind) &&
       (!type || type === 'all' || row.types.includes(type) || row.typeKey === type) &&
       (!theme || row.themeKeys.includes(theme)) &&
       (!family || row.familyKey === family) &&

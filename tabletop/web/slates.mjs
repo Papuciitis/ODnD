@@ -57,11 +57,16 @@ export class Slates {
       catch(error){notify(error.message,true);}
     });
     this.refreshCompendium=event=>{
+      if(event.type==='focus' || (event.key && event.key===this.compendium.catalog?.entities?.storageKey)){
+        if(this.groups.get('data').active==='compendium')this.compendium.activate(this.connected);
+        return;
+      }
       if(event.key!==null && ![SHEETS_KEY,MONSTERS_KEY,'vara.magic-items.v1'].includes(event.key))return;
       if(event.key!==SHEETS_KEY)this.compendium.invalidate();
       if(this.groups.get('data').active==='compendium')this.compendium.render(this.connected);
     };
     window.addEventListener('storage',this.refreshCompendium);
+    window.addEventListener('focus',this.refreshCompendium);
   }
   tabs(id,title,host,entries,active) {
     const header=el('div','slate-heading');header.append(el('h2','',title));
@@ -82,7 +87,7 @@ export class Slates {
   show(id,key) {
     const group=this.groups.get(id);if(!group?.panels.has(key))return;group.active=key;
     for(const [name,node] of group.buttons){node.setAttribute('aria-selected',String(name===key));node.tabIndex=name===key?0:-1;group.panels.get(name).hidden=name!==key;}
-    if(id==='data' && key==='compendium')this.compendium.render(this.connected);
+    if(id==='data' && key==='compendium')this.compendium.activate(this.connected);
   }
   showEvents(){
     this.layout?.setCollapsed('left',false);this.show('campaign','events');
@@ -103,7 +108,10 @@ export class Slates {
     this.partyReports?.destroy();
     this.studio?.stop();
     this.compendium?.resetSession();
-    if(this.refreshCompendium)window.removeEventListener('storage',this.refreshCompendium);
+    if(this.refreshCompendium){
+      window.removeEventListener('storage',this.refreshCompendium);
+      window.removeEventListener('focus',this.refreshCompendium);
+    }
   }
   mountSpatialControls(scene){
     const walls=el('details','inspector-section wall-controls');walls.setAttribute('data-dm','');this.wallsSection=walls;
@@ -402,30 +410,35 @@ export class Slates {
         return;
       }
       if(view.self.role!=='dm')throw new Error('The GM places compendium templates.');
-      const references=await loadReferences();if(!current())return;
+      const entity=source.kind==='entity',monster=entity || source.kind==='monster';
       let stats,name;
-      if(source.kind==='monster'){
-        const entry=(await this.tools.sources.monsters()).find(entry=>monsterId(entry)===source.id);
+      if(monster){
+        const entry=entity?this.compendium.entityEntry(source):(await this.tools.sources.monsters()).find(entry=>monsterId(entry)===source.id);
         if(!current())return;
         if(!entry)throw new Error('This monster is no longer in the compendium.');
         if(monsterHP(entry.details.hp))stats=monsterStats(entry);
         else{
-          const input=prompt(entry.name+' HP: '+entry.details.hp+'\nEnter maximum HP for this encounter:','');
+          const input=prompt(entry.name+' HP: '+(entry.details.hp || 'unknown')+'\nEnter maximum HP for this encounter:','');
           if(input===null)return;
           const hp=Number(input);if(!Number.isInteger(hp) || hp<1 || hp>999999)throw new Error('Enter maximum HP as a whole number from 1 to 999999.');
           stats=monsterStats({...entry,details:{...entry.details,hp}});stats.statblock.encounterOverrides=['maxHp'];
         }
+        // A saved entity is a combat snapshot. Keep its browser key and recipe
+        // out of the room and never let later edits replace encounter stats.
+        if(entity)stats.statblock.sourceId='';
         name=entry.name;
       }else if(source.kind==='character'){
+        const references=await loadReferences();if(!current())return;
         const entry=this.tools.sources.characters().find(entry=>entry.id===source.id);
         if(!entry)throw new Error('This saved character is no longer available.');
         const normalized=references.rules.reconcile(entry);stats=characterStats(normalized,references.rules.derive(normalized),references.catalog,references.rules.metadata);name=entry.name;
       }else throw new Error('Choose a character or monster from the compendium.');
       if(!current())return;
       const {x,y}=snapToken(scene,stats,position);
-      const id=crypto.randomUUID(),next=await this.command({type:'token.add',token:{...stats,id,name,x,y,kind:source.kind==='monster'?'monster':'hero',color:source.kind==='monster'?'#a35450':'#337c89'}});
+      const id=crypto.randomUUID(),next=await this.command({type:'token.add',token:{...stats,id,name,x,y,kind:monster?'monster':'hero',color:monster?'#a35450':'#337c89'}});
       if(!next || !current())return;
       this.selectToken(id);
+      if(entity){this.notify(name+' placed as an independent copy.');return;}
       await this.tools.sources.link(id,source.kind,source.id);
       if(!current())return;
       this.tools.render();this.notify(name+' placed and linked.');

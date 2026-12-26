@@ -28,7 +28,8 @@ export function loadReferences() {
       rules:globalThis.CharacterRules.create(metadata,sections),
       catalog:sections,
       monsters:sections.find(section=>section.key==='monsters')?.entries || [],
-      monsterViews:manifest.tabletopMonsterViews
+      monsterViews:manifest.tabletopMonsterViews,
+      entityLibrary:manifest.tabletopEntities
     };
   })().catch(error=>{references=null;throw error;});
   return references;
@@ -57,7 +58,16 @@ export class LocalSources {
     const [references, monsters] = await Promise.all([loadReferences(), this.monsters()]);
     if (!references.monsterViews) throw new Error('Rebuild the preview to load the field guide.');
     await import(new URL('../' + references.monsterViews, import.meta.url));
-    return {references, monsters, views: globalThis.MonsterViews};
+    // Only the GM's field guide needs the local entity library. A missing
+    // optional asset must leave the published templates available.
+    let entities;
+    if (references.entityLibrary) {
+      try {
+        await import(new URL('../' + references.entityLibrary, import.meta.url));
+        entities = globalThis.EntityLibrary;
+      } catch { /* The guide explains how to recover on the Saved entities tab. */ }
+    }
+    return {references, monsters, views: globalThis.MonsterViews, entities};
   }
   async monsters() {
     const base=(await loadReferences()).monsters;
