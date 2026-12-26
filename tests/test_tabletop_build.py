@@ -47,6 +47,11 @@ class TabletopBuildTests(unittest.TestCase):
                                  (Path(__file__).resolve().parents[1] / "web/branding" / name).read_bytes())
             manifest = json.loads((output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
             helpers = manifest["tabletopHelpers"]
+            entities = manifest["tabletopEntities"]
+            self.assertNotIn(entities, helpers, "Only the GM field guide needs the local entity library")
+            self.assertIn(entities, (output / "index.html").read_text(encoding="utf-8"))
+            self.assertEqual((output / entities).read_bytes(),
+                             (Path(__file__).resolve().parents[1] / "web/entity-library.js").read_bytes())
             classifier = manifest["tabletopMonsterViews"]
             self.assertNotIn(classifier, helpers, "Only the GM guide needs creature classification")
             self.assertEqual((output / classifier).read_bytes(),

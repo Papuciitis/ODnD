@@ -400,6 +400,26 @@ A creature marker does not track the creature when it moves. Each scene supports
 64 static markers with labels up to 120 characters. Replacing the map clears its
 map-anchored walls, free lights and markers.
 
+### Personal creatures in Entity Builder
+
+The GM can open **Field guide → Entity Builder** in a second tab. Start from a
+blank creature, use **Build a copy** on a template or open a configured card
+in the manual. Edit the stats, copy individual traits and actions from other
+creatures and select any material options in the live preview. **Save entity**
+keeps the result in a separate library in this browser.
+
+In **Field guide → Saved entities**, drag a card onto the map or choose **Place**.
+Each token gets its own combat stats and rules. Editing or deleting the library
+entry leaves existing encounters alone. The room does not receive the library,
+its row IDs or the original recipe. Treat conditional rules as GM reminders.
+When a card has no usable maximum HP, enter one for the encounter.
+
+The published site and a local game have different browser storage. Use
+**Export JSON** on the first site, then **Import JSON** and **Save entity**
+in the builder opened from the game. An import always starts a new draft.
+A campaign backup contains the placed tokens. Keep exported files for the
+reusable originals.
+
 ### Token resources, statblocks and privacy
 
 Select a token to edit its HP in the larger panel below the map. In the inspector,

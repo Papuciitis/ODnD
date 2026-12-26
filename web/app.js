@@ -305,6 +305,9 @@
         countLabel.setAttribute("aria-label", countText(count));
         shelf.append(anchor);
       }
+      if (globalThis.EntityBuilder && keys.includes("monsters") && sectionByKey.has("monsters")) {
+        shelf.append(link("Entity Builder", entityRoute, "panel-link entity-shelf-link"));
+      }
       grid.append(shelf);
     }
     reader.append(header, grid);
@@ -504,6 +507,7 @@
     if (section.key === "monsters") {
       const references = el("nav", "related monster-reference-links");
       references.setAttribute("aria-label", "Monster manual references");
+      if (globalThis.EntityBuilder) references.append(link("Entity Builder", entityRoute, "text-link"));
       references.append(link("Many Dudes — Dwarf builder", {section:"rules",entry:"Many Dudes — Dwarf builder"}, "text-link"));
       if (monsterViews && !monsterHome) references.append(link("Browse themes & settings", base, "text-link"));
       references.append(link("Pending reviews", {section:"geomancy-review"}, "text-link"));
@@ -1138,8 +1142,57 @@
     block.append(list);
     return block;
   }
+  // A rendered card owns its current choices. Only the source reference goes in
+  // the URL. Carry this exact copy across navigation, including review-only cards.
+  const entityRoute = {section: "monsters", view: "entities"};
+  let pendingEntity, entityPage;
+  function showEntityBuilder(section, params) {
+    const title = "Entity Builder";
+    crumbs([[section.title, {section:section.key}], [title, null]]);
+    reader.className = "entity-page";
+    reader.append(heading(title));
+    const handoff = pendingEntity;
+    pendingEntity = null;
+    const initialEntry = handoff?.hash === location.hash ? handoff.entry
+      : params.base ? section.entries.find(item => globalThis.MonsterEditor.id(item) === params.base) : undefined;
+    if (params.base && !initialEntry) {
+      reader.append(el("p", "state-message", "This base creature is unavailable. Choose another from the manual or start with a blank creature."));
+    }
+    const root = globalThis.EntityBuilder.mount({
+      entries: section.entries, initialEntry, initialRowId: params.entity,
+      onSaved: id => {
+        if (entityPage?.root !== root) return;
+        const hash = href({...entityRoute, entity:id});
+        history.replaceState(null, "", hash);
+        entityPage.hash = hash;
+      }
+    });
+    entityPage = {root, hash:location.hash};
+    reader.append(root);
+  }
+  window.addEventListener("beforeunload", event => {
+    if (entityPage?.root.isDirty?.()) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  });
   function monsterBlock(entry, depth = 2, titleOptions = {}) {
-    if (monsterViews) return monsterViews.statblock(entry, {el, renderValue, link, prose, depth, showTitle:true, ...titleOptions});
+    if (monsterViews) {
+      let current = entry;
+      const block = monsterViews.statblock(entry, {el, renderValue, link, prose, depth, showTitle:true,
+        onConfigurationChange: configured => { current = configured; }, ...titleOptions});
+      if (globalThis.EntityBuilder && sectionByKey.has("monsters")) {
+        const copy = el("button", "button-link entity-from-card", "Open in Entity Builder");
+        copy.type = "button";
+        copy.addEventListener("click", () => {
+          const route = {...entityRoute, base:globalThis.MonsterEditor.id(entry)};
+          pendingEntity = {hash:href(route), entry:current};
+          openFilters(route);
+        });
+        (block.querySelector(".monster-core") || block).append(copy);
+      }
+      return block;
+    }
     const block = el("div", "stat-block");
     if (titleOptions.titleRoute) {
       const title = el("h" + Math.min(depth, 6), "monster-stat-name");
@@ -1640,6 +1693,14 @@
   }
   const focusStillOwned = previous => document.activeElement === previous || !previous?.isConnected && document.activeElement === document.body;
   async function draw() {
+    if (entityPage && !entityPage.root.canLeave()) {
+      history.replaceState(null, "", entityPage.hash);
+      picker.value = "monsters";
+      search.value = "";
+      return false;
+    }
+    entityPage = null;
+    if (pendingEntity?.hash !== location.hash) pendingEntity = null;
     closeEntryPreview();
     const version = ++drawVersion;
     const previousFocus = document.activeElement;
@@ -1699,6 +1760,7 @@
       reader.className = "";
       byId("announcement").textContent = "";
       if (searching) globalResults(params);
+      else if (section?.key === "monsters" && params.view === "entities" && globalThis.EntityBuilder) showEntityBuilder(section, params);
       else if (section && (params.entry || params.entryId)) {
         if (entry) {
           reader.className = "article";

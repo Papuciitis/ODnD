@@ -82,8 +82,10 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       });
     }
     async function pageFor(room,key=room.key,role='dm',viewport={width:1440,height:1000}){
-      const context=await browser.newContext({viewport});
-      await context.addInitScript(saved=>localStorage.setItem('vara.tabletop.sessions.v1',JSON.stringify([saved])),record(room,key,role));
+      // Seed the table's origin once. A context-wide script also runs in
+      // transient blank documents opened by the builder, without a storage origin.
+      const saved={name:'vara.tabletop.sessions.v1',value:JSON.stringify([record(room,key,role)])};
+      const context=await browser.newContext({viewport,storageState:{cookies:[],origins:[{origin:app.url,localStorage:[saved]}]}});
       const page=await context.newPage();observe(page);await exposeBoard(page);
       await page.goto(app.url+'/tabletop/#room='+room.view.id);
       await page.locator('#game-status').filter({hasText:'Local preview connected'}).waitFor();
@@ -175,6 +177,8 @@ const clone=value=>JSON.parse(JSON.stringify(value));
 
     await family('Custom lobby and shared campaign artwork, banner crop, editable captions and Lexend',()=>
       require('./artwork-flow.cjs')({app,browser,create,pageFor,observe,output,state}));
+    await family('GM builds an entity and places independent encounter copies',()=>
+      require('./entity-flow.cjs')({create,pageFor,state,panel,point,command,settled,observe}));
     await family('GM atlas, connected room fill, door joins, context traits, cut and undo',()=>
       require('./atlas-flow.cjs')({create,pageFor,state,panel,point,clickMap,drag,output}));
 

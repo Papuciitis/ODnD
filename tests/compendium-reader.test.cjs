@@ -3065,3 +3065,60 @@ test('ability proposal with a spell conversion shows both in list and page views
   }
   assert.equal(h.reader.querySelector('h1').textContent,'Fey step');
 });
+
+function entityReader(data) {
+  const h=boot(data),mounted=[];
+  h.context.EntityBuilder={
+    mount(options){
+      const root=h.document.createElement('section');
+      root.className='entity-builder';root.canLeave=()=>true;
+      mounted.push({...options,root});return root;
+    }
+  };
+  return {h,mounted};
+}
+
+test('entity builder opens from home and the monster manual, and supports direct GM links',async()=>{
+  const goblin=entry('Paper goblin','Scouts',{id:'scout-a',hp:12});
+  const {h,mounted}=entityReader({monsters:[goblin],spells:[]});await settle();
+  const home=h.link('Entity Builder');assert.ok(home);
+  assert.deepEqual(h.calls,[],'Showing a shortcut must leave the manual lazy');
+  await h.route('#section=monsters');
+  const link=h.link('Entity Builder');assert.equal(link.href,home.href);
+  await h.route(link.href);
+  assert.equal(h.document.title,'Entity Builder · ODnD');
+  assert.equal(mounted.at(-1).entries[0].name,goblin.name);
+  assert.equal(mounted.at(-1).initialEntry,undefined);
+  await h.route(link.href+'&base=id%3Ascout-a');
+  assert.equal(mounted.at(-1).initialEntry.details.hp,12);
+  await h.route(link.href+'&entity=local-7');
+  assert.equal(mounted.at(-1).initialRowId,'local-7');
+  assert.deepEqual(h.calls,['monsters']);
+  const {root,onSaved}=mounted.at(-1);
+  onSaved('local-8');assert.equal(h.hash,link.href+'&entity=local-8');
+  root.canLeave=()=>false;
+  await h.route('#section=spells');
+  assert.equal(h.reader.querySelector('.entity-builder'),root);
+  assert.equal(h.hash,link.href+'&entity=local-8');
+  assert.deepEqual(h.calls,['monsters']);
+  root.canLeave=()=>true;
+  await h.route('#section=monsters');assert.equal(h.reader.querySelector('.entity-builder'),null);
+  onSaved('local-9');assert.equal(h.hash,'#section=monsters');
+});
+
+test('the configured review golem reaches Entity Builder without changing the source or eager loading',async()=>{
+  const fixture=golemBuilderFixture(),{h,mounted}=entityReader(fixture.data);
+  const original=JSON.stringify(fixture.data);
+  await h.route('#'+new URLSearchParams({section:'geomancy-review',entry:fixture.golem.name,group:fixture.golem.group}));
+  const card=h.reader.querySelector('.geomancy-review-builder');
+  const check=card.querySelector('.monster-infusion-choice');check.click();assert.equal(check.checked,true);
+  assert.equal(h.calls.includes('monsters'),false);
+  const edit=card.querySelector('.entity-from-card');assert.ok(edit);edit.click();
+  await h.route(h.hash);
+  assert.equal(mounted.length,1);
+  const copy=mounted[0].initialEntry;
+  assert.equal(copy.name,fixture.profile.name);
+  const chosen=h.context.MonsterViews.materialConfiguration(copy.details.material_options,copy.details.material_selection,copy.details.material_configuration).chosen;
+  assert.equal(chosen.length,1);assert.equal(check.getAttribute('aria-label'),'Add '+chosen[0].name+' infusion');
+  assert.equal(JSON.stringify(fixture.data),original);
+});

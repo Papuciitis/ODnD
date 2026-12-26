@@ -61,14 +61,15 @@ def image_assets(template, web, output_dir=None):
     return re.sub(r'<(?:img|link)\b[^>]*>', replace_tag, template, flags=re.IGNORECASE)
 
 
-def render_page(page, stylesheet, scripts, catalog_script):
+def render_page(page, stylesheet, scripts, catalog_script, extra_styles=()):
     web = ROOT / "web"
     template = image_assets((web / page).read_text(encoding="utf-8"), web)
-    styles = (web / stylesheet).read_text(encoding="utf-8")
-    template = inline_asset(
-        template, rf'<link\b[^>]*\bhref=["\'](?:\./)?{re.escape(stylesheet)}["\'][^>]*>',
-        f"<style>\n{styles}\n</style>", stylesheet, page,
-    )
+    for name in (stylesheet, *extra_styles):
+        styles = (web / name).read_text(encoding="utf-8")
+        template = inline_asset(
+            template, rf'<link\b[^>]*\bhref=["\'](?:\./)?{re.escape(name)}["\'][^>]*>',
+            f"<style>\n{styles}\n</style>", name, page,
+        )
     # Move inline scripts to the end of the body. Browsers ignore defer on inline scripts.
     inline = [catalog_script]
     for name in ("catalog-loader.js", *scripts):
@@ -184,20 +185,21 @@ def _build_into(output_dir):
         manifest["sections"].append({"key": section["key"], "title": section["title"],
             "count": len(section["entries"]), "url": hashed_file(
                 output_dir, "data", section["key"], "json", json_text(section))})
-    pages = (("index.html", "styles.css", ("rules-config.js", "popup-dismissal.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "class-skill-tree.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "review-feedback.js", "creature-cr.js", "creature-abilities.js", "many-dudes.js", "many-dudes-ui.js", "app.js")),
+    pages = (("index.html", "styles.css", ("rules-config.js", "popup-dismissal.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "class-skill-tree.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "review-feedback.js", "creature-cr.js", "creature-abilities.js", "many-dudes.js", "many-dudes-ui.js", "entity-library.js", "entity-builder.js", "app.js")),
              ("character.html", "character.css", ("rules-config.js", "popup-dismissal.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "rule-presentation.js", "character-conditions.js", "character-ability-scores.js", "character-state.js", "character-effects.js",
               "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-selections.js", "character-training.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-checks.js", "character-vision.js", "character-actions.js", "character-builder.js", "character-drafts.js", "character.js")))
     assets = {'rules-config.js': manifest['configuration']}
     for page, stylesheet, scripts in pages:
         normal = (ROOT / "web" / page).read_text(encoding="utf-8")
-        for name in (stylesheet, "catalog-loader.js", *scripts):
+        extra_styles = ("entity-builder.css",) if page == "index.html" else ()
+        for name in (stylesheet, *extra_styles, "catalog-loader.js", *scripts):
             if name not in assets:
                 source = (ROOT / "web" / name).read_text(encoding="utf-8")
                 asset = Path(name)
                 assets[name] = hashed_file(output_dir, "assets", asset.stem, asset.suffix[1:], source)
             normal = normal.replace(f'"{name}"', f'"{assets[name]}"')
         write_page(output_dir / page, image_assets(normal, ROOT / 'web', output_dir))
-        write_page(output_dir / "offline" / page, render_page(page, stylesheet, scripts, catalog_script))
+        write_page(output_dir / "offline" / page, render_page(page, stylesheet, scripts, catalog_script, extra_styles))
     notes = (ROOT / "web/patch-notes.html").read_text(encoding="utf-8").replace("<!-- PATCH_NOTES_CONTENT -->", patch_notes_html())
     write_page(output_dir / "patch-notes.html", image_assets(
         notes.replace('"styles.css"', f'"{assets["styles.css"]}"'), ROOT / 'web', output_dir))
@@ -237,6 +239,7 @@ def _build_into(output_dir):
         manifest["tabletopHelpers"].append(assets["monster-editor.js"])
         # Only the GM's field guide needs the reader's monster classification.
         manifest["tabletopMonsterViews"] = assets["monster-views.js"]
+        manifest["tabletopEntities"] = assets["entity-library.js"]
     write_page(output_dir / "data/catalog-manifest.json", json_text(manifest))
 
 
