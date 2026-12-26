@@ -93,9 +93,14 @@ test('directory creation failure leaves the existing committed room untouched',a
 
 test('RoomService queues the next mutation and view behind a pending durable replacement',async t=>{
   const h=await fixture(t),entered=deferred(),release=deferred(),actualRename=fs.rename;let attempts=0,firstSettled=false,secondSettled=false,viewSettled=false;
+  // A real file lock can add retries on top of the injected failure.
+  // Count successful replacements separately so a duplicate commit still fails.
+  const committed=[],systemFailures=[];
   const {calls}=boundary(t,h.folder,{rename:async(from,to)=>{
     if(attempts++===0){entered.resolve();await release.promise;throw fault('EPERM');}
-    return actualRename(from,to);
+    try{await actualRename(from,to);}
+    catch(error){systemFailures.push(error.code);throw error;}
+    committed.push(from);
   }});
   try{
     const first=h.service.command(h.key,{type:'chat.send',text:'First'}).then(view=>{firstSettled=true;return view;});await entered.promise;
@@ -108,7 +113,15 @@ test('RoomService queues the next mutation and view behind a pending durable rep
     }finally{release.resolve();}
     const [a,b,view]=await Promise.all([first,second,viewing]);
     assert.equal(a.revision,h.before.revision+1);assert.equal(b.revision,a.revision+1);assert.equal(view.revision,b.revision);
-    assert.equal(calls.rename.length,3);assert.equal(calls.writeFile.length,2);
+    assert.equal(calls.writeFile.length,2);
+    const files=calls.writeFile.map(([file])=>file);
+    assert.notEqual(files[0],files[1]);
+    assert.deepEqual(committed,files);
+    assert.ok(systemFailures.every(code=>['EPERM','EBUSY','EACCES'].includes(code)));
+    assert.equal(calls.rename.length,3+systemFailures.length);
+    assert.ok(calls.rename.every(([from,to])=>files.includes(from)&&to===h.store.filename('room')));
+    for(const file of files)assert.ok(calls.rename.filter(([from])=>from===file).length<=4);
+    if(systemFailures.length)t.diagnostic('Filesystem retries: '+systemFailures.join(', '));
     const raw=await h.store.get('room');assert.deepEqual(chats(raw),['First','Second']);assert.equal(raw.revision,b.revision);
   }finally{release.resolve();t.mock.restoreAll();}
 });
