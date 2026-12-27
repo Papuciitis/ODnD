@@ -328,7 +328,7 @@ entries:
         * -1 penalty to AC and saves.
         * Lose the ability to speak a language of the caster's choice.
 
-        You can place only one Lesser Curse on a given creature at a time, regardless of which effect you choose. If the creature critically fails the save, the duration becomes permanent.
+        You can have only one Lesser Curse on a given creature at a time. When you place a new one on that creature, it replaces your previous curse, regardless of which effect you choose. If the creature critically fails the save, the new curse is permanent.
   - source_spell: blight
     name: Wither
     group: Arcane spells
@@ -517,9 +517,9 @@ entries:
       duration: Concentration
       range: 60 ft
       effect: |-
-        As a full-round action, enter a mental battle within the target in order to charm and twist their mind. At the start of the target's turns, until the spell ends, the target must make a Wisdom save. At the start of your turn, make a normal concentration check to extend the charm by 1 round and force the target to repeat the save on its next turn.
+        As a full-round action, enter a mental battle within the target in order to charm and twist their mind. At the start of each of its turns, the target must make a Wisdom save. On a success, the spell ends immediately. While the spell lasts, make a normal concentration check at the start of each of your turns to extend the charm by 1 round.
 
-        If at any time the target fails, they are subject to one of the following effects:
+        On a failed Wisdom save, the target suffers one of the following effects.
 
         * The target takes 7d8 psychic damage. If this reduces a target to 0 HP, they are cursed and beset by a permanent reality illusion of your choice (Subject to the GM.)
         * The target acts and behaves as you desire for the next 1d6 turns. On critical failure, this becomes minutes.

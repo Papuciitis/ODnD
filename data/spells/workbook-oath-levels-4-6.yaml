@@ -446,8 +446,13 @@ entries:
     types: [conjuration, divination]
     casting: 10 minute ritual
     components: "Verbal, somatic"
+    range: Unlimited
     effect: |-
-      As a 10 minute ritual, attempt to see a vision of a target location, or target character's location. You will gain a 1 minute vision of the location as a spirit. You can walk around as you would normally, cannot otherwise cast or act, and cannot see life, objects that are not static most of the time(silverware, chairs, living creatures, fire, water, and the tips of swaying trees) but can attempt to scout out and examine the area. If a scrying negating effect is in place, your vision walk is cast out to a far distance from the target object.
+      Choose a location or a character whose location you want to see. There is no distance limit. After the 10-minute ritual, you see the location as a spirit for 1 minute.
+
+      You can walk around at your normal speed and examine the area. You cannot cast spells or take other actions. You cannot see living things or things that regularly move, such as silverware, chairs, fire, water or the tips of swaying trees.
+
+      If an effect prevents scrying there, your vision begins far from the target.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells

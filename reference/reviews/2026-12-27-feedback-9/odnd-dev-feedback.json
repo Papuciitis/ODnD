@@ -1,0 +1,175 @@
+{
+  "kind": "vara.pending-review-feedback",
+  "version": 2,
+  "records": [
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Frostsworn Oath",
+      "decision": "more-review",
+      "notes": "the limit should be up to your charisma bonus (min 1) for how many oath-like spells you can bind yourself to. \nand the limit for favor dice should be your wisdom total. the class interusability question is moot as all resources that have the same name are interusable. 1 dice for 1 block. you just count how many you have you dont roll them.\n\nas for the lock, yes it should be listed as permanent spell slot lock in components. losing the lock is possible by somehow breaking the oath, sure.\n\nwith all that in mind draft the new spell."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Geomancy",
+      "decision": "approved",
+      "notes": "no no this is fine now. the example here doesnt show it but the actual spell shows it now"
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Hold",
+      "decision": "more-review",
+      "notes": "no its bad. how can it pass a turn but do an action? It must make a save at the start of its turn as an action, passing the rest of its turn on a failure. do that."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Lesser Curse",
+      "decision": "approved",
+      "notes": "it gets replaced with a new one."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Miasma Cloud",
+      "decision": "approved",
+      "notes": "yup"
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Mind Override",
+      "decision": "more-review",
+      "notes": "if the target succeeds, it should end the spell."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Minor Invisibility",
+      "decision": "approved",
+      "notes": "yeah its good now."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Moon Presence",
+      "decision": "approved",
+      "notes": "yup"
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Phantasmal Force",
+      "decision": "approved",
+      "notes": "yes and yes, its good as is."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Polarize",
+      "decision": "approved",
+      "notes": "its good approved."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Power Word: Audience",
+      "decision": "approved",
+      "notes": "its good."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Primordial Roar",
+      "decision": "approved",
+      "notes": "good"
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Pseudolycanthropy",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Resurrect",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Seismic Echo",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Shield of Dawn",
+      "decision": "approved",
+      "notes": "casting time should just be action. but otherwise its good."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Shielding Force",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Spirit Sight",
+      "decision": "more-review",
+      "notes": "there is no distance limit"
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Stillness",
+      "decision": "",
+      "notes": "no thats a mistake. change it to be above lvl 2. otherwise its approved."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Stoneshell",
+      "decision": "more-review",
+      "notes": "its mean to be 3d6."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Summon Elemental",
+      "decision": "more-review",
+      "notes": "moot question. the spell should not have the old stats there, as it has the associated monster cards. pls fix."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "The Great Mist",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Waypoint",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/spell-components.yaml",
+      "group": "Spell rule questions",
+      "name": "Wild Hair — Casting Components",
+      "decision": "approved",
+      "notes": "nah remove it. it shouldnt have the material component. "
+    }
+  ],
+  "requests": []
+}

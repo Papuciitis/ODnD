@@ -74,7 +74,7 @@ entries:
   - spells
   - id
   - mystic_wild_hair
-  review_decision: The metadata audit preserved the current component requirements. The source does not support
-    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_decision: |-
+    Wild Hair requires only a verbal component.
   review_questions:
-  - The component field requires a material but does not identify it. What material is required, and is it consumed?
+  - Is the verbal component sufficient for Wild Hair?

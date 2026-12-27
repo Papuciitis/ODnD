@@ -769,3 +769,7 @@ Keep Living Wraps in review until the author settles rarity, price and attunemen
 Three approvals leave details unspecified. Beast Command has a tradition and upgrades, but no named school or components. Minor Telepathy still uses special casting and lacks an action cost for Mental Attack. Prayer of Life specifies a DC 20 Insight check for both participants without saying whether both must pass or how to combine their results. Keep these questions separate from the explicit combined-result rule for Resurrect.
 
 The proposed permanent Frostsworn Oath is recorded for review. The author has not settled the wider oath limits, unlocking rules or favor-die exchange. See the relevant Pending reviews cards for those details and the questions about the Frostblade Sovereign, Lesser Curse, Shield of Dawn and Seismic Echo.
+
+## 2026-12-27 - Feedback 9
+
+The Frostsworn Oath draft specifies how to release the slot by breaking the oath. Confirm the casting time and what happens to benefits and accumulated favor dice upon breaking it. Spirit Sight has no distance limit. The familiarity needed to choose a location or character remains unspecified. Both questions are on their review cards.

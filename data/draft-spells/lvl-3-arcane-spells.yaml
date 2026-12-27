@@ -295,52 +295,13 @@ entries:
   duration: instant
   range: 20 feet
   effect: |-
-    As an action, begin a ritual to summon an elemental that serves you for a day, or until it is destroyed or dispelled. The spell requires a gemstone which is consumed by the spell and becomes the center of the elemental. The gemstone must have a clear line from your person to the target summoning location.
+    As an action, begin the ritual. Choose a point within 20 feet with a clear line from you to that point. The spell consumes the gemstone, which becomes the elemental’s core.
 
-    During the ritual, you must invoke (spend slots/points/scroll, but not gain the effect of it) another spell or cantrip that contains or manipulates the appropriate element( subject to the GM ) on the gemstone. This determines the kind of elemental you summon. If no such spell or cantrip is cast, the ritual fails and this spell fizzles. An elemental of multiple elements can be summoned, if such magic is used (Subject to the GM.)
+    During the ritual, invoke another spell or cantrip that contains or manipulates the desired element. Cast it on the gemstone, spending its usual spell slot, points or scroll and forgoing its effect. The ritual fails if you invoke no such magic. The GM decides which magic qualifies and whether it can combine multiple elements.
 
-    Fire elementals
+    Use the linked Summoned Arcane Elemental card. Under Summon Elemental Differences, apply the changes for the element or elements you invoked. The elemental serves you for 1 day or until destroyed or dispelled.
 
-    * Base melee attack damage is increased by 1d6 fire.
-    * Has 1d6 fire contact damage.
-    * Gains Ranged Attack: Fire bolt +7, 1d12 fire, DC 14
-    * <b>Fire Immunity</b>
-
-    Earth elemental
-
-    * +2d6 max HP
-    * +2 strength
-    * +2 wisdom
-    * +3 to melee attack block DC
-
-    Lightning elemental
-
-    * Can make a melee attack as a bonus action.
-    * Can zap a creature within 30 feet as an action: DC 16 dexterity save, 3d6 lightning damage.
-    * Heals from receiving lightning damage.
-
-    Water elemental
-
-    * Melee attacks have reach II
-    * +2 Block
-    * +2 athletics checks
-    * Can block attacks for allies within melee range
-
-    Air elemental
-
-    * +10 movement speed.
-    * Can carry an item and cast a given scroll, uses own arcana.
-    * <b>Mundane Physical Damage Immunity</b>
-    * +2 dexterity
-
-    Blight elemental (acid/poison)
-
-    * Gains 1d8 acid contact damage.
-    * Critical hits cause targets to become poisoned until cured.
-    * Immune to necrotic damage.
-    * Explode on death, dealing 3d8 poison damage to all creatures in melee range. DC 16 dexterity save halves.
-
-    Note: An elemental created in this manner must roll a d100 if they are not dispelled or destroyed for a full day. On a 100, they remain alive in the current realm/plane, but are no longer bound to the caster or their will. On all other rolls they destabilize. Survivor elementals tend to undergo some form of arcane devolution for the sake of stabilization (Subject to the GM.)
+    If the elemental survives a full day without being dispelled, roll 1d100. On a 100, it stays on the current plane, free of your control. On any other result, it destabilizes. Survivors often undergo arcane devolution to stabilize themselves, at the GM’s discretion.
   summon_links:
   - monster: "Summoned Arcane Elemental"
   summon_source: dnd spreadsheet.xlsx / spells!M73

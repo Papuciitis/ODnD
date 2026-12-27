@@ -1,5 +1,14 @@
 # Patch notes
 
+## 2026-12-27 - Spell timing and summons
+
+- Hold uses the held creature’s action at the start of its turn. A failed save costs the rest of the turn. A successful Wisdom save ends Mind Override.
+- Applying another Lesser Curse to the same creature replaces your previous one. This applies to the 2nd-level Oath spell.
+- Shield of Dawn takes one action at dawn. Spirit Sight has unlimited range. Wild Hair requires only a verbal component.
+- Stillness adds one target per slot level above 2nd. Stoneshell grants at least 3d6 + 1 temporary health.
+- Find all six Summon Elemental variants on the linked Summoned Arcane Elemental card.
+- The revised 4th-level Frostsworn Oath is available in Pending reviews.
+
 ## 2026-12-27 - Spellbooks and creature magic
 
 - Geomancy has six checkboxes for learned effects. Save a separate selection on each character or creature. The Magical Guard starts with Pillar Resonance.

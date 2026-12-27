@@ -740,15 +740,20 @@ entries:
   traits:
   - name: "Summon Elemental Differences"
     description: |-
-      When created by Summon elemental: HP 4d8; speed 40 feet; STR modifier +3, WIS and CHA modifiers +2; Arcana and Perception +5; resistances: physical, mundane; immunities: poison, sickened, sleep and prone. Melee damage is 1d4 per native element of its kind.
+      When the Summon Elemental spell creates this creature, use 4d8 HP, speed 40 feet, a +3 Strength modifier, +2 Wisdom and Charisma modifiers, and +5 to Arcana and Perception. Its resistances are physical and mundane. It is immune to poison, Sickened, Sleep and Prone. Its melee attack deals 1d4 damage per native element. Apply the following changes for each element invoked.
+
+      * Fire. Melee attacks deal an extra 1d6 fire damage. Contact deals 1d6 fire damage. It gains the Fire Bolt ranged attack (+7, 1d12 fire damage, DC 14) and immunity to fire.
+      * Earth. Add 2d6 to maximum HP, 2 to Strength, 2 to Wisdom and 3 to the Block DC of its melee attacks.
+      * Lightning. It can make a melee attack as a bonus action. As an action it can zap a creature within 30 feet for 3d6 lightning damage (DC 16 Dexterity save). Lightning damage heals it.
+      * Water. Its melee attacks have Reach II. It gains +2 Block and +2 to Athletics checks. It can Block attacks for allies within its melee reach.
+      * Air. Its speed increases by 10 feet. It gains +2 Dexterity and immunity to mundane physical damage. It can carry an item and cast a scroll given to it using its own Arcana.
+      * Blight (acid or poison). Contact deals 1d8 acid damage. Its critical hits inflict Poisoned until cured. It is immune to necrotic damage. When it dies, it explodes, dealing 3d8 poison damage to all creatures in melee range. A successful DC 16 Dexterity save halves this damage.
   - name: Traits
     description: regeneration 3, elemental immunities
   properties: "Elemental knowledge: A summoned arcane elemental has a +5 bonus to Nature, Insight, and Athletics, and can speak with creatures that communicate in Primordial."
   actions:
   - name: Melee +6
     description: 1d6 + 3 damage of its elemental kind, DC 16
-  notes:
-  - "The existing spell's rules and embedded creature statistics take priority where they differ."
 - name: Tempest Rhythm Djinn
   group: Recovered creature concepts
   reference: GPT discussion / 2025-03-12 / Djinn Beats; recovered summaries in the 2026-11-27 monster conversation
