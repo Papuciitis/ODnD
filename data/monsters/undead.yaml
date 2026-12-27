@@ -809,14 +809,17 @@ entries:
   proficiency_bonus: '+3'
   senses: darkvision 60 ft., passive Perception 12
   languages: Common, Primordial
-  traits: []
+  traits:
+  - name: Frostbite
+    description: |-
+      Whenever the sovereign deals damage to a target with a weapon or ability, check the dice for that damage. If at least one cold or physical damage die rolled a 4 or higher, the target gains one instance of Frostbite, even if several dice qualify.
   actions:
   - name: Frostblade Slash
     description: |-
       Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d10 slashing plus 1d10 cold damage.
   - name: "Howling Storm (Recharge 5-6)"
     description: |-
-      A 15-ft.-radius sphere within 60 ft.; DC 15 Dexterity save. Failure: 3d8 cold damage; Chilled until the end of its next turn. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
+      Choose a point within 60 ft. Each creature in a 15-ft.-radius sphere centered on that point makes a DC 15 Dexterity save. It takes 3d8 cold damage on a failure or half as much on a success. This damage cannot be Blocked.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
@@ -1396,7 +1399,7 @@ entries:
 
       Components: somatic.
 
-      As an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.
+      As an action, cause yourself to become invisible. You remain invisible while standing still or moving up to 15 feet per turn. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.
   - source_spell: blight
     name: Wither
     group: Arcane spells
@@ -1570,7 +1573,7 @@ entries:
 
       Range: 30 feet.
 
-      Duration: 1 hour or combat, special.
+      Duration: Instantaneous.
 
       Components: verbal, somatic, 1 rest die.
 
@@ -3184,7 +3187,7 @@ entries:
 
       Components: somatic.
 
-      As an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.
+      As an action, cause yourself to become invisible. You remain invisible while standing still or moving up to 15 feet per turn. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.
   - source_spell: speak with dead
     name: Question Evil
     group: Oath spells
@@ -3365,15 +3368,15 @@ entries:
       attack/save modifiers still apply.
     level: '6'
     current_rule: |-
-      Casting: action or reaction.
+      Casting: action.
 
-      Range: special, 30 ft.
+      Range: 60 feet, 30-foot sphere.
 
-      Duration: instant.
+      Duration: Instantaneous initial damage, 3d6 minutes for the curse.
 
       Components: Verbal, Somatic.
 
-      As an action, force creatures within a 50 ft area within range to make a Wisdom or Charisma save. On a failed save they take 6d6 + casting bonus psychic damage.
+      As an action, choose a point you can see within 60 feet. Each creature in a 30-foot sphere centered on that point must make a Wisdom or Charisma save. On a failed save, it takes 6d6 + casting bonus psychic damage.
 
       Creatures must then take another Wisdom save. On a failure, they are cursed for 3d6 minutes. For the duration, they are blinded and distracted, and take 1d6 + casting bonus psychic damage at the start of their turn. Creatures that attempt and fail to remove the curse must make a Wisdom save to not contract it for another 3d6 minutes.
   size: Huge

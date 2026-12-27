@@ -763,3 +763,9 @@ Mistfolk Cursecaster's copied Palm of Force rule says a creature is "entering 15
 ## 2026-12-26 - Follow-up questions from feedback 7
 
 Keep Living Wraps in review until the author settles rarity, price and attunement. The Lash wording is settled. Beast Command and Enrich the Soil also remain proposals. Remaining mechanical questions include the ability and DC for Concussive Throw, Mental Attack's action cost, when Psychosis calls for a low-stat death save and how to combine Resurrect checks. See the current Pending reviews cards for the outstanding decisions. The ability archive holds unconverted ideas separately.
+
+## 2026-12-27 - Feedback 8
+
+Three approvals leave details unspecified. Beast Command has a tradition and upgrades, but no named school or components. Minor Telepathy still uses special casting and lacks an action cost for Mental Attack. Prayer of Life specifies a DC 20 Insight check for both participants without saying whether both must pass or how to combine their results. Keep these questions separate from the explicit combined-result rule for Resurrect.
+
+The proposed permanent Frostsworn Oath is recorded for review. The author has not settled the wider oath limits, unlocking rules or favor-die exchange. See the relevant Pending reviews cards for those details and the questions about the Frostblade Sovereign, Lesser Curse, Shield of Dawn and Seismic Echo.

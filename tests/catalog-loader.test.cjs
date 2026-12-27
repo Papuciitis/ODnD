@@ -10,7 +10,7 @@ function boot(failFirst = false) {
   const sections = [{key:'classes',title:'Classes',count:1,url:'data/classes.hash.json'}, {key:'monsters',title:'Monsters',count:1,url:'data/monsters.hash.json'}];
   const data = {'data/catalog-manifest.json':{version:'catalog-test',sections,builder:'data/builder.hash.json'},
     'data/classes.hash.json':{key:'classes',title:'Classes',entries:[{name:'Fighter'}]},
-    'data/monsters.hash.json':{key:'monsters',title:'Monsters',entries:[{name:'Imp'}]},
+    'data/monsters.hash.json':{key:'monsters',title:'Monsters',entries:[{name:'Imp'}],spellEffectLists:[{name:'Lamp',group:'Arcane spells',effects:['Glow']}]},
     'data/builder.hash.json':{classes:[{name:'Fighter'}]}};
   let failed = false;
   const context = vm.createContext({location:{protocol:'https:'}, fetch:async url => {
@@ -220,4 +220,11 @@ test('original file URL loads a script fallback and retains the URL for existing
   assert.equal(context.location.href,'file:///existing/site/character.html');
   assert.ok(context.DndCatalog.isLoaded('classes'));
   assert.equal((await context.DndCatalog.loadBuilder()).classes.length,0);
+});
+
+test('monster effect checklist loads with the manual and does not request the spell catalog',async()=>{
+  const {loader,requests}=boot();
+  const section=await loader.loadSection('monsters');
+  assert.deepEqual(section.spellEffectLists,[{name:'Lamp',group:'Arcane spells',effects:['Glow']}]);
+  assert.deepEqual(requests,['data/catalog-manifest.json','data/monsters.hash.json']);
 });

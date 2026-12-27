@@ -8,7 +8,7 @@ from odnd.reviews.geomancy_review import apply_geomancy_review, resolve_review_b
 from odnd.monsters.monster_themes import validate_monster_themes
 from odnd.monsters.monster_names import apply_monster_reference_names
 from odnd.catalog.rule_identities import entry_id
-from odnd.sources.spell_source import normalize_spell
+from odnd.sources.spell_source import attach_spell_effect_lists, normalize_spell
 
 
 SECTIONS = {
@@ -368,6 +368,7 @@ def _compile_data(data_dir: Path) -> list[dict]:
     extract_embedded_summons(sections)
     apply_monster_overrides(monster_overrides, sections)
     validate_monster_themes(sections)
+    attach_spell_effect_lists(sections)
     sections["classes"]["entries"].sort(key=lambda entry: entry["group"] != "Base class")
     apply_geomancy_review([], None, sections)
     from odnd.reviews.hex_review import apply_hex_review

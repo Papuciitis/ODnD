@@ -171,8 +171,8 @@ entries:
   types: [Transmutation, Arcane 6]
   casting: 6 full round actions.
   components: "verbal, somatic; a weapon to enchant; lock 2 rest dice; optionally spend 2 additional rest dice for the extra damage"
-  duration: 1 hour
-  range: duration
+  duration: 8 days
+  range: Touch
   effect: |-
     During a rest, you can lock 2 rest dice to grant a weapon a +3 enchantment and increase its damage dice by 1 size category. You can unlock and dispel enchantments during a rest.
 
@@ -186,10 +186,10 @@ entries:
   types: [Enchantment, Arcane 6]
   casting: 1 full round action
   components: verbal, somatic.
-  duration: instant
+  duration: Concentration
   range: 60 ft
   effect: |-
-    As a full-round action, enter a mental battle within the target in order to charm and twist their mind. At the start of the target's turns, until the spell ends, the target must make a wisdom save. At the start of your turn, make a concentration check to extend the charm by 1 round and force the target to repeat the save on its next turn.
+    As a full-round action, enter a mental battle within the target in order to charm and twist their mind. At the start of the target's turns, until the spell ends, the target must make a Wisdom save. At the start of your turn, make a normal concentration check to extend the charm by 1 round and force the target to repeat the save on its next turn.
 
     If at any time the target fails, they are subject to one of the following effects:
 

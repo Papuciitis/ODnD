@@ -129,14 +129,14 @@ entries:
   types: [Abjuration, Illusion, Oath 6]
   casting: "Action"
   components: "Verbal, somatic, 1 rest die."
-  range: 150 feet
+  range: Self, 500-foot radius
   duration: 1d8 rounds, concentration
   effect: |-
-    As an action, spend 1 rest die to silence an area within 150 ft of you for 1d8 rounds and concentrate. Creatures automatically fail verbal spell components, and all sonic damage is negated.
+    As an action, spend 1 rest die to silence a 500-foot radius centered on you for 1d8 rounds and concentrate. Creatures automatically fail verbal spell components, and all sonic damage is negated.
 
     For the duration you can speak and address all creatures within clearly.
 
-    You can end the spell prematurely and spend 1 extra rest die to cast a 4th or lower level spell of choice on all creatures that can hear within the area, applying its effect to all creatures within the area, or to extend to the entire 150 radius area.
+    You can end the spell early and spend 1 extra rest die to cast a spell of 4th level or lower on all creatures in the area that can hear you, or extend its effect to the entire 500-foot radius around you.
 
     Losing concentration abruptly deals 3d8 sonic damage to all creatures and deafens for 1d4 rounds.
 - name: "Power Word: Banish"
@@ -251,7 +251,7 @@ entries:
   casting: "Action"
   components: "Verbal, somatic, 1 rest die."
   range: 30 feet
-  duration: 1 hour or combat, special
+  duration: Instantaneous
   effect: |-
     As an action, spend 1 rest die and speak a word of power to attack a creature's soul directly, dealing 7d10 necrotic damage, and half as much on a successful Wisdom save.
 
@@ -266,9 +266,9 @@ entries:
   duration: "Full round action"
   range: "Touch"
   effect: |-
-    As a full-round action, attempt to revive a creature whose remains are mostly intact. Roll 1d6 when you cast the spell. If the creature died more than that many hours ago, the spell automatically fails.
+    As a full-round action, attempt to revive a creature whose remains are mostly intact. The creature must be willing to return. Roll 1d6 when you cast the spell. If the creature died more than that many hours ago, the spell automatically fails.
 
-    If the target is valid and the spell proceeds, the caster and target must make either an Insight or Religion check. If the result exceeds 30, the target returns to life with half its maximum HP. Its body and limbs are fully restored, and it is freed from curses and negative spells and conditions.
+    If the target is valid, you and the target each make an Insight or Religion check. If the combined result exceeds 30, the target returns to life with half its maximum HP. Its body and limbs are fully restored, and it is freed from curses and negative spells and conditions.
 
     Reaching beyond the veil is perilous and requires appeasing the spirits by spending 2 rest dice. To do so otherwise can invoke misfortune (Subject to the GM.)
 - name: "Today You Ascend!"

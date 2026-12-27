@@ -271,7 +271,34 @@
     result.details.material_selection=materialConfiguration(result.details.material_options,selected,result.details.material_configuration).selection;
     return result;
   }
+  function spellEffectChoices(section,refs,el,helpers,change){
+    const lists=helpers.spellEffectLists??globalThis.DND_CATALOG?.find(row=>row.key==="monsters")?.spellEffectLists;
+    refs.forEach((ref,index)=>{
+      const options=lists?.find(list=>list.name===ref.name&&list.group===ref.group)?.effects||[];
+      const selected=new Set(Array.isArray(ref.known_effects)?ref.known_effects:[]);
+      const unlisted=[...selected].filter(name=>!options.includes(name));
+      if(unlisted.length)section.append(el("p","monster-stat-line",ref.name+" known effects · "+unlisted.join(", ")));
+      if(!options.length)return;
+      const field=el("fieldset","spell-effect-choices"),legend=el("legend");
+      const count=()=>{legend.textContent=ref.name+" · "+(selected.size-unlisted.length)+" of "+options.length+" effects known";};
+      count();
+      field.append(legend,el("p","result-meta",helpers.spellEffectHelp||"Save this creature in Entity Builder to keep your choices."));
+      for(const name of options){
+        const label=el("label","spell-effect-choice"),input=el("input");
+        input.type="checkbox";input.value=name;input.checked=selected.has(name);
+        input.addEventListener("change",()=>{
+          if(input.checked)selected.add(name);else selected.delete(name);
+          count();change(index,[...selected]);
+        });
+        label.append(input,el("span","",name));field.append(label);
+      }
+      section.append(field);
+    });
+  }
   function statblock(entry,helpers={}){
+    // Keep the latest card configuration separate from both the catalog and its formatted presentation.
+    let current=entry;
+    function configure(next,key){current=next;helpers.onConfigurationChange?.(next,key);}
     const el=helpers.el||((tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=String(text);return node;});
     const depth=helpers.depth||2,heading=level=>"h"+Math.min(6,Math.max(2,level));
     const renderValue=(value,title="")=>helpers.renderValue?helpers.renderValue(value,depth+2,title):fallback(value);
@@ -435,6 +462,11 @@
       for(const {ref,label}of spellRows.values()){const row=el("div","monster-casting-list");if(label)row.append(el("strong","",label+": "));row.append(linked(ref.name));section.append(row);}
       const other=[...new Map(refs.filter(ref=>!visibleSpells.has(spellIdentity(ref))).map(ref=>[spellIdentity(ref),ref])).values()];
       if(other.length){const row=el("div","monster-casting-list");row.append(el("strong","","Known spells: "));for(const [index,ref]of other.entries()){if(index)row.append(el("span","",", "));row.append(spellLink(ref.name,ref));}section.append(row);}
+      spellEffectChoices(section,refs,el,helpers,(index,names)=>{
+        const next=JSON.parse(JSON.stringify(current));
+        next.details.spell_references[index].known_effects=names;
+        configure(next,"spell_references");
+      });
       if(d.metamagic)compact(section,"Metamagic",d.metamagic);
       body.append(section);
     }
@@ -504,7 +536,7 @@
             if(input.checked)selected.add(key);else selected.delete(key);
           }else input.checked=false;
           redraw();
-          if(JSON.stringify(config.selection)!==JSON.stringify(materialConfiguration(options,selected,policy).selection))helpers.onConfigurationChange?.(configuredEntry(entry,selected));
+          if(JSON.stringify(config.selection)!==JSON.stringify(materialConfiguration(options,selected,policy).selection))configure(configuredEntry(current,selected),"material_selection");
         });
         const name=helpers.link&&!upgrades?helpers.link(option.name,{section:"rules",entry:option.name,group:option.group||"Tarta Homebrewery - Materials"},"monster-material-link"):el("strong","",option.name);
         const toggle=el("label","monster-infusion-toggle");toggle.append(input);top.append(toggle,name);
@@ -537,7 +569,7 @@
       const section=el("section","monster-stat-section monster-additional-rule");section.setAttribute("data-field",key);section.append(el(heading(depth+1),"monster-section-heading",label(key)),(typeof value==="string"?ruleText(value):renderValue(value,label(key))));body.append(section);
     }
     if(sourceNotes.children.length>1)notes.append(sourceNotes);
-    if(Array.isArray(d.spell_references)&&d.spell_references.length){const spells=el("details","monster-stat-note monster-spell-references");spells.append(el("summary","","Current spell rules"));const list=el("ul","monster-spell-list");for(const reference of d.spell_references){const row=el("li");if(helpers.link)row.append(helpers.link(reference.name,{section:"spells",entry:reference.name,group:reference.group},"monster-spell-link"));else row.append(el("strong","",reference.name));if(reference.source_spell&&normalize(reference.source_spell)!==normalize(reference.name))row.append(el("span",""," (replaces "+reference.source_spell+")"));for(const[key,value]of Object.entries(reference))if(!["name","group","source_spell"].includes(key)&&present(value))fold(row,label(key),value,"monster-stat-note",spellReferenceValue);list.append(row);}spells.append(list);notes.append(spells);}
+    if(Array.isArray(d.spell_references)&&d.spell_references.length){const spells=el("details","monster-stat-note monster-spell-references");spells.append(el("summary","","Current spell rules"));const list=el("ul","monster-spell-list");for(const reference of d.spell_references){const row=el("li");if(helpers.link)row.append(helpers.link(reference.name,{section:"spells",entry:reference.name,group:reference.group},"monster-spell-link"));else row.append(el("strong","",reference.name));if(reference.source_spell&&normalize(reference.source_spell)!==normalize(reference.name))row.append(el("span",""," (replaces "+reference.source_spell+")"));for(const[key,value]of Object.entries(reference))if(!["name","group","source_spell","known_effects"].includes(key)&&present(value))fold(row,label(key),value,"monster-stat-note",spellReferenceValue);list.append(row);}spells.append(list);notes.append(spells);}
     const core=el("div","monster-core"),configurations=[],groups=new Map(['traits','actions','magic','items','lore'].map(key=>[key,[]]));
     core.append(header);if(upgrades)core.append(el(heading(depth+1),'monster-section-heading','Base Statistics'));core.append(lead);
     const classesOf=child=>String(child.className).split(' '),children=Array.from(body.children);

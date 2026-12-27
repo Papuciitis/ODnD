@@ -263,11 +263,11 @@ entries:
   effect: |-
     As an action, conjure a cloud of miasma from a flask of acid or poison, or a similar foul substance you have contained. Center the cloud at a point within 50 feet.
 
-    The cloud occupies a 20-foot sphere and can move over curves and through small cracks. You can spend a bonus action to move the cloud.
+    The cloud forms a sphere with a 20-foot radius and can move over curves and through small cracks. You can spend a bonus action to move the cloud up to your movement speed.
 
     A creature that starts its turn in the cloud takes 1d8 poison damage and makes a Constitution save. On a failure, it also takes 1d6 necrotic damage and becomes Sickened for 1 round.
   higher_levels: |-
-    For each slot level above 3rd, increase the size of the sphere by 5 feet, the spell's range by 10 feet, the necrotic damage by 1d6, and the Sickened duration by 1 round.
+    For each slot level above 3rd, increase the radius of the sphere by 5 feet, the spell's range by 10 feet, the necrotic damage by 1d6, and the Sickened duration by 1 round.
 - name: "Override Undead"
   id: arcane_override_undead
   group: arcane
@@ -337,7 +337,7 @@ entries:
 
     * Gains 1d8 acid contact damage.
     * Critical hits cause targets to become poisoned until cured.
-    * Immune to necrotic damage4d8
+    * Immune to necrotic damage.
     * Explode on death, dealing 3d8 poison damage to all creatures in melee range. DC 16 dexterity save halves.
 
     Note: An elemental created in this manner must roll a d100 if they are not dispelled or destroyed for a full day. On a 100, they remain alive in the current realm/plane, but are no longer bound to the caster or their will. On all other rolls they destabilize. Survivor elementals tend to undergo some form of arcane devolution for the sake of stabilization (Subject to the GM.)

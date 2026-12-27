@@ -46,6 +46,36 @@ function popupEditor(entry=creature(),withViews=false){
 }
 function popupGesture(target,start={clientX:0,clientY:0},end=start){target.dispatch('pointerdown',{button:0,pointerId:1,...start});target.dispatch('pointerup',{button:0,pointerId:1,...end});target.dispatch('click',{button:0,...end});}
 const editorField=(dialog,title)=>dialog.querySelectorAll('label').find(node=>node._text===title).querySelector('input');
+test('monster preview saves spell effect choices and infusion changes through a redraw and source export',()=>{
+  const source=creature(),ref={name:'Wind',group:'Sky',known_effects:['Cone'],current_rule:'Blow dust.'};
+  Object.assign(source.details,{spell_references:[ref],material_options:[{id:'ice',name:'Ice'}]});
+  const h=popupEditor(source,true);
+  h.context.DND_CATALOG=[{key:'monsters',spellEffectLists:[{name:'Wind',group:'Sky',effects:['Cone','Wave']}]}];
+  const dialog=h.open(),preview=()=>dialog.querySelector('.monster-editor-preview');
+  const choices=()=>preview().querySelector('.spell-effect-choices').querySelectorAll('input');
+  assert.ok(preview().querySelector('.spell-effect-choices'));
+  const wave=choices()[1];wave.checked=true;wave.dispatch('change');
+  const ice=preview().querySelector('input.monster-infusion-choice');ice.checked=true;ice.dispatch('change');
+  const hp=editorField(dialog,'Hit points');hp.value='23';hp.dispatch('input');
+  assert.deepEqual(choices().map(n=>n.checked),[true,true]);
+  const cone=choices()[0];cone.checked=false;cone.dispatch('change');
+  dialog.querySelector('form').dispatch('submit');
+  assert.equal(h.changes(),1);
+  const exported=copy(h.editor.sourceCollection(h.section,guards).entries[0]);
+  assert.deepEqual(exported.spell_references,[{...ref,known_effects:['Wave']}]);
+  assert.deepEqual(exported.material_selection,['ice']);
+  assert.deepEqual(ref.known_effects,['Cone']);
+});
+
+test('known spell effects must be a list of distinct nonempty names',()=>{
+  const editor=boot(),sample=creature();
+  for(const value of [null,false,'Gust',{},[{}],[2],[' '],['Gust','Gust']]){
+    sample.details.spell_references=[{name:'Wind',known_effects:value}];
+    assert.throws(()=>editor.validate(sample),/known.*effects/i,JSON.stringify(value));
+  }
+  sample.details.spell_references=[{name:'Wind',known_effects:[]}];
+  assert.deepEqual(copy(editor.validate(sample).details.spell_references),sample.details.spell_references);
+});
 function assertStaleEditorRejected(h,dialog,draftHp){
   const entries=copy(h.section.entries),backup=copy(h.editor.backup()),stored=[...h.storage];
   dialog.querySelector('form').dispatch('submit');

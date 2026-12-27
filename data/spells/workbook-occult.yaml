@@ -30,7 +30,7 @@ entries:
     components: "Somatic"
     range: "Self"
     effect: |-
-      As an action, awaken your eyes to the truth, granting you aurasign over things illuminated by the moon's light, as well as true sign through illusions and invisibility so long as the moon's light shines upon the thing you see. Lasts 4d10 rounds.
+      As an action, awaken your eyes to the truth for 4d10 rounds. You gain aura sight over things illuminated by moonlight and true sight through illusions and invisibility while moonlight shines on what you see.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
@@ -603,12 +603,12 @@ entries:
     components: "Verbal, somatic; a focus item for Charging Force only"
     range: 60ft
     effect: |-
-      As an action and bonus action, tap magic directly from a phantasmic source, and disperse it in one of the following ways:
+      Spend an action and a bonus action to project phantasmal force in one of the following forms. Each target makes a Strength or Dexterity save against your spell DC. On a failure, the target takes the listed force damage and is knocked prone. On a success, the target takes half damage and is not knocked prone.
 
-      * <b>Ray</b>: Project a ray of force, targeting all creatures, requiring a Dexterity or Strength check, dealing 3d10 force damage and knocking creatures prone on a failure, dealing only half on a success.
-      * <b>Cone</b>: Reduce range by half (rounded up). Project force in a cone, targeting all creatures, allowing for a Dexterity or Strength save, dealing 2d6 + casting bonus force damage to creatures and knocking them prone on a failure, and only dealing half damage on a success.
-      * <b>Surroundings</b>: Reduce range to 1/4 (rounded up). Project the force outwards, dealing 4d8 + casting mod force damage and knocking down all creatures that fail a Dexterity or Strength save, dealing only half damage on a success.
-      * <b>Charging Force</b>: Requires a focus item. The force moves outwards, crawling surfaces to the caster's liking, allowing the caster to select a chain of tiles to their liking, up to 1 tile per 5ft of spell. Creatures hit by the force and objects in the force's path take 2d6 + casting mod force damage and are knocked prone on a failure, and take only half on a success.
+      * <b>Ray</b> — Target all creatures in a ray. Damage is 3d10.
+      * <b>Cone</b> — Target all creatures in a cone with half the spell's range, rounded up. Damage is 2d6 + your casting bonus.
+      * <b>Surroundings</b> — Project force outward to one-quarter of the spell's range, rounded up. Target all creatures in the area. Damage is 4d8 + your casting modifier.
+      * <b>Charging Force</b> — Requires a focus item. Send a line of force crawling along surfaces. Choose a path of connected tiles, up to 1 tile per 5 feet of spell range. Target all creatures and objects in its path. Damage is 2d6 + your casting modifier.
 
       The caster can choose to make the damage nonlethal.
     higher_levels: |-

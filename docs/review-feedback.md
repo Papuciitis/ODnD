@@ -8,11 +8,15 @@ Use **Reset** beside Dev JSON, or **Reset Dev JSON** in Pending reviews, to star
 
 The new download is `odnd-dev-feedback.json`, with kind `vara.pending-review-feedback`, version `2`, the original `records` array and a separate `requests` array. Each request contains `section`, `entryId`, `source`, `group`, `name`, boolean `requested`, and plain-text `notes`. A false request explicitly records an unchecked entry and retains its previous note.
 
-When supplying the JSON, say which changes you want applied. For each active request, use its section and current entry ID to locate the exact entry; the source path, group and name are also included for human inspection. Add a review-only question referencing that entry, keeping the dialog note with the review. An existing review card should be reopened for more review or annotated, without creating a duplicate; an explicit bring-back request takes precedence over an older approval or rejection still in the notebook. Missing entries should be reported without restoring removed rules. A cleared request is not permission to delete the underlying rule.
+Send the ODnD **Dev JSON** export by itself to have Codex apply the feedback immediately. Include a message only if you want to limit the scope or request a review without edits. Importing a backup in the browser still affects only the local notebook.
+
+Compare the export with the applied registry and earlier exports as part of applying it. Skip unchanged repeats and preserve later author corrections, including decisions to reopen a card. Apply clear corrections even when a separate question remains open. Keep unresolved details in Pending reviews and continue with the other entries. Run the relevant tests and report what changed and what still needs a decision.
+
+For each active request, use its section and current entry ID to locate the exact entry. The source path, group and name are also included for human inspection. Add a review-only question referencing that entry, keeping the dialog note with the review. Reopen or annotate an existing review card without creating a duplicate. An explicit bring-back request takes precedence over an older approval or rejection still in the notebook. Report missing entries without restoring removed rules. A cleared request is not permission to delete the underlying rule.
 
 The compiler's applied-decision file below remains version 1. When applying a Dev JSON file, merge its `records` into that file using the existing format; handle `requests` as review cards separately. Archive the complete original version-2 export as evidence. Do not copy the whole version-2 download over the applied-decision file.
 
-The accumulated applied decisions are in `reference/reviews/pending-review-feedback.json`. The latest untouched Dev JSON export and its application record are kept in `reference/reviews/2026-12-26-feedback-7/`, outside the site; the earlier archives remain available. Decisions use the review's source, group and name. Unambiguous capitalization differences are accepted; unrelated or missing identities are not guessed.
+The accumulated applied decisions are in `reference/reviews/pending-review-feedback.json`. The latest untouched Dev JSON export and its application record are kept in `reference/reviews/2026-12-27-feedback-8/`, outside the site; the earlier archives remain available. Decisions use the review's source, group and name. Unambiguous capitalization differences are accepted; unrelated or missing identities are not guessed.
 
 Approved rules are written directly into their normal spell YAML. The recorded approvals then leave Pending reviews, together with rejected cards. A rejected comparison keeps the existing site spell; direct corrections in its notes can still be applied. More review keeps the draft pending and displays the author's notes under **Author review**, separately from each browser's **Your review** notebook. A cleared decision stays pending. Original sources and worksheet coverage remain available.
 
@@ -53,3 +57,9 @@ The original export has 24 records and no separate requests. Sixteen updates and
 The application record maps Entreat Nature to Beast Command and Court Mage's Hex Familiarity to Hex Training. The original creature ability keeps its source name. Private Phantasm is published and Greater Rune of Chaos has been removed. The rejected draft stays with the export for reference.
 
 Seventy loose concepts moved to the [Ability archive](ability-archive.md). Seven questions about mismatched spell headers were resolved by applying the effect text. Pending reviews went from 194 to 108. A correction to an existing rule can leave a separate question open on its review card.
+
+## 27 December 2026, feedback 8
+
+The export contains 56 records and no separate requests. Of the 21 repeated rows, 18 already match the registry. Three carry older decisions or names. Living Wraps stays in review, Hex Training keeps its current name, and the approval of Beast Command supersedes the older Entreat Nature note.
+
+All 35 changes matched existing cards. Eleven updates and 24 additions bring the registry to 475. Sixteen approvals leave the queue. Twelve requests for more review and seven notes without a decision remain visible. Corrections can be active while their authors review the updated text. The replacement for Frostsworn Oath is still a proposal. See [Editing spells](spell-yaml.md) for Geomancy’s selectable effects.

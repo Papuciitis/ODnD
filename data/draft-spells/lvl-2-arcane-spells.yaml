@@ -146,6 +146,7 @@ entries:
     At 7th character level, learn an extra effect that you can invoke.
 - name: Geomancy
   id: arcane_geomancy
+  effect_choices: true
   group: arcane
   lvl: '2'
   types: [Transmutation, Conjuration, Arcane 2]

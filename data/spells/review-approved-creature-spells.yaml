@@ -137,3 +137,34 @@ entries:
       id: gentle_forge
       desc: When you create the rune, you may cap its heat damage at 1d6 or 2d6 instead of 3d6. You can choose
         a different cap for each casting.
+- name: Beast Command
+  id: mystic_beast_command
+  group: mystic
+  lvl: '0'
+  types: [Cantrip]
+  casting: Action
+  components: Unspecified
+  range: 30 feet, one visible animal companion or friendly beast
+  duration: Instantaneous
+  effect: Choose one willing animal companion or friendly beast you can see within range that can hear your
+    request or understand a simple gesture. It may spend its own reaction to move up to half its speed and make
+    one of its listed melee attacks.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: At 2nd, 6th and 10th level, choose one upgrade.
+    items:
+    - name: Far Command
+      id: far_command
+      desc: Increase the range by 30 feet. You can take this upgrade multiple times.
+      type: multi
+    - name: Warning
+      id: warning
+      desc: You can cast this cantrip as a reaction to give the creature advantage on a saving throw.
+    - name: Follow-up Attack
+      id: follow_up_attack
+      desc: The creature can spend one rest die to make an extra attack as part of its reaction.
+    - name: Empowered Strike
+      id: empowered_strike
+      desc: Add your casting modifier to the damage of the creature’s attack.

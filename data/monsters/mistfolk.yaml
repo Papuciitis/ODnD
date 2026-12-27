@@ -322,13 +322,13 @@ entries:
       range: 20ft
       duration: 1 week
       effect: |-
-        As an action, curse a creature within range, forcing them to make a wisdom save. On a failure, you may apply one of the following conditions to the target:
-        * -2 to an ability score of the casters choice. Multiple castings of Lesser Curse stack separately for each creature. Each casting that reduces the same ability score on that creature applies another -2.
-        * disadvantage on a skill of the casters choice.
+        As an action, curse a creature within range, forcing them to make a Wisdom save. On a failure, you may apply one of the following conditions to the target:
+        * -2 to an ability score of the caster's choice.
+        * Disadvantage on a skill of the caster's choice.
         * -1 penalty to AC and saves.
-        * lose ability to speak a language of the casters choice.
+        * Lose the ability to speak a language of the caster's choice.
 
-        If the creature critically fails the save, the duration becomes permanent.
+        You can place only one Lesser Curse on a given creature at a time, regardless of which effect you choose. If the creature critically fails the save, the duration becomes permanent.
   - source_spell: blight
     name: Wither
     group: Arcane spells
@@ -514,14 +514,14 @@ entries:
       - Arcane 6
       casting: 1 full round action
       components: verbal, somatic.
-      duration: instant
+      duration: Concentration
       range: 60 ft
       effect: |-
-        As a full-round action, enter a mental battle within the target in order to charm and twist their mind. At the start of the targets turns, until the spell ends, the target must make a wisdom save. At the start of your turn, make a concentration check to extend the charm by 1 round and force the target to repeat the save on its next turn.
+        As a full-round action, enter a mental battle within the target in order to charm and twist their mind. At the start of the target's turns, until the spell ends, the target must make a Wisdom save. At the start of your turn, make a normal concentration check to extend the charm by 1 round and force the target to repeat the save on its next turn.
 
         If at any time the target fails, they are subject to one of the following effects:
 
-        * The target takes 7d8 psychic damage. If this reduces a target to 0 HP, they are cursed beset by a permanent reality illusion of your choice (subject to the GM).
+        * The target takes 7d8 psychic damage. If this reduces a target to 0 HP, they are cursed and beset by a permanent reality illusion of your choice (Subject to the GM.)
         * The target acts and behaves as you desire for the next 1d6 turns. On critical failure, this becomes minutes.
         * The target spends 6 hours in a mental realm of your making with you, in which you can choose to interact with the target as you wish (subject to the GM), and can result in applying the confused, shocked, sickened, weakened, and afraid condition for 1d4 hours afterwards. The entire experience lasts 1 turn in the real world.
   equipment:

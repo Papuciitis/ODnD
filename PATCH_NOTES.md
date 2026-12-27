@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-27 - Spellbooks and creature magic
+
+- Geomancy has six checkboxes for learned effects. Save a separate selection on each character or creature. The Magical Guard starts with Pillar Resonance.
+- Beast Command joins the Mystic cantrips. Choose from four upgrades at levels 2, 6 and 10.
+- Resurrect requires a willing target and a combined check above 30. Rile Dark Spirits targets a qualifying corpse within 10 ft. Primordial Roar has separate Constitution and Wisdom saves.
+- The Frostblade Sovereign can inflict Frostbite with physical or cold damage. Several creature spell descriptions now match the corrected spell cards.
+- The proposed level 4 Frostsworn Oath is in Pending reviews. The current level 5 spell remains playable.
+
 ## 2026-12-26 - Ability archive and rules review
 
 - Browse 70 creature ability ideas in the new [Ability archive](docs/ability-archive.md). Filter by timing and type or open several entries together.

@@ -866,7 +866,30 @@
     }
     return result;
   }
-  function prose(value) {
+  // Reference ticks last for this reader session. Saved choices belong to a spellbook.
+  const triedEffects = new Map();
+  function spellEffectProse(entry) {
+    const key = entry.entryId || JSON.stringify([entry.group, entry.name]);
+    if (!triedEffects.has(key)) triedEffects.set(key, new Set());
+    const selected = triedEffects.get(key);
+    const wrap = el("div", "spell-effect-list");
+    wrap.append(el("p", "result-meta", "Try effects here until you reload. Save known effects on a character or in Entity Builder."));
+    wrap.append(prose(entry.details.effect, (item, line) => {
+      const match = line.match(/^<b>([^<>]+)<\/b>\s*(?:[-–—:]\s*)?/i);
+      const name = match?.[1].trim();
+      if (!entry.effectChoices.includes(name)) return false;
+      const label = el("label", "spell-effect-choice"), box = el("input");
+      box.type = "checkbox";
+      box.setAttribute("aria-label", name);
+      box.checked = selected.has(name);
+      box.addEventListener("change", () => box.checked ? selected.add(name) : selected.delete(name));
+      label.append(box, el("strong", "", name));
+      item.append(label, inline(line.slice(match[0].length)));
+      return true;
+    }));
+    return wrap;
+  }
+  function prose(value, renderChoice) {
     const result = fragment();
     const text = String(value ?? "—").trim().replace(/\|(?=<(?:i|b|em|strong)>)/gi, "\n\n");
     for (const para of text.split(/\n\s*\n/)) {
@@ -891,7 +914,9 @@
             levels.push({indent, list});
           }
           const li = el("li");
-          li.append(inline(bullet[2]));
+          if (indent || typeof renderChoice !== "function" || !renderChoice(li, bullet[2])) {
+            li.append(inline(bullet[2]));
+          }
           levels.at(-1).list.append(li);
           levels.at(-1).last = li;
         } else if (levels.length && /^\s+\S/.test(line)) {
@@ -1083,6 +1108,10 @@
         : /^(?:requirements|requires)$/i.test(key) ? raw?.text ?? raw?.confirm ?? raw : raw;
       if ((key === "name" && item === entry.name) || (key === "group" && item === entry.group)) continue;
       if (key === "id" || key === "hex_tier" || key === "archetype_level") continue;
+      if (key === "effect" && layout === "spells" && entry.effectChoices?.length) {
+        chapters.push({heading: "Effect", body: entry, renderBody: spellEffectProse});
+        continue;
+      }
       if (key === "upgrades" && upgrades) {
         chapters.push({heading:upgrades.heading,body:upgrades,renderBody:spellUpgradeProse});
         continue;

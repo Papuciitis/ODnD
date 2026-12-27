@@ -3199,3 +3199,21 @@ test('ability archive combines timing, type and search, preserving multiple type
   assert.match(h.reader.textContent,/No matching entries/);
   assert.ok(h.link('Clear filters'));
 });
+
+test('spell effect checklist preserves nested instructions and common text and leaves ordinary spells alone',async()=>{
+  const effect='Choose a form.\n\n* <b>Bright</b> - A glow.\n  * <b>Nested</b> note.\n* <b>Dim</b> - A shadow.\n\nBoth last a turn.';
+  const spell=entry('Paper lamp','Arcane spells',{lvl:2,effect});
+  spell.effectChoices=['Bright','Dim'];
+  const h=boot({spells:[spell,entry('Other','Arcane spells',{lvl:2,effect})]});
+  await h.route('#section=spells&entry=Paper+lamp&group=Arcane+spells');
+  const inputs=h.reader.querySelector('.spell-effect-list').querySelectorAll('input');
+  assert.deepEqual(inputs.map(box=>box.getAttribute('aria-label')),['Bright','Dim']);
+  assert.match(h.reader.textContent,/Choose a form.*Bright.*Nested.*Dim.*Both last a turn/s);
+  assert.equal((h.reader.textContent.match(/Nested/g)||[]).length,1);
+  inputs[1].checked=true;inputs[1].dispatch('change');
+  await h.route('#section=spells&entry=Other&group=Arcane+spells');
+  assert.equal(h.reader.querySelector('.spell-effect-list'),null);
+  await h.route('#section=spells&entry=Paper+lamp&group=Arcane+spells');
+  assert.deepEqual(h.reader.querySelector('.spell-effect-list').querySelectorAll('input').map(box=>box.checked),[false,true]);
+  assert.equal(spell.details.effect,effect);
+});

@@ -153,7 +153,7 @@ entries:
     range: 40ft
     duration: "Special"
     effect: |-
-      As an action, command a creature to halt, forcing them to make a Wisdom save, passing their turn on a failure. The effect persists until the creature succeeds on the save.
+      As an action, command a creature to halt. It must make a Wisdom save. On a failure, it must pass its turn, but it can repeat the save as an action on its turn. The effect ends when the creature succeeds on the save.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
@@ -297,7 +297,7 @@ entries:
     range: "Touch"
     duration: 1 hour
     effect: |-
-      As an action, touch a creature, curing it of blindness, and granting it aurasight(can see magic as an outline) for an hour at a range of 100ft, which diminishes over time.
+      As an action, touch a creature to cure its blindness and grant it aurasight for 1 hour. It can see magic as an outline. Its aurasight starts at a range of 100 feet and decreases by 1 foot per minute.
     higher_levels: |-
       If cast using a 3rd level slot, restores damaged eyes.
     source_workbook:
@@ -385,7 +385,9 @@ entries:
     components: "Verbal, somatic"
     range: 10ft
     effect: |-
-      As a reaction to yourself or an ally within 10ft being targeted by a spell, or by a spell effect intersecting a 10ft radius originating from the caster, make a Wisdom save vs the DC, retargeting the spell with any remaining range if possible, redirecting rays and slightly moving or deforming areas of effect, up to 10ft away.
+      When a spell targets you or an ally within 10 feet of you, or a spell effect intersects the 10-foot radius around you, you can use your reaction to make a Wisdom save against the DC of the spell or effect.
+
+      On a success, redirect the spell or effect. You can retarget the spell within its remaining range if possible, redirect a ray, or slightly move or reshape an area of effect by up to 10 feet. On a failure, Shielding Force fizzles and the original spell or effect continues normally.
 
       Does not work on touch or melee spell attacks.
     source_workbook:
