@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {RoomService,MemoryStore} from '../tabletop/server/room-service.mjs';
-import {monsterStats} from '../tabletop/web/resources.mjs';
+import {characterStats,monsterStats} from '../tabletop/web/resources.mjs';
 
 const entry={name:'Test skeleton',details:{hp:'2d6',ac:11,block:3,abilities:{str:10,dex:12},actions:[{name:'Claw',description:'A bone claw.'}]}};
 async function fixture(){
@@ -75,4 +75,25 @@ test('automatic damage is GM-only for GM-controlled tokens, and its resource bre
   assert.deepEqual(await service.view(dm.key),before);
   const manual=await service.command(key,{type:'token.stats',id:own.id,hp:17});
   assert.equal(manual.scene.tokens.find(t=>t.id===own.id).hp,17);
+});
+
+test('linked spellbooks show their own known effects and keep manual rule overrides',()=>{
+  const spell={name:'Light',group:'Arcane spells',known_effects:['Scatter','Beam']};
+  const source={...entry,details:{...entry.details,spell_references:[spell]}};
+  const monster=monsterStats(source);
+  assert.match(monster.statblock.rules,/Light — known effects: Scatter, Beam/);
+  assert.match(monster.statblock.rules,/Claw: A bone claw/);
+  assert.doesNotMatch(monsterStats(entry).statblock.rules,/known effects/);
+  const own={...monster,statblock:{...monster.statblock,rules:'House rule',encounterOverrides:['rules']}};
+  assert.equal(monsterStats(source,own).statblock.rules,'House rule');
+  const sheet={id:'a',spells:[{entryId:'spell',name:'Light',knownEffects:['Blink','Beam']}]};
+  const catalog=[{key:'spells',entries:[{name:'Light',entryId:'spell',effectChoices:['Beam','Glow'],details:{effect:'Use light.'}}]}];
+  const player=characterStats(sheet,{},catalog).statblock.rules;
+  assert.match(player,/Light: Known effects: Beam/);
+  assert.doesNotMatch(player,/Blink|Scatter/);
+  assert.match(player,/Use light/);
+  for(const knownEffects of ['Beam of light',{},null]){
+    const stale={...sheet,spells:[{...sheet.spells[0],knownEffects}]};
+    assert.doesNotMatch(characterStats(stale,{},catalog).statblock.rules,/Known effects/);
+  }
 });

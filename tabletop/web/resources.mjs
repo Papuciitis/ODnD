@@ -118,8 +118,10 @@ export function characterStats(character,derived={},catalog=[],metadata={}) {
   const references=new Map(catalog.flatMap(section=>(section.entries || []).map(entry=>[entry.entryId || JSON.stringify([section.key,entry.group || '',entry.name]),entry])));
   const rules=[...(derived.features || []),...(character.features || []),...(character.spells || [])]
     .map(row=>{
-      const body=prose(row.description || row.details) || prose(references.get(row.entryId)?.details);
-      return row.name+': '+[body,text(row.notes)].filter(Boolean).join('\n').replace(/\n\s*\n/g,'\n');
+      const entry=references.get(row.entryId);
+      const body=prose(row.description || row.details) || prose(entry?.details);
+      const known=Array.isArray(row.knownEffects)?entry?.effectChoices?.filter(name=>row.knownEffects.includes(name)):[];
+      return row.name+': '+[known?.length?'Known effects: '+known.join(', '):'',body,text(row.notes)].filter(Boolean).join('\n').replace(/\n\s*\n/g,'\n');
     }).join('\n\n').slice(0,12000);
   const attacks=[...(derived.attacks || []),...(character.attacks || [])].slice(0,64).map(attack=>({
     name:text(attack.name).slice(0,80) || 'Attack',bonus:signed(attack.bonus),damage:text(attack.damage).slice(0,240),
@@ -152,8 +154,13 @@ export function monsterStats(entry,token=null) {
   }
   if(overrides.has('armorClass'))resources.armorClass={...token.resources.armorClass};
   for(const [key,marker] of [['block','blockMax'],['tempBlock','tempBlockMax']])if(overrides.has(marker))resources[key]={...token.resources[key]};
-  const rules=overrides.has('rules')?token.statblock.rules:['traits','actions','bonus_actions','reactions','legendary_actions','lair_actions']
-    .flatMap(key=>(Array.isArray(details[key])?details[key]:[]).map(row=>row.name+': '+text(row.description).replace(/\n\s*\n/g,'\n'))).join('\n\n').slice(0,12000);
+  const spells=Array.isArray(details.spell_references)?details.spell_references:[];
+  const known=spells.filter(ref=>Array.isArray(ref?.known_effects)&&ref.known_effects.length)
+    .map(ref=>text(ref.name)+' — known effects: '+ref.known_effects.map(text).filter(Boolean).join(', '));
+  const rules=overrides.has('rules')?token.statblock.rules:known.concat(
+    ['traits','actions','bonus_actions','reactions','legendary_actions','lair_actions']
+      .flatMap(key=>(Array.isArray(details[key])?details[key]:[]).map(row=>row.name+': '+text(row.description).replace(/\n\s*\n/g,'\n')))
+  ).join('\n\n').slice(0,12000);
   const movement=creatureMovement(details.speed),saveBonuses={};
   if(overrides.has('speed'))movement.speeds.walk=token.speed;
   for(const key of ABILITIES){const explicit=String(details.saves || details.saving_throws || '').match(new RegExp('\\b'+key+'\\s*([+-]\\d+)','i'));saveBonuses[key]=explicit?Number(explicit[1]):Math.floor(((abilities[key] ?? 10)-10)/2);}
