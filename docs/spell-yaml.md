@@ -127,3 +127,30 @@ V's original annotated [spell example](examples/spell_yaml_examples.yaml) is pre
 Place new proposals in a file under `data/spell-review/` with `section: geomancy-review` and `review_kind: source-spell` on each entry. A user-requested `review.status: draft` may be prepared before V. comments; leave author-review, verdict and response fields absent until the author supplies them. The exemption applies only to source-spell drafts; existing review workflows retain their author-feedback requirement. A draft does not publish an active spell or grant it to a creature or character.
 
 Each `review.conversion` requires `name`, `magic_class` (Arcane, Mystic, Oath or Occult), string `level` (0–6, or explicitly `Unspecified` for an incomplete pending proposal), `casting`, `components`, `range`, `duration` and `effect`. Include the proposed spell type/school in displayed `design_notes`; the review conversion format has no separate `types` field. Optional `higher_levels` and `upgrades` retain full proposed rules. `upgrades` accepts ordinary prose or the same native `meta`/`items` structure as a normal spell, with names and rule text kept separate. An unspecified review level does not make an incomplete draft a playable spell. Distinguish source mechanics from the proposed conversion, spell out current Block/save/condition and cost procedures, and keep source names in metadata when the draft uses an invented title. See the [Cursecaster draft guide](cursecaster-spells-and-review.md).
+
+## Checkboxes for learned effects
+
+For a spell with a choice of effects, set `effect_choices: true` next to the printed effect. Each top-level bullet starts with a distinct name in `<b>…</b>`. Keep the instructions below that name indented. Ordinary paragraphs before and after the list still apply to the whole spell.
+
+```yaml
+effect_choices: true
+effect: |-
+  Choose one form when you learn the spell.
+
+  * <b>Lantern</b> - Light a point on a wall.
+    * The light moves with the wall.
+  * <b>Beacon</b> - Mark a doorway.
+
+  Both forms last one minute.
+```
+
+The reader provides temporary checkboxes. Characters keep selections on individual spell rows. Creatures use the exact spell name and group under `spell_references`. For example, the Magical Guard starts with Pillar Resonance.
+
+```yaml
+spell_references:
+- name: Geomancy
+  group: Arcane spells
+  known_effects: [Pillar Resonance]
+```
+
+Use the printed choice names, including capitalization. Update creature references if you rename one. The build rejects duplicate headings and invalid creature selections. Other spells keep their usual lists. Keep selection limits in the spell text. The checkboxes record which effects a character or creature knows. They do not spend a slot or enforce a casting modifier.

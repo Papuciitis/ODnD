@@ -185,7 +185,7 @@ entries:
       Use current Dispel magic without a spell slot: an action, 20-foot range, Arcana +6 check and the current spell's target/DC and permanent-enchantment suppression rules. It ends or suppresses existing effects rather than countering a cast. Once used, roll 1d6 at the start of each turn; 5-6 restores this free casting.
   - name: "Geomancy Choice"
     description: |-
-      The guard knows the existing Pillar resonance option of Geomancy. Its Intelligence modifier 3 allows one known effect under that spell's current rule.
+      The guard knows one Geomancy effect (Intelligence modifier +3). Choose it under Spellcasting. The standard guard knows Pillar Resonance.
   - name: Magic Resistance
     description: Advantage on saves against spells and other magical effects.
   actions:
@@ -235,6 +235,7 @@ entries:
     source: draft-spells/lvl-1-arcane-spells.yaml
   - name: Geomancy
     group: Arcane spells
+    known_effects: [Pillar Resonance]
     level: 2
     source: draft-spells/lvl-2-arcane-spells.yaml
   - name: "Lock and Chain"

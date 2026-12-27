@@ -81,16 +81,15 @@ entries:
   types: [Evocation, Mystic 4]
   casting: "Action"
   components: Verbal, 1 fatigue
-  duration: 1 hour
+  duration: Instantaneous damage, 1 minute of fear
   range: "Self"
   effect: |-
-    As an action, make a scream as part of casting the spell at the cost of 1 fatigue. The scream is so loud that creatures must make a Constitution save, taking 3d6 + Constitution bonus sonic damage.
+    As an action, gain 1 fatigue and roar in a 40-foot cone or a 20-foot area around you. Each creature in the area makes two separate saves.
 
-    You can make the shout effect a 40 ft cone or a 20 ft area around you.
+    * <b>Constitution</b> — The creature takes 3d6 + your Constitution bonus sonic damage on a failure, or half as much on a success.
+    * <b>Wisdom</b> — The creature takes 3d6 + your casting bonus psychic damage on a failure, or half as much on a success.
 
-    Creatures struck must also make a Wisdom save. On a failure, or on a critical Constitution save, targets take 3d6 + casting bonus psychic damage.
-
-    Creatures that critically fail the Wisdom save make a death save. Creatures that fail either save have disadvantage on their next attack.
+    After resolving the damage, a creature that fails either save becomes Exposed. If it fails both saves or critically fails either save, it also becomes Afraid for 1 minute.
   higher_levels: Per level above 4th, increase both damage instances by 1d6 and range by 10/5 ft.
 - name: "Spirit Slash"
   id: mystic_spirit_slash

@@ -55,6 +55,33 @@ function setup() {
   return {mount, entries, original, golem, scout, ctx, library: ctx.EntityLibrary, focused, downloads};
 }
 
+test('a spell effect edit survives other draft fields, save, reopen and clearing the last choice', () => {
+  const {ctx, mount, golem, library} = setup();
+  ctx.DND_CATALOG = [{key: 'monsters', spellEffectLists: [{name: 'Sculpt', group: 'Earth', effects: ['Wall', 'Tower']}]}];
+  golem.details.spell_references = [{name: 'Sculpt', group: 'Earth'}];
+  const draft = mount({initialEntry: golem});
+  const choices = editor => {
+    const fields = editor.byId('preview').byClass('spell-effect-choices');
+    assert.equal(fields.length, 1);
+    return fields[0].all('input');
+  };
+  const tower = choices(draft)[1];
+  tower.checked = true; tower.events.change();
+  draft.input('name', 'High guardian');
+  assert.deepEqual(choices(draft).map(n => n.checked), [false, true]);
+  draft.click('Save entity');
+  const saved = library.list()[0];
+  assert.deepEqual(plain(saved.entry.details.spell_references), [{name: 'Sculpt', group: 'Earth', known_effects: ['Tower']}]);
+  assert.deepEqual(plain(saved.entry.details.material_selection), ['ore']);
+  const reopened = mount({initialRowId: saved.id}), selected = choices(reopened)[1];
+  assert.equal(selected.checked, true);
+  selected.checked = false; selected.events.change();
+  assert.equal(reopened.root.isDirty(), true);
+  reopened.click('Update entity');
+  assert.deepEqual(plain(library.list()[0].entry.details.spell_references[0].known_effects), []);
+  assert.deepEqual(golem.details.spell_references, [{name: 'Sculpt', group: 'Earth'}]);
+});
+
 test('configured entity follows the live material preview, saves independently and reopens for revision', () => {
   const {mount, golem, entries, original, library} = setup();
   const {root, input, byId, click} = mount({initialEntry: golem});

@@ -52,9 +52,9 @@ entries:
   - spells
   - id
   - arcane_geomancy
-  review_decision: Geomancy requires verbal and somatic components.
+  review_decision: The author approved verbal and somatic components for Geomancy.
   review_questions:
-  - Review the clarified verbal and somatic header.
+  - Check the casting components independently of the spellbook effect checklist.
 - name: Shroud — Casting Components
   id: question-components-mystic_shroud
   group: Spell rule questions
@@ -63,10 +63,9 @@ entries:
   - spells
   - id
   - mystic_shroud
-  review_decision: The metadata audit preserved the current component requirements. The source does not support
-    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_decision: Shroud is purely mental and requires no casting components.
   review_questions:
-  - The current rule supplies no component field. Does it require verbal, somatic, material or focus components?
+  - Check that the spell explicitly states that no components are required.
 - name: Wild Hair — Casting Components
   id: question-components-mystic_wild_hair
   group: Spell rule questions

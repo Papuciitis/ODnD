@@ -366,9 +366,12 @@ entries:
   - monsters
   - id
   - mon-a47c8485ea6b741bfd56
+  review_decision: Howling Storm no longer applies Chilled. When the Frostblade Sovereign deals cold or
+    physical damage with a weapon or ability, the target gains 1 instance of Frostbite if at least one die
+    of that damage type rolls 4 or higher.
   review_questions:
-  - 'Howling Storm: Howling Storm applies “Chilled”, but the condition has no defined current procedure.
-    Which condition or effect is intended?'
+  - If several qualifying dice roll 4 or higher, should the target gain 1 instance of Frostbite for the
+    whole damage roll or 1 for each qualifying die?
 - name: Fungal Creeper
   id: question-compendium-monsters-fungal-creeper
   group: Monster rule questions
@@ -585,9 +588,10 @@ entries:
   - spells
   - id
   - mystic_necrofungus
-  review_decision: "Roll 1d6 at the end of each hour. The undead decays only on a 6."
+  review_decision: For Limited Lifespan, roll 1d6 at the end of each hour. Only a 6 causes decay and a loss
+    of 5 ft of movement speed.
   review_questions:
-  - "Review Limited Lifespan with the hourly roll."
+  - Check that Limited Lifespan uses the hourly roll and the approved result of 6.
 - name: Occult Gnosis
   id: question-compendium-feats-occult-gnosis
   group: Feat rule questions
@@ -641,9 +645,10 @@ entries:
   - spells
   - id
   - occult_power_word_nightmare
-  review_decision: "Casting takes an action. Initial damage is immediate and the curse lasts 3d6 minutes."
+  review_decision: As an action, choose a point you can see within 60 ft. The spell affects a 30-foot sphere
+    centered on that point. The initial damage is immediate and the curse lasts 3d6 minutes.
   review_questions:
-  - "What shape is the 50-foot area?"
+  - Check the sphere’s location and size alongside the separate timing of the damage and curse.
 - name: 'Power Word: Perish'
   id: question-compendium-spells-power-word-perish
   group: Spell rule questions
@@ -652,9 +657,10 @@ entries:
   - spells
   - id
   - oath_power_word_perish
+  review_decision: The spell is instantaneous. Killing the target refunds the spell slot. If the slain target
+    was a Small or larger sentient humanoid that was not undead, the caster’s lifespan increases by 1 year.
   review_questions:
-  - 'Duration: The duration is “1 hour or combat, special”, but the effect describes immediate soul damage,
-    a spell-slot refund and permanent lifespan extension. What ongoing effect uses that duration?'
+  - Check that the instantaneous duration preserves both consequences of killing the target.
 - name: Psychosis
   id: question-compendium-conditions-psychosis
   group: Condition rule questions

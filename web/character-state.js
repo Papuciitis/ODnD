@@ -121,6 +121,13 @@
         row.prepared = boolean(row.prepared, label + " prepared");
         if(row.classId!==undefined) row.classId=text(row.classId,label+" casting class");
         if(row.onBar!==undefined) row.onBar=boolean(row.onBar,label+" quick action");
+        if (row.knownEffects !== undefined) {
+          const names = array(row.knownEffects, label + " known effects").map(name => text(name, label + " known effect").trim());
+          if (names.some(name => !name) || new Set(names).size !== names.length) {
+            throw new Error(label + " known effects must have unique, nonempty names.");
+          }
+          row.knownEffects = names;
+        }
       }
       return row;
     });

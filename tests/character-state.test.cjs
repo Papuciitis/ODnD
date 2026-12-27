@@ -25,6 +25,25 @@ test('inventory inheritance mode survives backups and rejects unknown modes',()=
 const plain = value => JSON.parse(JSON.stringify(value));
 const envelope = character => ({format: 'vara-character-sheet', version: 1, character});
 
+test('known spell effects round-trip as independent optional lists on each spellbook row',()=>{
+  const spells=[{id:'one',entryId:'same',knownEffects:[' First ','Second']},{id:'two',entryId:'same',knownEffects:[]},{id:'other'}];
+  const sheet=State.normalizeCharacter({spells:freeze(spells)});
+  const reopened=State.importCharacter(State.exportCharacter(sheet));
+  assert.deepEqual(plain(reopened.spells[0].knownEffects),['First','Second']);
+  assert.deepEqual(plain(reopened.spells[1].knownEffects),[]);
+  assert.equal(Object.hasOwn(reopened.spells[2],'knownEffects'),false);
+  reopened.spells[0].knownEffects.pop();
+  assert.deepEqual(plain(sheet.spells[0].knownEffects),['First','Second']);
+});
+
+test('known spell effects reject malformed containers, blank names and duplicate names on load and import',()=>{
+  for(const knownEffects of [null,'Fire',{},[{}],[false],[3],[null],[''],['  '],['Fire',' Fire ']]){
+    const sheet={spells:[{id:'one',knownEffects}]};
+    assert.throws(()=>State.normalizeCharacter(sheet),/known effect/i);
+    assert.throws(()=>State.importCharacter(JSON.stringify(envelope(sheet))),/known effect/i);
+  }
+});
+
 function freeze(value) {
   if (value && typeof value === 'object') {
     for (const child of Object.values(value)) freeze(child);

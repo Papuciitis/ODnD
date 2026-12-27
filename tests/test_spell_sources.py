@@ -294,3 +294,38 @@ class StructuredSpellSourceTests(FixtureTestCase):
         for item, message in cases:
             with self.subTest(item=item), self.assertRaisesRegex(ValueError, 'somewhere/spells.yaml:.*Lantern.*' + message):
                 compile_spells([item], [monsters])
+
+
+class SpellEffectChoiceTests(FixtureTestCase):
+    def test_only_opted_in_headings_become_spellbook_choices(self):
+        effect = ('Choose one.\n\n* <b>First</b> - A light.\n  * <b>Nested</b> detail.\n'
+                  '* <b>Second</b> - A shadow.\n\nAll effects end at dawn.')
+        catalog = compile_spells([spell(effect_choices=True, effect=effect), spell('Lamp', effect=effect)])
+        chosen, plain = entries(catalog, 'spells')
+        self.assertEqual(chosen['effectChoices'], ['First', 'Second'])
+        self.assertEqual(chosen['details']['effect'], effect)
+        self.assertNotIn('effect_choices', chosen['details'])
+        self.assertNotIn('effectChoices', plain)
+        monsters = next(s for s in catalog if s['key'] == 'monsters')
+        self.assertEqual(monsters['spellEffectLists'], [
+            {'name': 'Lantern', 'group': 'Arcane cantrips', 'effects': ['First', 'Second']}])
+
+    def test_incomplete_or_ambiguous_choice_lists_are_rejected(self):
+        for value in ('Nothing to choose.', '* Untitled', '* <b>One</b> A.\n* <b>one</b> B.'):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'Lantern.*effect_choices'):
+                compile_spells([spell(effect_choices=True, effect=value)])
+        with self.assertRaisesRegex(ValueError, 'effect_choices'):
+            compile_spells([spell(effect_choices='maybe')])
+
+    def test_known_effects_must_identify_distinct_choices_of_the_exact_spell(self):
+        def book(group, known):
+            ref = {'name': 'Lantern', 'group': group, 'known_effects': known}
+            creature = {'name': 'Wisp', 'group': 'Lights', 'hp': 8, 'spell_references': [ref]}
+            return compile_spells([spell(effect_choices=True, effect='* <b>Glow</b> Glow.')],
+                                  [{'section': 'monsters', 'entries': [creature]}])
+        card, = entries(book('Arcane cantrips', ['Glow']), 'monsters')
+        self.assertEqual(card['details']['spell_references'][0]['known_effects'], ['Glow'])
+        for group, known in [('Oath spells', ['Glow']), ('Arcane cantrips', ['Other']),
+                             ('Arcane cantrips', 'Glow'), ('Arcane cantrips', ['Glow', 'Glow'])]:
+            with self.subTest(group=group, known=known), self.assertRaisesRegex(ValueError, 'Wisp.*known_effects'):
+                book(group, known)

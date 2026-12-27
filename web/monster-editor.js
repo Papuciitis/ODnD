@@ -21,6 +21,16 @@
   const basename=source=>source.split("/").at(-1);
   const collection=entries=>({section:"monsters",entries});
   const nativeId=()=>"custom-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));
+  function checkSpellReferences(refs){
+    if(refs==null)return;
+    if(!Array.isArray(refs)||!refs.every(ref=>object(ref)&&typeof ref.name==="string"&&ref.name.trim()))throw new Error("Spell references must be a list of named spells.");
+    for(const ref of refs){
+      if(!Object.hasOwn(ref,"known_effects"))continue;
+      const names=ref.known_effects;
+      if(!Array.isArray(names)||names.some(name=>typeof name!=="string"||!name.trim())||new Set(names).size!==names.length)
+        throw new Error("Known spell effects must be a list of distinct nonempty names.");
+    }
+  }
   function validate(entry){
     if(!object(entry)||typeof entry.name!=="string"||!entry.name.trim()||entry.name.length>300||typeof entry.group!=="string"||!entry.group.trim()||!object(entry.details))throw new Error("A monster needs a name, a collection, and statblock fields.");
     const result=clone(entry);result.name=result.name.trim();result.group=result.group.trim();
@@ -31,6 +41,7 @@
     if(naming!=null&&(!object(naming)||Object.hasOwn(naming,"original_name")&&!validName(naming.original_name)||Object.hasOwn(naming,"previous_names")&&(!Array.isArray(naming.previous_names)||!naming.previous_names.every(validName))))throw new Error("Source naming needs nonempty original or previous names.");
     for(const field of ["traits","actions","bonus_actions","reactions","legendary_actions","mythic_actions","lair_actions","regional_effects"])
       if(result.details[field]!=null&&(!Array.isArray(result.details[field])||result.details[field].some(row=>!object(row)||typeof row.name!=="string"||!row.name.trim()||typeof row.description!=="string")))throw new Error(field.replace(/_/g," ")+" must contain named descriptions.");
+    checkSpellReferences(result.details.spell_references);
     if(result.details.abilities!=null&&!object(result.details.abilities))throw new Error("Ability scores must be a mapping.");
     for(const field of ["ac","hp","speed","block","cr"])if(result.details[field]!=null&&typeof result.details[field]==="object")throw new Error(field.toUpperCase()+" must be text or a number.");
     if(Object.hasOwn(result.details,"encounter_theme")){
@@ -511,7 +522,22 @@
       }
       return {...seed,name:fields.get("name").value,group:fields.get("group").value,source:fields.get("source")?.value??seed.source,details};
     }
-    function update(){if(!fields.has("extras"))return;try{previewHost.replaceChildren(preview(collect(),{onConfigurationChange:configured=>{const extra=JSON.parse(fields.get("extras").value||"{}");extra.material_selection=configured.details.material_selection;fields.get("extras").value=JSON.stringify(extra,null,2);}}));message.textContent="";}catch(error){message.textContent=error.message;}}
+    function update(){
+      if(!fields.has("extras"))return;
+      try{
+        const draft=collect(),extras=fields.get("extras");
+        checkSpellReferences(draft.details.spell_references);
+        previewHost.replaceChildren(preview(draft,{
+          spellEffectHelp:"Save the monster to keep your choices.",
+          onConfigurationChange(configured,key){
+            const extra=JSON.parse(extras.value||"{}");
+            extra[key]=configured.details[key];
+            extras.value=JSON.stringify(extra,null,2);
+          }
+        }));
+        message.textContent="";
+      }catch(error){previewHost.replaceChildren();message.textContent=error.message;}
+    }
     form.addEventListener("input",update);form.addEventListener("invalid",()=>setView("edit"),true);form.addEventListener("submit",event=>{
       event.preventDefault();try{
         const draft=collect();

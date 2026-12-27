@@ -13,6 +13,47 @@ const panel=(block,key)=>block.byClass('monster-tab-panel').find(node=>node.attr
 const attr=(node,key)=>node.attributes[key]??node[key];
 const rulesText=block=>['traits','actions','magic','items'].map(key=>panel(block,key)?.textContent||'').join('');
 
+test('Magic offers one exact spell effect list per reference and composes isolated choices with material changes',()=>{
+  const {views,helpers}=setup(),changes=[];
+  const list={name:'Carve',group:'Stone',effects:['Line','Ring']},spellEffectLists=[list];
+  const source=entry({
+    spellcasting:{cantrips:['Carve'],rules:'Cast Carve again.'},
+    spell_references:[{name:'carve',group:'Stone'},{name:'Carve',group:'Clay'},
+      {name:'Carve',group:'Stone',known_effects:['Line'],current_rule:'Keep the original rule.'}],
+    material_options:[{id:'ore',name:'Ore'}]
+  }),before=copy(source);
+  const show=()=>views.statblock(source,{...helpers,spellEffectLists,onConfigurationChange:value=>changes.push(value)});
+  const block=show(),magic=panel(block,'magic'),fields=magic.byClass('spell-effect-choices');
+  assert.equal(fields.length,1);
+  const field=fields[0],choices=field.all('input'),other=show();
+  assert.equal(field.tag,'fieldset');
+  assert.deepEqual(field.byClass('spell-effect-choice').map(n=>[n.tag,n.textContent]),[['label','Line'],['label','Ring']]);
+  assert.match(field.all('legend')[0].textContent,/Carve.*1.*2/);
+  assert.match(field.textContent,/Entity Builder/i);
+  assert.deepEqual(choices.map(n=>[n.type,n.checked]),[['checkbox',true],['checkbox',false]]);
+  assert.doesNotMatch(block.byClass('monster-spell-references')[0].textContent,/known effects/i);
+  const set=(input,value)=>{input.checked=value;input.events.change();};
+  set(choices[1],true); assert.match(field.all('legend')[0].textContent,/Carve.*2.*2/);
+  set(block.byClass('monster-infusion-choice')[0],true);
+  set(choices[0],false);
+  const details=changes.map(value=>copy(value.details));
+  assert.deepEqual(details.map(d=>d.spell_references[2].known_effects),[['Line','Ring'],['Line','Ring'],['Ring']]);
+  assert.deepEqual(details.map(d=>d.material_selection),[undefined,['ore'],['ore']]);
+  assert.deepEqual(details[2].spell_references,[...before.details.spell_references.slice(0,2),
+    {...before.details.spell_references[2],known_effects:['Ring']}]);
+  assert.deepEqual(other.byClass('spell-effect-choices')[0].all('input').map(n=>n.checked),[true,false]);
+  assert.deepEqual(source,before);assert.deepEqual(list.effects,['Line','Ring']);
+});
+
+test('Magic shows saved effect names without offering guesses when matching definitions are unavailable',()=>{
+  const {views,helpers}=setup(),source=entry({spell_references:[
+    {name:'Whisper',group:'Wind',known_effects:['Whorl','Gust']},{name:'Echo',group:'Wind'}]});
+  const block=views.statblock(source,{...helpers,spellEffectLists:[{name:'Whisper',group:'Sea',effects:['Wave']}]});
+  assert.equal(block.byClass('spell-effect-choices').length,0);
+  assert.match(panel(block,'magic').textContent,/Whorl.*Gust/);
+  assert.doesNotMatch(block.textContent,/Wave/);
+});
+
 test('presentation preserves identical named rules in distinct action categories',()=>{
   const {views,helpers}=setup(),strike={name:'Strike',description:'Deal 2d6 damage.'};
   const source=entry(Object.fromEntries(['traits','actions','bonus_actions','reactions','legendary_actions','lair_actions'].map(key=>[key,[copy(strike)]])));

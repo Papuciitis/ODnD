@@ -100,12 +100,12 @@ entries:
   duration: 1 week
   effect: |-
     As an action, curse a creature within range, forcing them to make a Wisdom save. On a failure, you may apply one of the following conditions to the target:
-    * -2 to an ability score of the caster's choice. Multiple castings of Lesser Curse stack separately for each creature. Each casting that reduces the same ability score on that creature applies another -2.
+    * -2 to an ability score of the caster's choice.
     * Disadvantage on a skill of the caster's choice.
     * -1 penalty to AC and saves.
     * Lose the ability to speak a language of the caster's choice.
 
-    If the creature critically fails the save, the duration becomes permanent.
+    You can place only one Lesser Curse on a given creature at a time, regardless of which effect you choose. If the creature critically fails the save, the duration becomes permanent.
 - name: "Lesser Restoration"
   id: oath_lesser_restoration
   group: oath
@@ -138,7 +138,7 @@ entries:
   duration: "Combat"
   range: "Touch"
   effect: |-
-    As an action, restore 1d4 fatigue to a creature. Restore one rest die to it if the target is at zero.
+    As an action, restore 1d4 fatigue to a creature. If the target has no rest dice remaining, it also regains one rest die.
   higher_levels: |-
     At 3rd level, restore 2d4 fatigue. At 4th, restore 3d4.
 - name: "Shield of Dawn"
@@ -146,12 +146,12 @@ entries:
   group: oath
   lvl: '2'
   types: [abjuration]
-  casting: "Action"
-  components: "Verbal, somatic"
-  duration: "Combat, with the +1 shield bonus lasting 1 day"
+  casting: "Action at dawn only"
+  components: "Verbal, somatic, material (a shield)"
+  duration: "24 hours"
   range: "Touch"
   effect: |-
-    As an action, bless a shield, granting it a temporary +1 bonus for 1 day, and allowing the wielder to spend 1 block to negate a ray or cone attack as a reaction while wielding it.
+    You can cast this spell only at dawn. As an action, touch and bless a shield. The shield gains a +1 bonus for 24 hours. While wielding the blessed shield, the wielder can spend 1 Block as a reaction to negate a ray or cone attack.
 - name: "Stand Steadfast"
   id: oath_stand_steadfast
   group: oath

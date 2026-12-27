@@ -74,6 +74,15 @@ test('invalid or unavailable storage never silently replaces the previous librar
   assert.equal(data.get(api.storageKey),'{broken');
 });
 
+test('portable entity files keep selected effects without needing a live catalog and reject malformed effects',()=>{
+  const api=library(),source=draft();
+  source.entry.details.spell_references=[{name:'Craft',group:'Fire',known_effects:['Ember']}];
+  const file=api.serialize(source);
+  assert.deepEqual(copy(api.parse(file).entry.details.spell_references),source.entry.details.spell_references);
+  const bad=JSON.parse(file);bad.entry.details.spell_references[0].known_effects=[{name:'Ember'}];
+  assert.throws(()=>api.parse(JSON.stringify(bad)),/known.*effects/i);
+});
+
 test('a portable file is a validated new draft, with no imported library or source identity',()=>{
   const api=library(),original=api.save(draft()),file=api.serialize(original);
   assert(!file.includes(original.id));

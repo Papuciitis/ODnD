@@ -497,7 +497,43 @@
     return values().attacks.map((attack,index)=>`<article class="list-card"><div class="attack-row"><div><h3 class="attack-name">${escape(ruleName(attack))}</h3><p class="attack-damage">${escape(attack.damage)}</p></div>${button(signed(attack.bonus),"roll",`data-attack-index="${index}" data-label="${escape(ruleName(attack))} attack" data-bonus="${attack.bonus}" aria-label="Roll ${escape(ruleName(attack))} attack"`)}</div><p class="list-card-meta">From equipped gear · ${escape(attack.ability?.toUpperCase() || '')} · ${attack.trained?'Proficient':'Untrained'} · Block DC ${attack.blockDC}</p><p>${escape(attack.properties)}</p>${button('Resolve damage','resolve-attack-damage',`data-attack-index="${index}"`,'button-small')}${attack.notes?`<p class="section-note">${escape(attack.notes)}</p>`:''}${attack.maneuvers?`<details class="detail-section"><summary>Weapon manoeuvres</summary>${ruleContent(attack.maneuvers)}</details>`:''}</article>`).join('');
   }
 
-  function spellUseControls(item, index) {
+  function knownEffectsSummary(selected) {
+    return 'Known effects · ' + (selected.join(', ') || 'None selected');
+  }
+
+  function spellEffectChoices(item, entry, compact) {
+    const choices = entry.effectChoices;
+    if (!Array.isArray(choices) || !choices.length) return '';
+    const known = new Set(item.knownEffects);
+    const selected = choices.filter(name => known.has(name));
+    if (compact) return `<p class="section-note" data-known-effects>${escape(knownEffectsSummary(selected))}</p>`;
+    return `<fieldset class="spell-effect-choices">
+      <legend>Known effects <span data-spell-effect-count>${selected.length} of ${choices.length}</span></legend>
+      ${choices.map(name => `<label class="spell-effect-choice"><input type="checkbox" data-spell-effect value="${escape(name)}" ${known.has(name) ? 'checked' : ''}><span>${escape(name)}</span></label>`).join('')}
+    </fieldset>`;
+  }
+
+  function changeSpellEffect(target) {
+    const field = target.closest('.spell-effect-choices');
+    const id = field?.closest('[data-spell-card]')?.dataset.spellCard;
+    const item = character.spells.find(row => row.id === id);
+    const choices = entries.get(item?.entryId)?.effectChoices;
+    if (!item || target.type !== 'checkbox' || !Array.isArray(choices) || !choices.includes(target.value)) return;
+    // Keep saved names from other rules snapshots dormant until they match again.
+    const known = new Set(item.knownEffects);
+    if (known.has(target.value) === target.checked) return;
+    if (target.checked) known.add(target.value);
+    else known.delete(target.value);
+    item.knownEffects = [...known];
+    commit();
+    const selected = choices.filter(name => known.has(name));
+    field.querySelector('[data-spell-effect-count]').textContent = selected.length + ' of ' + choices.length;
+    for (const card of byId('pane-sheet').querySelectorAll('[data-spell-card]')) {
+      if (card.dataset.spellCard === id) card.querySelector('[data-known-effects]').textContent = knownEffectsSummary(selected);
+    }
+  }
+
+  function spellUseControls(item, index, compact = false) {
     const casting=globalThis.CharacterCasting, entry=entries.get(item.entryId), d=values();
     if(!entry) return '<p class="section-note">Custom spell: record its costs with your manual trackers.</p>';
     const choices=casting.castOptions(character,d,entry,item),key=character.id+':'+item.id;
@@ -510,7 +546,7 @@
     const spellCheck=info.simpleAttack?`<p class="list-card-meta">${/spell attack/i.test(entry.details.effect)?'Spell attack '+signed(attackBonus):/save/i.test(entry.details.effect)?'Spell save DC '+(saveDC+modifications.save):''}</p>`:'';
     const quick=item.onBar ?? info.simpleAttack;
     const emptyReason=d.featPlan?.sacrificedSpells?.includes(item.entryId)?'Permanently sacrificed by a selected feature.':casting.requiresPreparation(d,item) && !info.cantrip && !item.prepared?'Prepare this spell before casting.':info.hex && d.casting?.profile?.tradition!=='any'?'Apply this hex’s listed costs using its feature or manual trackers.':'No compatible casting resource is configured.';
-    return `<div class="spell-use" data-spell-card="${escape(item.id)}">${item.classId && d.classProgressions?.length>1?`<p class="section-note">${escape(d.classProgressions.find(owner=>owner.id===item.classId)?.cls.name || 'Inactive class')} spell</p>`:''}${spellCheck}${spellProgression(entry,d,selected?.level)}${modifications.notes.map(note=>`<p class="section-note">${escape(note)}</p>`).join('')}<div class="spell-cast-controls">${choices.length?`<label class="field"><span>Casting level / resource</span><select data-spell-option data-spell-id="${escape(item.id)}">${choices.map(choice=>`<option value="${escape(choice.id)}" ${choice.id===selected?.id?'selected':''} ${choice.available?'':'disabled'}>${escape(choice.label)}</option>`).join('')}</select></label>${button(info.cantrip?'Cast cantrip':'Cast spell','cast-known-spell',`data-spell-id="${escape(item.id)}" ${selected?.available?'':'disabled'}`,'button-primary')}`:`<p class="section-note">${escape(emptyReason)}</p>`}</div><label class="check-label spell-pin"><input type="checkbox" data-path="spells.${index}.onBar" ${quick?'checked':''}>Quick action on main sheet</label></div>`;
+    return `<div class="spell-use" data-spell-card="${escape(item.id)}">${item.classId && d.classProgressions?.length>1?`<p class="section-note">${escape(d.classProgressions.find(owner=>owner.id===item.classId)?.cls.name || 'Inactive class')} spell</p>`:''}${spellCheck}${spellEffectChoices(item,entry,compact)}${spellProgression(entry,d,selected?.level)}${modifications.notes.map(note=>`<p class="section-note">${escape(note)}</p>`).join('')}<div class="spell-cast-controls">${choices.length?`<label class="field"><span>Casting level / resource</span><select data-spell-option data-spell-id="${escape(item.id)}">${choices.map(choice=>`<option value="${escape(choice.id)}" ${choice.id===selected?.id?'selected':''} ${choice.available?'':'disabled'}>${escape(choice.label)}</option>`).join('')}</select></label>${button(info.cantrip?'Cast cantrip':'Cast spell','cast-known-spell',`data-spell-id="${escape(item.id)}" ${selected?.available?'':'disabled'}`,'button-primary')}`:`<p class="section-note">${escape(emptyReason)}</p>`}</div><label class="check-label spell-pin"><input type="checkbox" data-path="spells.${index}.onBar" ${quick?'checked':''}>Quick action on main sheet</label></div>`;
   }
 
   function higherLevelRules(entry,level) {
@@ -533,7 +569,7 @@
     const casting=globalThis.CharacterCasting,derived=values(),activeClasses=new Set(derived.classProgressions.map(owner=>owner.id));
     const rows=character.spells.map((item,index)=>({item,index,entry:entries.get(item.entryId)})).filter(({item,entry})=>entry && item.prepared && (item.onBar ?? casting.spellInfo(entry,derived.casting?.profile?.tradition).simpleAttack) && (!item.classId || activeClasses.has(item.classId)));
     if(!rows.length)return '';
-    return panel('Spell actions',`<div class="quick-spells">${rows.map(({item,index,entry})=>`<article class="list-card quick-spell"><h3>${escape(ruleName(item))}</h3><p class="list-card-meta">${escape([entryLevelLabel(entry),entry.details.casting,entry.details.range].filter(Boolean).join(' · '))}</p>${spellUseControls(item,index)}${button('Read spell rules','read-rule',`data-entry-id="${escape(item.entryId)}"`,'button-quiet button-small')}</article>`).join('')}</div><p class="section-note">Casting spends the selected resource. Full effects, higher-level rules and other spells are on the Spells page.</p>`);
+    return panel('Spell actions',`<div class="quick-spells">${rows.map(({item,index,entry})=>`<article class="list-card quick-spell"><h3>${escape(ruleName(item))}</h3><p class="list-card-meta">${escape([entryLevelLabel(entry),entry.details.casting,entry.details.range].filter(Boolean).join(' · '))}</p>${spellUseControls(item,index,true)}${button('Read spell rules','read-rule',`data-entry-id="${escape(item.entryId)}"`,'button-quiet button-small')}</article>`).join('')}</div><p class="section-note">Casting spends the selected resource. Full effects, higher-level rules and other spells are on the Spells page.</p>`);
   }
 
   function renderAttacks() {
@@ -1436,6 +1472,7 @@
       return;
     }
     if (target.id === "backup-input") { importBackup(target.files[0]); return; }
+    if (target.dataset.spellEffect !== undefined) { changeSpellEffect(target); return; }
     if(target.id==='catalog-spell-all') {catalogSpellAll=!!target.checked;catalogLimit=30;renderCatalogResults();return;}
     if(target.dataset.spellOption!==undefined) {spellCastChoices.set(character.id+':'+target.dataset.spellId,target.value);const row=character.spells.find(row=>row.id===target.dataset.spellId),entry=entries.get(row?.entryId),host=target.closest('[data-spell-card]').querySelector('[data-current-upcast]');if(entry && host){const choice=globalThis.CharacterCasting.castOptions(character,values(),entry,row).find(choice=>choice.id===target.value);host.innerHTML=higherLevelRules(entry,choice?.level || 0);}return;}
     if (target.id === "catalog-group" || target.id === "catalog-magic-category") { catalogLimit = 30; renderCatalogResults(); return; }

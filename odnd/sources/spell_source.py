@@ -6,7 +6,7 @@ from warnings import warn
 
 import yaml
 
-from odnd.character.character_automation import items, keys, mechanics, number, text
+from odnd.character.character_automation import flag, items, keys, mechanics, number, text
 from odnd.catalog.rule_identities import entry_id, node_id
 from odnd.catalog.rules_configuration import configuration, load_configuration, skill_names, using
 
@@ -227,6 +227,50 @@ def normalize_legacy_upgrades(entry, raw):
     entry['spellUpgrades'] = {'description': description, 'options': options}
 
 
+def effect_headings(effect, label):
+    """Only unindented, titled bullets are selectable. Keep the printed effect intact."""
+    headings = []
+    seen = set()
+    for line in text(effect, label).splitlines():
+        if not re.match(r'^[*•]\s', line):
+            continue
+        match = re.match(r'^[*•]\s+<b>([^<>]+)</b>', line, re.I)
+        name = match[1].strip() if match else ''
+        if not name or name.casefold() in seen:
+            raise ValueError(f'{label}: each top-level bullet needs a distinct <b>name</b>')
+        seen.add(name.casefold())
+        headings.append(name)
+    if not headings:
+        raise ValueError(f'{label}: expected at least one named effect')
+    return headings
+
+
+def attach_spell_effect_lists(sections):
+    """Let the monster manual display checklists without loading every spell."""
+    choices = {}
+    for spell in sections['spells']['entries']:
+        if 'effectChoices' in spell:
+            key = spell['group'], spell['name']
+            if key in choices:
+                raise ValueError(f'{key}: ambiguous spell effect list')
+            choices[key] = spell['effectChoices']
+    manual = sections['monsters']
+    if choices:
+        manual['spellEffectLists'] = [
+            {'name': name, 'group': group, 'effects': effects}
+            for (group, name), effects in choices.items()
+        ]
+    for creature in manual['entries']:
+        for ref in creature['details'].get('spell_references') or []:
+            if not isinstance(ref, dict) or 'known_effects' not in ref:
+                continue
+            label = f"{creature['source']}: {creature['name']}, {ref.get('name')}.known_effects"
+            known = items(ref['known_effects'], label)
+            allowed = choices.get((ref.get('group'), ref.get('name')))
+            if not allowed or any(name not in allowed for name in known) or len(set(known)) != len(known):
+                raise ValueError(f'{label}: expected distinct names from the linked spell’s effect choices')
+
+
 def normalize_spell(entry):
     details = entry['details']
     source_group = entry['group']
@@ -234,6 +278,9 @@ def normalize_spell(entry):
     entry['group'] = spell_display_group(source_group, details, name)
     if not isinstance(details, dict) or source_group == 'Magic rules':
         return
+    label = f'{name}.effect_choices'
+    if flag(details.pop('effect_choices', False), label):
+        entry['effectChoices'] = effect_headings(details.get('effect'), label)
     raw = details.get('upgrades')
     if entry['group'] != source_group:
         details['id'] = local_id(details, name, f"{source_group}_{slug(name) or 'spell'}")

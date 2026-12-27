@@ -415,6 +415,16 @@ h1,h2,h3,h4,h5,h6 { text-wrap: pretty; }
 .rule-list > li::marker { color: #6e845f; }
 .rule-list .rule-list { margin-top: .25rem; margin-bottom: .45rem; }
 .rule-list li p { margin: 0; }
+.spell-effect-choices { min-width: 0; margin: .7rem 0; padding: .35rem .7rem .55rem; border: 1px solid var(--line); border-radius: .35rem; }
+.spell-effect-choices legend { max-width: 100%; padding-inline: .3rem; font-weight: 600; color: var(--green); overflow-wrap: anywhere; }
+.spell-effect-choice { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; overflow-wrap: anywhere; }
+.spell-effect-choice input[type="checkbox"] { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--green); }
+.spell-effect-choice:has(input:checked) { color: var(--green); font-weight: 600; }
+.spell-effect-choice:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+.spell-effect-list > .rule-list { list-style: none; padding-left: 0; }
+.spell-effect-list > .rule-list > li { border-top: 1px solid var(--line); padding-block: .2rem .55rem; }
+.spell-effect-list .spell-effect-choice { color: var(--green); }
+@media print { .spell-effect-list > .result-meta { display: none; } }
 .records { display: grid; gap: .65rem; }
 .record + .record { padding-top: .65rem; border-top: 1px solid #e3e7d9; }
 .record .field:first-child { margin-top: 0; }

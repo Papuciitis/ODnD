@@ -560,6 +560,75 @@ test('breastplate AC and its visible Bulk explanation update on equip, ability c
  h.set(h.field('abilities.dex'),'20');assert.equal(ac(),'16');assert.equal(h.q('[data-block-check]').textContent,'+8');h.flush();h=boot({metadata});assert.equal(ac(),'16');
 });
 
+function spellEffectSheet(){
+ storage.clear();
+ const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
+ const {CharacterState:State,CharacterRules,CharacterCasting:Casting}=init.context;
+ const fixture=JSON.parse(JSON.stringify(catalog)),spells=fixture.find(section=>section.key==='spells').entries;
+ const entry=spells.find(item=>Casting.spellInfo(item).tradition==='arcane' && Casting.spellInfo(item).level===1);
+ const hostile='Rain & "wind" <img src=x>';
+ entry.effectChoices=['Echo',hostile];
+ const before=JSON.stringify(entry),rules=CharacterRules.create(metadata,fixture);
+ const wizard=metadata.classes.find(cls=>cls.name==='Wizard'),sorcerer=metadata.classes.find(cls=>cls.name==='Sorcerer');
+ const row={entryId:Casting.spellId(entry),name:entry.name,prepared:true,onBar:true};
+ let c=rules.enable(State.normalizeCharacter({id:'books',level:3}));
+ c.build.classId=wizard.id;c.build.classOrder=[wizard.id,sorcerer.id,sorcerer.id];
+ c.spells=[{...row,id:'first',classId:wizard.id,knownEffects:['Echo','Retired choice']},{...row,id:'second',classId:sorcerer.id}];
+ c=rules.reconcile(c);
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const open=()=>{const h=boot({metadata,catalog:fixture,trackRuleCalculations:true});h.q('[data-tab="spells"]').click();return h;};
+ return {open,entry,before,hostile};
+}
+
+test('known spell effects use the spellbook owner, keep focus and casting level and survive edits and reload',()=>{
+ const {open,entry,before,hostile}=spellEffectSheet();let h=open();
+ const card=(id,pane='spells')=>h.q('#pane-'+pane).querySelector('[data-spell-card="'+id+'"]');
+ const first=card('first'),second=card('second'),field=second.querySelector('fieldset.spell-effect-choices');
+ assert.ok(field,'the opted-in spell has a checklist');
+ assert.equal(field.querySelectorAll('label.spell-effect-choice').length,2);
+ assert.match(field.querySelector('legend').textContent,/Known effects.*0 of 2/);
+ assert.deepEqual(first.querySelectorAll('[data-spell-effect]').map(input=>input.checked),[true,false]);
+ assert.doesNotMatch(first.textContent+card('first','sheet').textContent,/Retired choice/);
+ const select=second.querySelector('[data-spell-option]'),upcast=select.querySelectorAll('option').find(option=>/^Level 2/.test(option.textContent));
+ h.set(select,upcast.value);
+ const checkbox=field.querySelectorAll('input[type="checkbox"]')[1];
+ assert.equal(checkbox.value,hostile);assert.ok(field.textContent.includes(hostile));assert.equal(field.querySelector('img'),null);
+ checkbox.focus();h.set(checkbox,true);
+ assert.equal(h.document.activeElement,checkbox);assert.ok(checkbox.isConnected && select.isConnected);
+ assert.equal(select.value,upcast.value);assert.match(field.querySelector('legend').textContent,/1 of 2/);
+ assert.deepEqual(saved().characters[0].spells.map(row=>row.knownEffects),[['Echo','Retired choice'],[hostile]]);
+ assert.ok(card('second','sheet').textContent.includes(hostile));assert.equal(card('second','sheet').querySelector('fieldset.spell-effect-choices'),null);
+ assert.equal(card('first','sheet').textContent.includes(hostile),false);
+ const reconciled=h.ruleCalculations.reconcile;h.fire(checkbox,'change');assert.equal(h.ruleCalculations.reconcile,reconciled);
+ const other=field.querySelector('[data-spell-effect]');h.set(other,true);
+ assert.match(field.querySelector('legend').textContent,/2 of 2/);
+ assert.ok(card('second','sheet').textContent.includes('Echo, '+hostile));
+ h.set(other,false);
+ h.action('edit-item','[data-list="spells"][data-index="1"]').click();h.set(h.field('spells.1.notes'),'My notes');h.action('done').click();
+ h=open();
+ assert.equal(saved().characters[0].spells[1].notes,'My notes');
+ assert.equal(card('second','sheet').querySelector('img'),null);assert.ok(card('second','sheet').textContent.includes(hostile));
+ const boxes=card('second').querySelectorAll('[data-spell-effect]');
+ assert.deepEqual(boxes.map(input=>input.checked),[false,true]);
+ h.set(boxes[1],false);assert.equal(card('second','sheet').textContent.includes(hostile),false);
+ assert.deepEqual(saved().characters[0].spells[1].knownEffects,[]);
+ h.set(card('first').querySelector('[data-spell-effect]'),false);
+ assert.deepEqual(saved().characters[0].spells[0].knownEffects,['Retired choice']);
+ assert.equal(JSON.stringify(entry),before);
+});
+
+test('known spell effects ignore stale or forged changes and stay hidden for spells without current choices',()=>{
+ const {open,entry}=spellEffectSheet();let h=open();
+ const box=h.q('#pane-spells').querySelector('[data-spell-card="second"]').querySelector('[data-spell-effect]');
+ assert.ok(box,'checkbox exists for the declared option');
+ const original=storage.get(key);box.value='Unlisted option';h.set(box,true);h.flush();assert.equal(storage.get(key),original);
+ box.value='Echo';h.set(h.q('#spell-filter'),'');assert.equal(box.isConnected,false);
+ h.fire(h.document,'change',{target:box});h.flush();assert.equal(storage.get(key),original);
+ delete entry.effectChoices;
+ h=open();assert.equal(h.document.querySelector('.spell-effect-choices'),null);assert.equal(h.document.querySelector('[data-known-effects]'),null);
+ assert.ok(h.q('#pane-spells').querySelector('[data-spell-option]'));
+});
+
 test('spell actions on the main sheet spend the selected upcast slot, persist and can be pinned or hidden',()=>{
  storage.clear();const init=boot();
   const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;

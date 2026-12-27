@@ -96,9 +96,9 @@ entries:
   casting: "Action"
   components: Verbal, Somatic
   duration: "Instantaneous initial damage, 3d6 minutes for the curse"
-  range: "Special, 30 ft"
+  range: 60 feet, 30-foot sphere
   effect: |-
-    As an action, force creatures within a 50 ft area within range to make a Wisdom or Charisma save. On a failed save they take 6d6 + casting bonus psychic damage.
+    As an action, choose a point you can see within 60 feet. Each creature in a 30-foot sphere centered on that point must make a Wisdom or Charisma save. On a failed save, it takes 6d6 + casting bonus psychic damage.
 
     Creatures must then take another Wisdom save. On a failure, they are cursed for 3d6 minutes. For the duration, they are blinded and distracted, and take 1d6 + casting bonus psychic damage at the start of their turn. Creatures that attempt and fail to remove the curse must make a Wisdom save to not contract it for another 3d6 minutes.
 - name: "Power Word: Reap"

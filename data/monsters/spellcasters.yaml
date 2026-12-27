@@ -550,7 +550,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
-    current_rule: "Casting: action.\n\nRange: self.\n\nDuration: 2d4 rounds.\n\nComponents: somatic.\n\nAs an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location."
+    current_rule: "Casting: action.\n\nRange: self.\n\nDuration: 2d4 rounds.\n\nComponents: somatic.\n\nAs an action, cause yourself to become invisible. You remain invisible while standing still or moving up to 15 feet per turn. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location."
   - source_spell: shield
     name: Shield
     group: Arcane spells

@@ -248,9 +248,9 @@ entries:
   - spells
   - id
   - mystic_force_invocation
+  review_decision: Force Invocation creates a 50-foot cone originating from the caster.
   review_questions:
-  - Review the effect-derived range header.
-  review_decision: The range header follows the effect's explicit Self, 50-foot cone. The existing concentration duration remains.
+  - Check that the range and the effect describe the same cone.
 - name: Frostsworn Oath
   id: question-oath_frostsworn_oath
   group: Spell rule questions
@@ -259,8 +259,23 @@ entries:
   - spells
   - id
   - oath_frostsworn_oath
+  review_decision: |-
+    The Frostsworn Oath is a proposed 4th-level Oath spell. The current 5th-level spell remains in play during review.
+
+    The proposed spell requires verbal, somatic and slot-lock components. You swear the oaths of cold and vengeance, permanently locking the spell slot you use to cast it. You cannot learn another permanent 4th-level oath spell.
+
+    You gain resistance to cold damage. Increase all cold damage you deal by 1d6.
+
+    Within 1 minute of slaying a fire elemental, an ice elemental or a humanoid spellcaster, you can use an action to make a magical sign. With the GM’s approval, make a DC 20 Religion check. On a success, gain 1 favor die.
+
+    Each favor die is a d10. You can add a favor die to a damage or healing roll you make. You can also spend favor dice in place of Block. You can ignore up to as many instances of Frostbite as you have favor dice.
   review_questions:
-  - Favor of ice and direfrost favor may be the same resource or different resources; the text does not say.
+  - For permanent oaths such as “Oath of…” and “…Oath”, should you be limited to one per spell level,
+    one overall or a number based on Charisma? This question concerns only permanent oaths within the Oath tradition.
+  - Should all spells that lock a spell slot list slot-lock as a component? Can you ever release a permanently
+    locked slot, and what happens to the benefits if you do?
+  - How many favor dice can you hold? Can you use favor dice from class features with this spell and vice versa?
+  - How many favor dice replace 1 Block? Do you spend dice to ignore Frostbite or just count the dice you hold?
 - name: Geomancy
   id: question-arcane_geomancy
   group: Spell rule questions
@@ -269,9 +284,12 @@ entries:
   - spells
   - id
   - arcane_geomancy
-  review_decision: "Earthshatter deals force damage. The target makes a Dexterity save or a Block check against the spell DC."
+  review_decision: Earthshatter stays as written, with force damage and a Dexterity save or Block check against
+    the spell DC. The spellbook request is to give each of Geomancy’s six main effects a checkbox. The instructions
+    under each effect belong to that effect.
   review_questions:
-  - "Review Earthshatter with its damage type and defense options."
+  - Can you mark which effects a creature knows in its spellbook without selecting individual instructions or
+    changing another creature’s choices?
 - name: Greater Windbinding
   id: question-arcane_greater_windbinding
   group: Spell rule questions
@@ -291,8 +309,10 @@ entries:
   - spells
   - id
   - oath_hold
+  review_decision: On its turn, a held creature can use an action to repeat the Wisdom save even though Hold
+    would otherwise make it lose that turn. A successful save ends Hold.
   review_questions:
-  - The effect persists until a successful save, but it does not specify when subsequent saves can be made.
+  - Does the revised timing make clear when the held creature can spend its action to try to break free?
 - name: Illumination
   id: question-mystic_illumination
   group: Spell rule questions
@@ -301,9 +321,10 @@ entries:
   - spells
   - id
   - mystic_illumination
+  review_decision: Remove the incomplete sentence about Perception, Insight and Investigation checks. The dim
+    light and the caster’s ability to mark an object or area with a faint glow remain.
   review_questions:
-  - '"Perception, Insight, and Investigation checks made are at targets within the illuminated area" does not state
-    any bonus, advantage or other effect. What benefit was intended?'
+  - Check that both light effects remain and the stray sentence is gone.
 
 - name: Lesser Curse
   id: question-oath_lesser_curse
@@ -313,9 +334,10 @@ entries:
   - spells
   - id
   - oath_lesser_curse
-  review_decision: "Repeated castings of Lesser Curse stack separately on each affected creature."
+  review_decision: Each caster can impose at most one Lesser Curse on a given creature at a time. This limit
+    applies across all four choices in the 2nd-level Oath spell and belongs outside the list.
   review_questions:
-  - "Review the per-creature stacking rule."
+  - If you cast Lesser Curse again on the same creature, can you replace your existing curse or must it end first?
 - name: Master Weapon Enchantment
   id: question-arcane_master_weapon_enchantment
   group: Spell rule questions
@@ -324,9 +346,10 @@ entries:
   - spells
   - id
   - arcane_master_weapon_enchantment
+  review_decision: Master Weapon Enchantment has a range of Touch and lasts 8 days. The caster locks 2 rest
+    dice and can spend 2 more for the extra damage.
   review_questions:
-  - Range field says “duration”; effect describes rest-time weapon enchantment and locked rest dice. Preserved rather
-    than choosing a range.
+  - Check the range and duration alongside the existing rest-die costs.
 - name: Miasma Cloud
   id: question-arcane_miasma_cloud
   group: Spell rule questions
@@ -335,9 +358,10 @@ entries:
   - spells
   - id
   - arcane_miasma_cloud
+  review_decision: The cloud has a 20-foot radius. The caster can use a bonus action to move it a distance
+    equal to the caster’s movement.
   review_questions:
-  - Does the 20-foot sphere describe a radius or diameter?
-  - How far can the cloud move when its caster spends a bonus action?
+  - Does the revised rule clearly distinguish the cloud’s radius from the distance it moves?
 - name: Mind Override
   id: question-arcane_mind_override
   group: Spell rule questions
@@ -346,9 +370,10 @@ entries:
   - spells
   - id
   - arcane_mind_override
-  review_decision: "The caster makes a concentration check, while the target makes the listed Wisdom save."
+  review_decision: At the start of the caster’s turn, use the ordinary concentration check to extend the charm
+    by 1 round. The target makes its Wisdom save at the start of its own turn.
   review_questions:
-  - "Does the ordinary concentration procedure cover this mental battle?"
+  - Does this sequence correctly describe how the caster maintains the mental battle and the target resists it?
 - name: Minor Invisibility
   id: question-arcane_minor_invisibility
   group: Spell rule questions
@@ -357,8 +382,9 @@ entries:
   - spells
   - id
   - arcane_minor_invisibility
+  review_decision: You can stand still or move up to 15 ft per turn while remaining invisible.
   review_questions:
-  - The phrase “move slowly (min 15 feet per turn)” says minimum rather than maximum. Retained as authored.
+  - Is the 15-foot maximum clear alongside the other actions that reveal you?
 - name: Minor Pyromancy
   id: question-arcane_minor_pyromancy
   group: Spell rule questions
@@ -367,9 +393,9 @@ entries:
   - spells
   - id
   - arcane_minor_pyromancy
+  review_decision: Remove the redundant Additional Spark Cast upgrade. The base Spark effect stays available.
   review_questions:
-  - Additional Spark Cast increases the number of Spark casts by 1, but the base rule supplies no number-of-casts
-    limit.
+  - Check that Spark remains a base effect and the extra-cast upgrade is gone.
 - name: Minor Telekinesis
   id: question-arcane_minor_telekinesis
   group: Spell rule questions
@@ -389,9 +415,10 @@ entries:
   - spells
   - id
   - arcane_minor_telepathy
-  review_decision: "Mind Power is the damage upgrade for Mental Attack."
+  review_decision: Mind Power increases the damage of Mental Attack. Minor Telepathy retains its special
+    casting time. The approval specifies no separate action cost for Mental Attack.
   review_questions:
-  - "What action does Mental Attack require?"
+  - What action, if any, does Mental Attack require under the special casting time?
 - name: Moon Presence
   id: question-occult_moon_presence
   group: Spell rule questions
@@ -400,9 +427,10 @@ entries:
   - spells
   - id
   - occult_moon_presence
+  review_decision: Moon Presence grants aura sight and true sight over things illuminated by moonlight.
+    True sight lets you see through illusions and invisibility under the same restriction.
   review_questions:
-  - The terms "aurasign" and "true sign" are not explained here and may be intended names or typos for sight abilities.
-    What exact senses do they grant?
+  - Is it clear that both senses require moonlight to fall on what you see?
 - name: Necromantic Plague
   id: question-arcane_necromantic_plague
   group: Spell rule questions
@@ -411,9 +439,10 @@ entries:
   - spells
   - id
   - arcane_necromantic_plague
-  review_decision: "An infected creature takes the listed damage at the start of its turn."
+  review_decision: At the start of its turn, an infected creature takes 1d10 + casting bonus necrotic damage.
+    A successful Constitution save halves this damage.
   review_questions:
-  - "Review the start-of-turn damage and Constitution save."
+  - Check the timing of the damage and the result of a successful save.
 - name: Open Eyes
   id: question-oath_open_eyes
   group: Spell rule questions
@@ -422,8 +451,10 @@ entries:
   - spells
   - id
   - oath_open_eyes
+  review_decision: Open Eyes grants aura sight out to 100 ft. The range decreases by 1 ft per minute for the
+    spell’s 1-hour duration.
   review_questions:
-  - Aurasight starts at 100ft and diminishes over time, but no rate or progression is given.
+  - Check the starting range and the rate at which it decreases.
 - name: Phantasmal Force
   id: question-occult_phantasmal_force
   group: Spell rule questions
@@ -432,9 +463,11 @@ entries:
   - spells
   - id
   - occult_phantasmal_force
+  review_decision: All four forms use a Strength or Dexterity save against the spell DC. Charging Force crawls
+    along surfaces in a line of connected tiles chosen by the caster, up to 1 tile per 5 ft of spell range.
   review_questions:
-  - Charging Force deals damage and knocks creatures prone "on a failure" without specifying its save/check; it
-    also allows "1 tile per 5ft of spell". What roll and distance basis apply?
+  - Do Ray, Cone, Surroundings and Charging Force all use the same saving throw and DC?
+  - Does the path of up to 12 tiles at the base 60-foot range describe how Charging Force should travel?
 - name: Polarize
   id: question-arcane_polarize
   group: Spell rule questions
@@ -443,9 +476,10 @@ entries:
   - spells
   - id
   - arcane_polarize
+  review_decision: Casting Polarize takes an action and requires verbal and somatic components. Remove the
+    material requirements.
   review_questions:
-  - The casting time now follows the effect's explicit action. The component field appears copied from Ethereal Gate;
-    which of those materials does Polarize actually require?
+  - Does the component list now show only the verbal and somatic requirements?
 - name: 'Power Word: Audience'
   id: question-oath_power_word_audience
   group: Spell rule questions
@@ -454,9 +488,9 @@ entries:
   - spells
   - id
   - oath_power_word_audience
+  review_decision: The audience occupies a 500-foot radius centered on the caster.
   review_questions:
-  - The final area is called the entire 150 radius area without a unit or clear relationship to the initial area
-    and range.
+  - Do the silence and the spell you can cast by ending the audience early both cover that same 500-foot radius?
 - name: Prayer of Life
   id: question-oath_prayer_of_life
   group: Spell rule questions
@@ -465,8 +499,10 @@ entries:
   - spells
   - id
   - oath_prayer_of_life
+  review_decision: The caster and the target each make a DC 20 Insight check. The approval gives the DC
+    without specifying how the two results determine success.
   review_questions:
-  - Both caster and target make an Insight check, but no DC or combined-success procedure is supplied.
+  - Must both checks succeed, is either success enough, or should the two results be combined?
 
 - name: Primordial Roar
   id: question-mystic_primordial_roar
@@ -476,9 +512,13 @@ entries:
   - spells
   - id
   - mystic_primordial_roar
+  review_decision: |-
+    Each target makes two separate saves. A Constitution save halves the 3d6 + Constitution bonus sonic damage on a success. A Wisdom save halves the 3d6 + casting bonus psychic damage on a success.
+
+    A target that fails either save becomes Exposed. If it fails both saves or critically fails either one, it also becomes Afraid for 1 minute. These conditions replace the previous death save and disadvantage on the next attack.
   review_questions:
-  - '"On a failure, or on a critical Constitution save" does not say whether critical success or critical failure
-    triggers the additional psychic damage. Which is intended?'
+  - Is it clear that each save halves only its own damage and that a critical failure on either save causes
+    both Exposed and Afraid?
 - name: Pseudolycanthropy
   id: question-occult_pseudolycanthropy
   group: Spell rule questions
@@ -487,9 +527,10 @@ entries:
   - spells
   - id
   - occult_pseudolycanthropy
-  review_decision: "The full-round casting time follows the effect."
+  review_decision: Keep the full-round casting time and the base transformation, including the +2 bonuses
+    to Strength and Constitution. Remove the unfinished 6th-level benefits.
   review_questions:
-  - "The 6th-level text replaces +2 Strength and Dexterity, but the base benefit grants +2 Strength and Constitution. Which attributes does that improvement replace?"
+  - Does the base transformation now stand on its own without the unfinished higher-level rule?
 - name: Restore Fatigue
   id: question-oath_restore_fatigue
   group: Spell rule questions
@@ -498,9 +539,10 @@ entries:
   - spells
   - id
   - oath_restore_fatigue
+  review_decision: Restore 1 rest die if the target has no rest dice remaining. The target’s fatigue level
+    does not determine whether it regains that die.
   review_questions:
-  - The rest-die restoration applies if the target is at zero, without identifying whether zero means fatigue or
-    rest dice.
+  - Check that the spell tests the number of remaining rest dice.
 - name: Resurrect
   id: question-oath_resurrect
   group: Spell rule questions
@@ -509,9 +551,11 @@ entries:
   - spells
   - id
   - oath_resurrect
-  review_decision: "The body is fully restored and the creature returns with half its HP."
+  review_decision: The target must be willing to return. The caster and target each make an Insight or Religion
+    check. Add the results together. If the total exceeds 30, the creature returns with half its maximum HP
+    and its body and limbs fully restored.
   review_questions:
-  - "When the caster and target make their checks, which result or combination must exceed 30?"
+  - Does the revised wording make clear that the target must consent and a combined total of exactly 30 fails?
 - name: Rile Dark Spirits
   id: question-mystic_rile_dark_spirits
   group: Spell rule questions
@@ -520,9 +564,9 @@ entries:
   - spells
   - id
   - mystic_rile_dark_spirits
-  review_decision: "Casting takes three full-round actions, as described in the effect."
+  review_decision: Choose one qualifying corpse within 10 ft of the caster. Casting takes three full-round actions.
   review_questions:
-  - "Review the casting time in the revised spell."
+  - Check that the range refers to the corpse and matches the summoning instructions.
 - name: Seismic Echo
   id: question-mystic_seismic_echo
   group: Spell rule questions
@@ -531,9 +575,9 @@ entries:
   - spells
   - id
   - mystic_seismic_echo
+  review_decision: Each spell slot level above 4th adds 50 ft to the affected area and 1d8 to the damage.
   review_questions:
-  - Higher-level text says “When cast at 9th level” although normal spell-slot levels stop at 6. Preserved rather
-    than assuming character level or changing the number.
+  - Does each 50-foot increase apply to the wave’s 20-foot radius or to its full diameter?
 - name: Shield of Dawn
   id: question-oath_shield_of_dawn
   group: Spell rule questions
@@ -542,9 +586,11 @@ entries:
   - spells
   - id
   - oath_shield_of_dawn
-  review_decision: "The +1 bonus lasts one day."
+  review_decision: You can cast Shield of Dawn only at dawn and must have a shield to bless. The shield gains
+    a +1 bonus for 24 hours.
   review_questions:
-  - "How long is the Block reaction available?"
+  - Can the wielder spend 1 Block to negate a ray or cone as a reaction throughout those same 24 hours?
+    If the reaction has a different duration, when does it end?
 - name: Shielding Force
   id: question-oath_shielding_force
   group: Spell rule questions
@@ -553,8 +599,10 @@ entries:
   - spells
   - id
   - oath_shielding_force
+  review_decision: Make a Wisdom save against the DC of the incoming spell or effect. On a success, redirect
+    it within the spell’s limits. On a failure, Shielding Force fizzles and the incoming effect continues normally.
   review_questions:
-  - The redirection requires a Wisdom save, but its outcome condition is not explicitly stated.
+  - Is it clear which spell fizzles when the Wisdom save fails?
 - name: Spirit Sight
   id: question-oath_spirit_sight
   group: Spell rule questions
@@ -593,8 +641,9 @@ entries:
   - spells
   - id
   - arcane_summon_elemental
+  review_decision: The Blight Elemental is immune to necrotic damage. Remove the stray 4d8 after that immunity.
   review_questions:
-  - Blight Elemental includes “Immune to necrotic damage4d8”; the trailing dice have no defined role and were preserved.
+  - Does the immunity stand on its own, separate from the elemental’s poison damage when it dies?
 - name: Tap the All-Mind
   id: question-arcane_tap_the_all_mind
   group: Spell rule questions

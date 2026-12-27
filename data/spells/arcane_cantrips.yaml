@@ -489,11 +489,6 @@ entries:
         desc: |-
           At 4th, 7th, and 10th level, increase the number of damage dice of any spell effect by 1. Also at those levels, choose one upgrade from the list below:
       items:
-        - name: "Additional Spark Cast"
-          id: upgrade_1
-          desc: |-
-            Increase the number of times you can cast spark with or without a source of fire by 1. Can be taken multiple times.
-          type: multi
         - name: "Bonus to All Fire Damage"
           id: upgrade_6
           desc: |-

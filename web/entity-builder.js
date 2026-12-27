@@ -122,9 +122,9 @@
 
     function statblock(entry, tab = "", expanded = true) {
       const block = MonsterViews.statblock({...entry, name: entry.name || "New creature"}, {
-        onConfigurationChange(configured) {
+        onConfigurationChange(configured, key) {
           if (draft.entry !== entry) return;
-          entry.details.material_selection = configured.details.material_selection;
+          entry.details[key] = configured.details[key];
           changed();
         }
       });
