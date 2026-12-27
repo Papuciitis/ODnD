@@ -153,7 +153,9 @@ entries:
     range: 40ft
     duration: "Special"
     effect: |-
-      As an action, command a creature to halt. It must make a Wisdom save. On a failure, it must pass its turn, but it can repeat the save as an action on its turn. The effect ends when the creature succeeds on the save.
+      As an action, command a creature to halt. It must make a Wisdom save. On a failure, it is held.
+
+      At the start of each of its turns while held, the creature must use its action to repeat the Wisdom save. On a failure, it loses the rest of that turn. A successful save ends Hold. If the creature used its action to break free, it can still take the rest of its turn.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells

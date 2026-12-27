@@ -63,3 +63,9 @@ Seventy loose concepts moved to the [Ability archive](ability-archive.md). Seven
 The export contains 56 records and no separate requests. Of the 21 repeated rows, 18 already match the registry. Three carry older decisions or names. Living Wraps stays in review, Hex Training keeps its current name, and the approval of Beast Command supersedes the older Entreat Nature note.
 
 All 35 changes matched existing cards. Eleven updates and 24 additions bring the registry to 475. Sixteen approvals leave the queue. Twelve requests for more review and seven notes without a decision remain visible. Corrections can be active while their authors review the updated text. The replacement for Frostsworn Oath is still a proposal. See [Editing spells](spell-yaml.md) for Geomancy’s selectable effects.
+
+## 27 December 2026, feedback 9
+
+The export contains 24 records and no separate requests. Twenty updates and four new records bring the registry to 479. Seventeen approvals take the pending count from 92 to 75. Frostsworn Oath, Hold, Mind Override, Spirit Sight, Stoneshell and Summon Elemental remain open for further review. Stillness now scales above 2nd level. Its note says the correction is approved, but its decision field is blank, so the card stays open.
+
+The proposed Frostsworn Oath is on its original review card alongside the current spell. Summon Elemental links to the same creature as before. The individual elemental changes are on the creature card under Summon Elemental Differences.

@@ -2288,8 +2288,8 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Spell rule questions",
       "name": "Waypoint",
-      "decision": "",
-      "notes": "yeah change it to 1 hour, you are correct."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "classes/ranger/wanderer.yaml",
@@ -2365,8 +2365,8 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "The Great Mist",
-      "decision": "",
-      "notes": "well then its 3 full round actions"
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "classes/monk/adversary.yaml",
@@ -2995,8 +2995,8 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Geomancy",
-      "decision": "more-review",
-      "notes": "earthshatter is fine. The problem here is that this kind of spell needs some kind of checkbox mechanic, or some unified system when used in spellbooks for monsters and similar. Im unsure what that means here. Can you make a system that permits the spell, as it is in the yaml, to show that hey, these top level list items are checkboxes?\n\nthe earthshatter part is fine as is."
+      "decision": "approved",
+      "notes": "no no this is fine now. the example here doesnt show it but the actual spell shows it now"
     },
     {
       "source": "rule-review/spell-components.yaml",
@@ -3058,15 +3058,15 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Lesser Curse",
-      "decision": "more-review",
-      "notes": "yes but it should be outside the list. it applies to all. the caster cannot grant a creature more than one such curse. thats the idea."
+      "decision": "approved",
+      "notes": "it gets replaced with a new one."
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Mind Override",
-      "decision": "",
-      "notes": "I guess so yes. "
+      "decision": "more-review",
+      "notes": "if the target succeeds, it should end the spell."
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -3135,8 +3135,8 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Resurrect",
-      "decision": "more-review",
-      "notes": "its meant to be combined result, and the target must be willing to return."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -3171,14 +3171,14 @@
       "group": "Spell rule questions",
       "name": "Frostsworn Oath",
       "decision": "more-review",
-      "notes": "some of the oath spells need a slight rework. And by oath I mean \"oath of\" not the whole class of magic. Essentially, if the spell locks a slot, perhaps it should have that in the components. Like its a slot lock as a component. Initially the idea was that the oath class of magic would have \"Oath of...\" spells which would allow locking a spell slot to gain some permanent bonuses instead. It was also meant to have a specific rule that an \"Oath of\" spell excludes gaining another oath of spell, or perhaps you can only have as many as your charisma. im not really sure. The easiest way is to exclude learning other \"oath of\" or \"x oath\" spells at that level.\n\nThis should be more like \"The frostsworn oath\" as a name. The core concept needs some work. a stacking point mechanic can remain, but the minor reward for a relatively small piece of damage is quite unusable. \n\nThe spell should instead be a 4th lvl spell, more like this:\n\"You take on the oaths of cold and vengeance, permanently locking the spell slot, and prohibiting you from learning other permanent oath type spells of 4th lvl.\n\nYou gain resistance to cold damage. All cold damage you deal is increased by 1d6. \n\nWhen slaying a fire or ice elemental, or a humanoid spellcaster, you may make a magical sign as an action within a minute of doing so to try gain favor dice. Make a DC 20 religion check (Subject to GM.) On a success, gain 1 favor dice.\n\nA favor dice is a d10 dice which can be added to a damage or healing roll made by the caster. \n\nThis spell allows spending favor dice in place of block, and to ignore up to as many instances of the frostbite condition as you have favor dice.\n\"\n\nthe casting should be verbal + somatic + slot-lock. this way favor dice can be used for some classes so they synergize with obtaining this.\n"
+      "notes": "the limit should be up to your charisma bonus (min 1) for how many oath-like spells you can bind yourself to. \nand the limit for favor dice should be your wisdom total. the class interusability question is moot as all resources that have the same name are interusable. 1 dice for 1 block. you just count how many you have you dont roll them.\n\nas for the lock, yes it should be listed as permanent spell slot lock in components. losing the lock is possible by somehow breaking the oath, sure.\n\nwith all that in mind draft the new spell."
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Hold",
       "decision": "more-review",
-      "notes": "A creature can attempt the save as an action on their turn. "
+      "notes": "no its bad. how can it pass a turn but do an action? It must make a save at the start of its turn as an action, passing the rest of its turn on a failure. do that."
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -3198,15 +3198,15 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Miasma Cloud",
-      "decision": "",
-      "notes": "radius. the movement is equal to the casters movement."
+      "decision": "approved",
+      "notes": "yup"
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Minor Invisibility",
-      "decision": "",
-      "notes": "it should be maximum"
+      "decision": "approved",
+      "notes": "yeah its good now."
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -3219,8 +3219,8 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Moon Presence",
-      "decision": "more-review",
-      "notes": "its meant to be aura sight and true sight."
+      "decision": "approved",
+      "notes": "yup"
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -3233,22 +3233,22 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Phantasmal Force",
-      "decision": "more-review",
-      "notes": "save is strength or dexterity, like the rest. In fact all effects are strength or dexterity. The DC is always the spell DC. its meant to be 5ft of spell range. Its like a crawling blast line effect that goes along surfaces."
+      "decision": "approved",
+      "notes": "yes and yes, its good as is."
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Polarize",
-      "decision": "",
-      "notes": "remove the material casting components. otherwise its good."
+      "decision": "approved",
+      "notes": "its good approved."
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Power Word: Audience",
-      "decision": "more-review",
-      "notes": "it should be actually a 500ft radius audience around the caster."
+      "decision": "approved",
+      "notes": "its good."
     },
     {
       "source": "rule-review/compendium-questions.yaml",
@@ -3275,15 +3275,15 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Primordial Roar",
-      "decision": "more-review",
-      "notes": "just make it two separate checks, dealing 3d6 + con bonus sonic and 3d6 + casting bonus psychic, respectively, and just having it halved on a success. Then, if the target failed either save, they become exposed, as per the condition. Then if targets failed both saves, or critically failed either save, they become afraid for 1 minute."
+      "decision": "approved",
+      "notes": "good"
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Pseudolycanthropy",
-      "decision": "",
-      "notes": "oh I forgot sorry, I didnt finish the list. It was meant to basically have an upgraded version at lvl 6 that gives different benefits. At the moment, just remove the higher level parts. it doesnt need them."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -3296,22 +3296,22 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Seismic Echo",
-      "decision": "more-review",
-      "notes": "change it to be per level above 4th, it grants 50ft of area and 1d8 damage. "
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Shield of Dawn",
-      "decision": "",
-      "notes": "Thats a mistake. Casting the spell should only be possible at dawn, and require the shield. It grants the bonus for 24 hours."
+      "decision": "approved",
+      "notes": "casting time should just be action. but otherwise its good."
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Shielding Force",
-      "decision": "more-review",
-      "notes": "so if you succeed the wisdom save vs the spell / effect DC, you redirect. if not, it continues as normal and the spell fizzles."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-components.yaml",
@@ -3325,7 +3325,35 @@
       "group": "Spell rule questions",
       "name": "Summon Elemental",
       "decision": "more-review",
-      "notes": "remove the trailing dice."
+      "notes": "moot question. the spell should not have the old stats there, as it has the associated monster cards. pls fix."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Spirit Sight",
+      "decision": "more-review",
+      "notes": "there is no distance limit"
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Stillness",
+      "decision": "",
+      "notes": "no thats a mistake. change it to be above lvl 2. otherwise its approved."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Stoneshell",
+      "decision": "more-review",
+      "notes": "its mean to be 3d6."
+    },
+    {
+      "source": "rule-review/spell-components.yaml",
+      "group": "Spell rule questions",
+      "name": "Wild Hair — Casting Components",
+      "decision": "approved",
+      "notes": "nah remove it. it shouldnt have the material component. "
     }
   ]
 }

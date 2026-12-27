@@ -105,7 +105,7 @@ entries:
     * -1 penalty to AC and saves.
     * Lose the ability to speak a language of the caster's choice.
 
-    You can place only one Lesser Curse on a given creature at a time, regardless of which effect you choose. If the creature critically fails the save, the duration becomes permanent.
+    You can have only one Lesser Curse on a given creature at a time. When you place a new one on that creature, it replaces your previous curse, regardless of which effect you choose. If the creature critically fails the save, the new curse is permanent.
 - name: "Lesser Restoration"
   id: oath_lesser_restoration
   group: oath
@@ -146,7 +146,7 @@ entries:
   group: oath
   lvl: '2'
   types: [abjuration]
-  casting: "Action at dawn only"
+  casting: "Action"
   components: "Verbal, somatic, material (a shield)"
   duration: "24 hours"
   range: "Touch"
@@ -177,7 +177,7 @@ entries:
 
     While under the effects of this spell, a creature cannot raise its voice to a yell and has its critical strike range reduced by 1. Also while under the effects of Stillness, a creature gains advantage on saves vs fear and madness effects.
   higher_levels: |-
-    Per spell slot above 1st, you may target an additional creature.
+    For each slot level above 2nd, you may target one additional creature.
 
 - name: "Toll the Bell"
   id: oath_toll_the_bell

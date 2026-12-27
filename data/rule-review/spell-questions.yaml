@@ -260,22 +260,20 @@ entries:
   - id
   - oath_frostsworn_oath
   review_decision: |-
-    The Frostsworn Oath is a proposed 4th-level Oath spell. The current 5th-level spell remains in play during review.
+    The Frostsworn Oath · 4th-level Oath spell · Draft for review
 
-    The proposed spell requires verbal, somatic and slot-lock components. You swear the oaths of cold and vengeance, permanently locking the spell slot you use to cast it. You cannot learn another permanent 4th-level oath spell.
+    Components include verbal, somatic and a permanent spell slot lock. You swear an oath of cold and vengeance and permanently lock the spell slot you use to cast it. Breaking the oath releases the slot. You can bind yourself to a number of permanent oaths equal to your Charisma bonus (minimum 1).
 
-    You gain resistance to cold damage. Increase all cold damage you deal by 1d6.
+    You gain resistance to cold damage. Whenever you deal cold damage, add 1d6 cold damage.
 
     Within 1 minute of slaying a fire elemental, an ice elemental or a humanoid spellcaster, you can use an action to make a magical sign. With the GM’s approval, make a DC 20 Religion check. On a success, gain 1 favor die.
 
-    Each favor die is a d10. You can add a favor die to a damage or healing roll you make. You can also spend favor dice in place of Block. You can ignore up to as many instances of Frostbite as you have favor dice.
+    Your favor dice are d10s. You can hold up to your Wisdom score in favor dice. Spells and class features that grant or use resources of the same name share those resources.
+
+    You can add a favor die to a damage or healing roll you make. You can also spend 1 favor die in place of 1 Block without rolling it. Ignore one instance of Frostbite for each favor die you currently hold. Counting dice for Frostbite neither spends nor rolls them.
   review_questions:
-  - For permanent oaths such as “Oath of…” and “…Oath”, should you be limited to one per spell level,
-    one overall or a number based on Charisma? This question concerns only permanent oaths within the Oath tradition.
-  - Should all spells that lock a spell slot list slot-lock as a component? Can you ever release a permanently
-    locked slot, and what happens to the benefits if you do?
-  - How many favor dice can you hold? Can you use favor dice from class features with this spell and vice versa?
-  - How many favor dice replace 1 Block? Do you spend dice to ignore Frostbite or just count the dice you hold?
+  - Should swearing this oath still take a full-round action?
+  - When the oath breaks, what happens to its benefits and any favor dice you still hold?
 - name: Geomancy
   id: question-arcane_geomancy
   group: Spell rule questions
@@ -309,10 +307,10 @@ entries:
   - spells
   - id
   - oath_hold
-  review_decision: On its turn, a held creature can use an action to repeat the Wisdom save even though Hold
-    would otherwise make it lose that turn. A successful save ends Hold.
+  review_decision: |-
+    The initial Wisdom save happens when you cast Hold. At the start of each turn while held, the creature must use its action to repeat the save. Failure costs it the rest of that turn.
   review_questions:
-  - Does the revised timing make clear when the held creature can spend its action to try to break free?
+  - Does the rule make clear that breaking free uses the creature’s action but leaves the rest of its turn available?
 - name: Illumination
   id: question-mystic_illumination
   group: Spell rule questions
@@ -334,10 +332,10 @@ entries:
   - spells
   - id
   - oath_lesser_curse
-  review_decision: Each caster can impose at most one Lesser Curse on a given creature at a time. This limit
-    applies across all four choices in the 2nd-level Oath spell and belongs outside the list.
+  review_decision: |-
+    Each caster can maintain one Lesser Curse per creature. Applying a new curse replaces that caster’s previous one.
   review_questions:
-  - If you cast Lesser Curse again on the same creature, can you replace your existing curse or must it end first?
+  - Does the replacement rule cover all four effects and the permanent duration on a critical failure?
 - name: Master Weapon Enchantment
   id: question-arcane_master_weapon_enchantment
   group: Spell rule questions
@@ -370,10 +368,10 @@ entries:
   - spells
   - id
   - arcane_mind_override
-  review_decision: At the start of the caster’s turn, use the ordinary concentration check to extend the charm
-    by 1 round. The target makes its Wisdom save at the start of its own turn.
+  review_decision: |-
+    A successful Wisdom save ends Mind Override immediately. A failure applies one of the listed effects. The caster uses the ordinary concentration check to extend the charm.
   review_questions:
-  - Does this sequence correctly describe how the caster maintains the mental battle and the target resists it?
+  - Does the revised wording make clear when the mental battle ends?
 - name: Minor Invisibility
   id: question-arcane_minor_invisibility
   group: Spell rule questions
@@ -586,11 +584,10 @@ entries:
   - spells
   - id
   - oath_shield_of_dawn
-  review_decision: You can cast Shield of Dawn only at dawn and must have a shield to bless. The shield gains
-    a +1 bonus for 24 hours.
+  review_decision: |-
+    Casting takes one action. The spell requires a shield and can be cast only at dawn. The blessing lasts 24 hours.
   review_questions:
-  - Can the wielder spend 1 Block to negate a ray or cone as a reaction throughout those same 24 hours?
-    If the reaction has a different duration, when does it end?
+  - Does the effect clearly separate the dawn restriction from the action needed to cast the spell?
 - name: Shielding Force
   id: question-oath_shielding_force
   group: Spell rule questions
@@ -611,8 +608,10 @@ entries:
   - spells
   - id
   - oath_spirit_sight
+  review_decision: |-
+    Spirit Sight has no distance limit. The vision lasts 1 minute and remains subject to effects that prevent scrying.
   review_questions:
-  - The vision targets a location or character location without specifying a distance limit or required knowledge.
+  - How familiar must the caster be with the location or character they choose?
 - name: Stillness
   id: question-oath_stillness
   group: Spell rule questions
@@ -621,8 +620,10 @@ entries:
   - spells
   - id
   - oath_stillness
+  review_decision: |-
+    Stillness is a 2nd-level spell. Each slot level above 2nd adds one target.
   review_questions:
-  - This is level 2, but higher-level scaling starts above 1st. Is this intended?
+  - Is the revised scaling ready for approval?
 - name: Stoneshell
   id: question-oath_stoneshell
   group: Spell rule questions
@@ -631,8 +632,10 @@ entries:
   - spells
   - id
   - oath_stoneshell
+  review_decision: |-
+    Stoneshell grants 3d6 + casting bonus temporary health, with a minimum of 3d6 + 1. Each slot level above 2nd still adds 1d8.
   review_questions:
-  - Temporary health is “3d6 + casting bonus (min 3d8 + 1.)”; minimum contains a different dice expression. Preserved.
+  - Does the corrected minimum match the intended base roll?
 - name: Summon Elemental
   id: question-arcane_summon_elemental
   group: Spell rule questions
@@ -641,9 +644,10 @@ entries:
   - spells
   - id
   - arcane_summon_elemental
-  review_decision: The Blight Elemental is immune to necrotic damage. Remove the stray 4d8 after that immunity.
+  review_decision: |-
+    The spell describes the ritual, control and duration. Its linked Summoned Arcane Elemental card contains the base creature and the changes for Fire, Earth, Lightning, Water, Air and Blight.
   review_questions:
-  - Does the immunity stand on its own, separate from the elemental’s poison damage when it dies?
+  - Does the linked card give the GM everything needed to run the summoned elemental?
 - name: Tap the All-Mind
   id: question-arcane_tap_the_all_mind
   group: Spell rule questions
