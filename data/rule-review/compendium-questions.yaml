@@ -794,9 +794,10 @@ entries:
   - spells
   - id
   - arcane_siege_golem
-  review_decision: "The casting time follows the spell text and takes one full-round action."
+  review_decision: |-
+    The golem uses its caster’s Arcana bonus + 1 for Block checks, whoever pilots it. It is immune to psychic, necrotic and poison damage. The pilot’s DC 25 Arcana check to take control is a separate roll.
   review_questions:
-  - "Which immunities does the construct have, and whose Arcana bonus applies?"
+  - Does the creature card clearly distinguish the caster’s Block bonus from the check a different pilot must make?
 - name: Smiling Mourner
   id: question-compendium-monsters-smiling-mourner
   group: Monster rule questions

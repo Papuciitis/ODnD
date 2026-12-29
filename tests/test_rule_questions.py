@@ -45,6 +45,21 @@ class RuleQuestionTests(FixtureTestCase):
         self.assertNotIn('effect', question['details'])
         self.assertNotIn('review_target', question['details'])
 
+    def test_spell_questions_reuse_current_summon_references_only(self):
+        creatures = [{'name': name, 'hp': '1d4'} for name in ('Paper Bird', 'Paper Fox')]
+        (self.root / 'monsters.yaml').write_text(yaml.safe_dump({
+            'section': 'monsters', 'entries': creatures}), encoding='utf-8')
+        spell = {**self.spell, 'summon_links': [row['name'] for row in creatures]}
+        sections = {s['key']: s for s in self.compile([self.card], spell)}
+        question, = sections['geomancy-review']['entries']
+        current = sections['spells']['entries'][0]['details']['summons']
+        self.assertEqual(question['details'].get('summons'), current)
+        self.assertNotIn('effect', question['details'])
+        self.assertNotIn('hp', question['details']['summons'][0])
+        replaced = {**self.card, 'summon_links': ['Paper Fox']}
+        sections = {s['key']: s for s in self.compile([replaced], spell)}
+        self.assertEqual(sections['geomancy-review']['entries'][0]['details']['summons'], [current[1]])
+
     def test_stable_target_id_uses_current_name_and_rules_after_human_edits(self):
         spell = {**self.spell, 'name': 'Changed Lantern', 'effect': 'Deal 2d8 damage; ask the table its type.'}
         sections = {s['key']: s for s in self.compile([self.card], spell)}

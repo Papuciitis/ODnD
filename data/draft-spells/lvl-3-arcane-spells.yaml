@@ -299,11 +299,18 @@ entries:
 
     During the ritual, invoke another spell or cantrip that contains or manipulates the desired element. Cast it on the gemstone, spending its usual spell slot, points or scroll and forgoing its effect. The ritual fails if you invoke no such magic. The GM decides which magic qualifies and whether it can combine multiple elements.
 
-    Use the linked Summoned Arcane Elemental card. Under Summon Elemental Differences, apply the changes for the element or elements you invoked. The elemental serves you for 1 day or until destroyed or dispelled.
+    Use the linked creature card for the element you invoked. Each card includes that element’s abilities and stat changes. For a combination approved by the GM, apply each element’s changes once. The combined elemental’s base melee damage is 1d4 per native element.
+
+    The elemental serves you for 1 day or until destroyed or dispelled.
 
     If the elemental survives a full day without being dispelled, roll 1d100. On a 100, it stays on the current plane, free of your control. On any other result, it destabilizes. Survivors often undergo arcane devolution to stabilize themselves, at the GM’s discretion.
   summon_links:
-  - monster: "Summoned Arcane Elemental"
+  - Summoned Fire Elemental
+  - Summoned Earth Elemental
+  - Summoned Lightning Elemental
+  - Summoned Water Elemental
+  - Summoned Air Elemental
+  - Summoned Blight Elemental
   summon_source: dnd spreadsheet.xlsx / spells!M73
 - name: Waypoint
   id: arcane_waypoint

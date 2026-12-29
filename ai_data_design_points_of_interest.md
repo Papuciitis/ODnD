@@ -744,3 +744,9 @@ The proposed permanent Frostsworn Oath is recorded for review. The author has no
 ## 2026-12-27 - Feedback 9
 
 The Frostsworn Oath draft specifies how to release the slot by breaking the oath. Confirm the casting time and what happens to benefits and accumulated favor dice upon breaking it. Spirit Sight has no distance limit. The familiarity needed to choose a location or character remains unspecified. Both questions are on their review cards.
+
+## 2026-12-29 - Feedback 10
+
+The oath now takes an action. Its required material, whether it is consumed and the fate of shared favor dice after breaking the oath remain open. Spirit Sight requires personal sight of the target.
+
+The Summon Elemental question asks for Fire Bolt’s range and the effect of a successful Dexterity save against Zap. The Stoneshell comparison asks whether another temporary health grant should sustain the shell’s bonuses. Tap the All-Mind has four benefits. Its review covers the initial overload check, duration, switching benefits, checks during D-consciousness and regaining exposure. See Pending reviews for the individual rulings.

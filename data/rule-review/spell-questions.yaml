@@ -260,20 +260,9 @@ entries:
   - id
   - oath_frostsworn_oath
   review_decision: |-
-    The Frostsworn Oath · 4th-level Oath spell · Draft for review
-
-    Components include verbal, somatic and a permanent spell slot lock. You swear an oath of cold and vengeance and permanently lock the spell slot you use to cast it. Breaking the oath releases the slot. You can bind yourself to a number of permanent oaths equal to your Charisma bonus (minimum 1).
-
-    You gain resistance to cold damage. Whenever you deal cold damage, add 1d6 cold damage.
-
-    Within 1 minute of slaying a fire elemental, an ice elemental or a humanoid spellcaster, you can use an action to make a magical sign. With the GM’s approval, make a DC 20 Religion check. On a success, gain 1 favor die.
-
-    Your favor dice are d10s. You can hold up to your Wisdom score in favor dice. Spells and class features that grant or use resources of the same name share those resources.
-
-    You can add a favor die to a damage or healing roll you make. You can also spend 1 favor die in place of 1 Block without rolling it. Ignore one instance of Frostbite for each favor die you currently hold. Counting dice for Frostbite neither spends nor rolls them.
+    The Frostsworn Oath is a 4th-level spell. Swearing the oath takes an action, targets yourself and requires verbal and material components. The spell slot remains locked until the oath breaks.
   review_questions:
-  - Should swearing this oath still take a full-round action?
-  - When the oath breaks, what happens to its benefits and any favor dice you still hold?
+  - Does this wording capture the permanent oath, its limit and the uses of shared favor dice?
 - name: Geomancy
   id: question-arcane_geomancy
   group: Spell rule questions
@@ -609,9 +598,9 @@ entries:
   - id
   - oath_spirit_sight
   review_decision: |-
-    Spirit Sight has no distance limit. The vision lasts 1 minute and remains subject to effects that prevent scrying.
+    You must have personally seen the location or character. The vision has no distance limit and still lasts 1 minute.
   review_questions:
-  - How familiar must the caster be with the location or character they choose?
+  - Is the requirement to have seen the chosen location or character clear?
 - name: Stillness
   id: question-oath_stillness
   group: Spell rule questions
@@ -633,9 +622,18 @@ entries:
   - id
   - oath_stoneshell
   review_decision: |-
-    Stoneshell grants 3d6 + casting bonus temporary health, with a minimum of 3d6 + 1. Each slot level above 2nd still adds 1d8.
+    Stoneshell protects only you. It requires 50 pounds of loose nonmagical stone within reach and lasts up to 1 minute. You gain 3d6 + casting bonus temporary health (minimum 3d6 + 1), +2 AC and +2 to Block checks. The bonuses last only while the shell has temporary health. A larger grant of temporary health from another spell can restore it. Use only the highest AC bonus from spells.
+
+    1st level. Forgefather’s Blessing restores 1 Block and gives a creature +1 AC and +1 to Block checks for 1 minute. Bestow Might grants 1d6 temporary health and 1 temporary Block alongside its offensive benefits, with concentration for up to 10 minutes.
+
+    2nd level. Cloak of Light gives its wearer +1 AC for 1 hour and imposes disadvantage on melee attacks of opportunity against them. Bestow Greatness gives +1d6 to Block checks for 1 hour alongside offensive benefits. Stand Steadfast heals you for 3d8 + casting bonus, restores 1 Block and restores 1 fatigue.
+
+    3rd level. With a +3 casting bonus, a 3rd-level Stoneshell averages 18 temporary health (3d6 + 3 + 1d8). Bolster Vigor gives a creature within 15 feet 4d12 temporary health, averaging 26, for 1 hour. Rune of Battle gives the caster and allies in a 40-foot area +1 AC and restores 1 Block on each critical strike for 1 hour.
+
+    Stoneshell combines two defensive bonuses with a smaller health buffer. Its advantage lasts longer if another spell can keep replenishing the shell.
   review_questions:
-  - Does the corrected minimum match the intended base roll?
+  - Should another spell be able to sustain the +2 bonuses by replacing the shell’s remaining temporary health?
+  - Do the stone requirement, self-only range and short duration balance the two bonuses?
 - name: Summon Elemental
   id: question-arcane_summon_elemental
   group: Spell rule questions
@@ -645,9 +643,10 @@ entries:
   - id
   - arcane_summon_elemental
   review_decision: |-
-    The spell describes the ritual, control and duration. Its linked Summoned Arcane Elemental card contains the base creature and the changes for Fire, Earth, Lightning, Water, Air and Blight.
+    Summon Elemental now offers six separate creature cards. Each card includes that element’s changes to its statistics, traits and actions. Use the card for the element invoked. The GM still decides which combinations are possible.
   review_questions:
-  - Does the linked card give the GM everything needed to run the summoned elemental?
+  - Do the six cards give you what you need to run each summon?
+  - What range should Fire Bolt have, and does a successful save against Zap prevent all damage or halve it?
 - name: Tap the All-Mind
   id: question-arcane_tap_the_all_mind
   group: Spell rule questions
@@ -656,9 +655,13 @@ entries:
   - spells
   - id
   - arcane_tap_the_all_mind
+  review_decision: |-
+    All-Mind exposure offers four benefits. The spell now separates the first link, the casting check, the recurring Wisdom check and the eight D-consciousness results.
   review_questions:
-  - All-Mind Exposure says choose one of three benefits but lists four (A-wherness, B-ond, C-now, N-runes). Preserved
-    count and all choices; coined labels retained.
+  - What DC applies to the first Intelligence check against information overload? Is this check made only once in the caster’s life?
+  - How long can the link last? Can you change benefits while maintaining it?
+  - When you enter D-consciousness, does the recurring Wisdom check pause until you regain All-Mind exposure? If the concentration check fails, does the link also end?
+  - When a result of 8 restores All-Mind exposure, do you keep the original benefit or choose again?
 - name: The Great Mist
   id: question-mystic_the_great_mist
   group: Spell rule questions

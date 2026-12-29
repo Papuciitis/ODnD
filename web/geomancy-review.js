@@ -368,7 +368,7 @@
     }
     target.append(wrap);
   }
-  function renderRuleQuestion(entry, target, {el, link, renderOriginal, resolveRule}) {
+  function renderRuleQuestion(entry, target, {el, link, renderOriginal, renderSummons, resolveRule}) {
     const data = entry.details, origin = data.review_origin;
     const wrap = el("div", "geomancy-review-entry geomancy-rule-question");
     const decision = el("div", "geomancy-decision");
@@ -388,13 +388,16 @@
         {section: origin.section, entry: origin.entry, group: origin.group, entryId: origin.entryId}, "text-link"));
     if (origin.collection) context.append(el("p", "result-meta", origin.collection + " · " + origin.source));
     const current = resolveRule?.(origin);
-    if (current) renderOriginal(current, context, origin.section);
-    else context.append(el("p", "geomancy-copy", "The current rule is unavailable. Follow its source link to check its latest wording."));
+    if (current) {
+      renderOriginal(current, context, origin.section);
+      const summons = renderSummons?.(entry);
+      if (summons) context.append(summons);
+    } else context.append(el("p", "geomancy-copy", "The current rule is unavailable. Follow its source link to check its latest wording."));
     wrap.append(context);
     target.append(wrap);
   }
   function renderEntry(entry, target, {el, link, renderOriginal, renderBuilder, renderSummons, resolveSpell, resolveRule}) {
-    if (entry.details?.review_kind === "rule-question") return renderRuleQuestion(entry, target, {el, link, renderOriginal, resolveRule});
+    if (entry.details?.review_kind === "rule-question") return renderRuleQuestion(entry, target, {el, link, renderOriginal, renderSummons, resolveRule});
     if (entry.details?.review_kind === "spreadsheet-comparison") return renderSpreadsheet(entry, target, {el, link, renderOriginal, resolveSpell});
     if (isAbility(entry)) return renderAbility(entry, target, {el, link});
     const data = entry.details || {};

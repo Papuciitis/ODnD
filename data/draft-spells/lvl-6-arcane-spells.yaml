@@ -382,20 +382,20 @@ entries:
   duration: special
   range: self
   effect: |-
-    As an action, become entwined with the passive background-intelligence entwined in arcane radiation.
+    As an action, link your mind to the intelligence that permeates arcane radiation.
 
-    The first time you do so, you become blinded and deafened to the outside world for 1d4 rounds and must make an intelligence check to avoid also being distracted 1d4 rounds by information overload.
+    The first time you make this link, you are Blinded and Deafened to the outside world for 1d4 rounds. Make an Intelligence check. On a failure, the flood of information also leaves you Distracted for 1d4 rounds.
 
-    When cast, make a DC 25 intelligence check. On a success, gain all-mind exposure, on a failure, gain D-consciousness exposure.
+    Each time you cast this spell, make a DC 25 Intelligence check. On a success, you gain All-Mind exposure. On a failure, you gain D-consciousness exposure.
 
-    All-mind exposure: You can choose one of three benefits listed below. At the start of every next turn, make a DC 20 wisdom check, gaining d-consciousness exposure on a failure.
+    While you have All-Mind exposure, choose one of the following four benefits. At the start of each subsequent turn, make a DC 20 Wisdom check. On a failure, you gain D-consciousness exposure.
 
-    * <b>A-Wherness</b> - You have the ability to gain a 100 ft birds-eye view, or a map layout view of any area where arcana is allowed to permeate, within a range of 1000 feet. You can choose any of the following: To see through material up to 15 feet, examine the concentration of any school or class of magic, examine the concentration of life, heat, kinds of material, or movement. When maintained, you can move the perspective by the spell's range. You can also do this at a 1000 ft view with a mile range, or a mile high view at a 10 mile range.
-    * <b>B-Ond</b> - You can request to speak with a representative of any group that also has access to the all-mind (subject to the GM.) or to request to know how to reach them, which the all-mind provides (Subject to the GM.)
-    * <b>C-Now</b> - You may ask a question that echoes in the vast chaos of the all-mind, and have it be answered as best as possible by another entity that has tapped it (subject to the GM), but in exchange for another answer request by that entity. Not answering properly throws you into d-consciousness exposure.
-    * <b>N-Runes</b> - You may perceive and read arcane notes left behind by other entities that have access to the all-mind, or you can attempt to delete a note (Subject to the GM.) A note can be attached to a location, creature, object, or can be timed by the author. The caster may choose to describe a magical item's properties automatically in a note when doing so, and can make any note they create have structured rules-based behavior in terms of content and appearance (Subject to the GM.) They cannot exceed in size more than a 2 ft square.
+    * <b>A-Wherness</b> - View an area that arcana can permeate from above or as a map. Choose a 100-foot view within 1,000 feet, a 1,000-foot view within 1 mile, or a view from 1 mile up within 10 miles. While maintaining the spell, you can move your viewpoint by the chosen range. You can see through up to 15 feet of material or examine the concentration of a school or class of magic, life, heat, types of material or movement.
+    * <b>B-Ond</b> - Ask to speak with a representative of a group that has access to the All-Mind, or ask the All-Mind how to reach that group. The GM adjudicates the request.
+    * <b>C-Now</b> - Ask a question. Another entity connected to the All-Mind answers to the best of its ability, subject to the GM’s ruling. In exchange, it asks you a question. If you fail to answer properly, you gain D-consciousness exposure.
+    * <b>N-Runes</b> - Read arcane notes left by other users of the All-Mind or attempt to delete a note with the GM’s approval. You can attach your own notes to a location, creature or object, or set a time for them. A note can automatically describe a magic item’s properties. With the GM’s approval, you can set rules for its content and appearance. Each note fits within a 2-foot square.
 
-    D-consciousness exposure: Lose the all-mind exposure condition, make a concentration check. Roll a d8 and gain the corresponding condition, and double its duration on a failed roll:
+    When you gain D-consciousness exposure, you lose All-Mind exposure. Make a concentration check and roll 1d8. Apply the result below. If you fail the concentration check, double the condition’s duration.
 
     1. Blinded for 1d4 rounds.
 
@@ -411,7 +411,7 @@ entries:
 
     7. Stunned for 1d3 rounds.
 
-    8. Fatigued for 1 round, but lose d-consciousness exposure and regain all-mind exposure condition.
+    8. Fatigued for 1 round. You lose D-consciousness exposure and regain All-Mind exposure.
 - name: "Teleportation Circle"
   id: arcane_teleportation_circle
   group: arcane

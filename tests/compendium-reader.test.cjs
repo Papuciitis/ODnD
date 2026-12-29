@@ -229,6 +229,29 @@ test('rule questions load nonspell context and keep decisions across list and pa
   assert.match(h.reader.textContent,/Full shield rule: gain 1 AC/);
 });
 
+test('spell rule questions show one navigable set of current creature cards inline and on the full page',async()=>{
+  const id=JSON.stringify(['spells','id','paper-spell']);
+  const summons=[{monster:'Paper Bird'},{monster:'Paper Fox'}];
+  const spell={...entry('Paper spell','Arcane spells',{effect:'Fold a companion.',summons}),entryId:id};
+  const question=entry('Paper question','Spell rule questions',{
+    review_kind:'rule-question',review_status:'needs-design',review_questions:['Which companion?'],summons,
+    review_origin:{section:'spells',entry:spell.name,group:spell.group,entryId:id,source:'spells.yaml',collection:'Spells'}});
+  const monsters=summons.map(({monster})=>entry(monster,'Paper animals',{hp:5,traits:[{name:'Fold',description:monster+' rules'}]}));
+  const h=boot({'geomancy-review':[question],spells:[spell],monsters});
+  for(const hash of ['#section=geomancy-review&kind=questions','#section=geomancy-review&entry=Paper+question&group=Spell+rule+questions']){
+    await h.route(hash);openReviewCards(h);
+    assert.equal(h.reader.querySelectorAll('.summon-picker').length,1);
+    const picker=h.reader.querySelector('.geomancy-rule-context').querySelector('.summon-picker');
+    assert.ok(picker);
+    const cards=picker.querySelectorAll('.summon-card');
+    assert.equal(cards.length,2);
+    assert.match(cards[0].textContent,/Paper Bird rules/);
+    assert.match(cards[1].textContent,/Paper Fox rules/);
+    picker.querySelector('.summon-controls').querySelectorAll('button')[1].click();
+    assert.equal(picker.querySelector('.summon-position').textContent,'2 of 2');
+  }
+});
+
 function originQuestionFixture() {
   const classId=JSON.stringify(['classes','id','shared-class']),itemId=JSON.stringify(['items','id','shared-item']),missingId=JSON.stringify(['classes','id','removed-source']);
   const question=(name,section,id,group,missing=false)=>entry(name,'Fixture rule questions',{review_kind:'rule-question',review_status:'needs-design',review_target_missing:missing,review_questions:['Decide '+name+' <literally>.'],review_origin:{section,entry:missing?'Removed source':'Shared title',entryId:id,group,source:'fixture.yaml',collection:section==='classes'?'Classes':'Items'}});

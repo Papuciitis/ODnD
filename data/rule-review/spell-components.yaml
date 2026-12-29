@@ -66,6 +66,19 @@ entries:
   review_decision: Shroud is purely mental and requires no casting components.
   review_questions:
   - Check that the spell explicitly states that no components are required.
+- name: The Frostsworn Oath — Casting Components
+  id: question-components-oath_frostsworn_oath
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - oath_frostsworn_oath
+  review_decision: |-
+    The 4th-level oath requires verbal and material components. Breaking it releases the locked slot.
+  review_questions:
+  - What material is required, and is it consumed?
+  - What happens to favor dice already in the shared pool when the oath breaks?
 - name: Wild Hair — Casting Components
   id: question-components-mystic_wild_hair
   group: Spell rule questions

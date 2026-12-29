@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-29 - Oaths and summoned creatures
+
+- The Frostsworn Oath is now a 4th-level spell. Swear it as an action to gain cold resistance and extra cold damage. It locks the spell slot until you break the oath.
+- Summon Elemental has six creature cards with the individual changes already included. Use Previous and Next to compare them on the spell page or in Pending reviews. The Elemental Summoning Band keeps its own rules.
+- Siege Golem uses the caster’s Arcana bonus + 1 for Block checks and is immune to psychic, necrotic and poison damage.
+- Spirit Sight requires a location or character you have personally seen. Tap the All-Mind separates the four benefits from the checks and consequences of losing the link.
+
 ## 2026-12-27 - Spell timing and summons
 
 - Hold uses the held creature’s action at the start of its turn. A failed save costs the rest of the turn. A successful Wisdom save ends Mind Override.

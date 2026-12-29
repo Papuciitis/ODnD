@@ -44,6 +44,27 @@ entries:
     It gains +1 damage per 5 ft traveled since start of turn or last attack (whichever occurred last)
 
     The caster may inscribe the runes for this spell on the hands of another willing creature by spending 1 minute.
+- name: The Frostsworn Oath
+  id: oath_frostsworn_oath
+  group: oath
+  lvl: '4'
+  types: [Evocation, Oath 4]
+  casting: Action
+  components: Verbal, material
+  range: Self
+  duration: Permanent, until the oath is broken
+  effect: |-
+    As an action, swear an oath of cold and vengeance. The spell slot you use to cast it is permanently locked. Breaking the oath releases the slot. You can bind yourself to a number of permanent oaths equal to your Charisma bonus (minimum 1).
+
+    You gain resistance to cold damage. Whenever you deal cold damage, add 1d6 cold damage.
+
+    Within 1 minute of slaying a fire elemental, an ice elemental or a humanoid spellcaster, you can use an action to make a magical sign. With the GM’s approval, make a DC 20 Religion check. On a success, gain 1 favor die.
+
+    Your favor dice are d10s. You can hold up to your Wisdom score in favor dice. Spells and class features that use favor dice share the same pool.
+
+    * You can add a favor die to a damage or healing roll you make.
+    * You can spend 1 favor die in place of 1 Block without rolling it.
+    * You can ignore one instance of Frostbite for each favor die you hold. Count the dice without spending or rolling them.
 - name: "Greater Heal"
   id: oath_greater_heal
   group: oath
