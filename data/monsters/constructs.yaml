@@ -1312,7 +1312,9 @@ entries:
   cr: '8'
   hp: 200
   ac: "caster’s AC - 5"
-  block: 8 block; block bonus arcana bonus +1
+  block: 8 / caster’s Arcana bonus + 1
+  damage_resistances: physical
+  damage_immunities: psychic, necrotic, poison
   saving_throws: Automatically fails dex saves; immune to mental saves
   skills: Athletics +15
   speed: 40 ft
@@ -1330,7 +1332,7 @@ entries:
     description: |-
       The caster can pilot it; another creature must succeed on the spell's DC 25 Arcana check. The pilot has partial cover and advantage on physical saves while inside, and can spend any action to have the golem perform it instead. It retains the original siege engine's attack and, while powered, supplies ammunition, reloads, winds up or charges, and manifests fuel as necessary. This profile grants no independent extra actions. Creation, duration and becoming inert remain governed by Siege golem.
   - name: Construct Defenses
-    description: Has construct immunities and is resistant to physical damage.
+    description: The golem uses its caster’s Arcana bonus + 1 for Block checks, even when someone else pilots it. It resists physical damage and is immune to psychic, necrotic and poison damage.
   - name: Ability Bonuses
     description: |-
       The golem has Strength +10 and Constitution +10. Its Athletics bonus is fixed at +15. It automatically fails Dexterity saves and is immune to mental saves.

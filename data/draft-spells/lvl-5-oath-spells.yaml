@@ -29,21 +29,6 @@ entries:
     Deals double damage to structures.
   higher_levels: |-
     At 6th level, the range is either extended to 90 ft, or a 40 ft area around the caster.
-- name: "Frostsworn Oath"
-  id: oath_frostsworn_oath
-  group: oath
-  lvl: '5'
-  types: [Evocation, Oath 5]
-  casting: "Full round action"
-  components: "Verbal, somatic"
-  range: 50 ft cone
-  duration: 3d4 rounds
-  effect: |-
-    As a full-round action, promise a creature to the frozen gods, forcing you to make a Constitution save. On a failure, you take 3d4 cold damage. On a success, the frozen gods' gaze turns to your target, and they must make the save to not take the cold damage, and take an extra 1d8 cold damage from your attacks so long as this spell lasts.
-
-    Afterwards, you are blessed by the frozen titans. Your melee attacks deal an extra 2d8 cold damage. Slaying the promised creature grants you 1 favor of ice.
-
-    Once you have 5 direfrost favor, you become resistant to cold damage, or immune if already resistant. If you cast a fire damage dealing spell, the gods remove 1 favor of ice.
 - name: "Power Word: Might"
   id: oath_power_word_might
   group: oath

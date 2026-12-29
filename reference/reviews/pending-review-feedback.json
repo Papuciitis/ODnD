@@ -3065,8 +3065,8 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Mind Override",
-      "decision": "more-review",
-      "notes": "if the target succeeds, it should end the spell."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -3170,15 +3170,15 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Frostsworn Oath",
-      "decision": "more-review",
-      "notes": "the limit should be up to your charisma bonus (min 1) for how many oath-like spells you can bind yourself to. \nand the limit for favor dice should be your wisdom total. the class interusability question is moot as all resources that have the same name are interusable. 1 dice for 1 block. you just count how many you have you dont roll them.\n\nas for the lock, yes it should be listed as permanent spell slot lock in components. losing the lock is possible by somehow breaking the oath, sure.\n\nwith all that in mind draft the new spell."
+      "decision": "approved",
+      "notes": "ok now draft this as the new spell. replace frostsworn oath with the new spell. the target is self, casting is action(the only part mentioned here) and components are verbal and material. "
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Hold",
-      "decision": "more-review",
-      "notes": "no its bad. how can it pass a turn but do an action? It must make a save at the start of its turn as an action, passing the rest of its turn on a failure. do that."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -3325,28 +3325,28 @@
       "group": "Spell rule questions",
       "name": "Summon Elemental",
       "decision": "more-review",
-      "notes": "moot question. the spell should not have the old stats there, as it has the associated monster cards. pls fix."
+      "notes": "no the linked card appears to be broken. the chosen upgrades are not available. It would be best to simply have separate elemental cards created for it, which end up being used for it, instead of one card with upgrades. At least in this case. "
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Spirit Sight",
-      "decision": "more-review",
-      "notes": "there is no distance limit"
+      "decision": "",
+      "notes": "they must have seen the target themselves."
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Stillness",
-      "decision": "",
-      "notes": "no thats a mistake. change it to be above lvl 2. otherwise its approved."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Stoneshell",
       "decision": "more-review",
-      "notes": "its mean to be 3d6."
+      "notes": "compare to other defensive lvl 1, 2, and 3 oath spells please?"
     },
     {
       "source": "rule-review/spell-components.yaml",
@@ -3354,6 +3354,20 @@
       "name": "Wild Hair — Casting Components",
       "decision": "approved",
       "notes": "nah remove it. it shouldnt have the material component. "
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Siege Golem",
+      "decision": "",
+      "notes": "the casters arcana bonus. the construct is immune to psychic, necrotic, and poison damage. "
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Tap the All-Mind",
+      "decision": "more-review",
+      "notes": "its meant to be 4. but also in  general this spell needs work and attention. "
     }
   ]
 }

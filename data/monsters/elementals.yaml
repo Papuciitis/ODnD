@@ -738,22 +738,215 @@ entries:
     wis: '13'
     cha: '13'
   traits:
-  - name: "Summon Elemental Differences"
-    description: |-
-      When the Summon Elemental spell creates this creature, use 4d8 HP, speed 40 feet, a +3 Strength modifier, +2 Wisdom and Charisma modifiers, and +5 to Arcana and Perception. Its resistances are physical and mundane. It is immune to poison, Sickened, Sleep and Prone. Its melee attack deals 1d4 damage per native element. Apply the following changes for each element invoked.
-
-      * Fire. Melee attacks deal an extra 1d6 fire damage. Contact deals 1d6 fire damage. It gains the Fire Bolt ranged attack (+7, 1d12 fire damage, DC 14) and immunity to fire.
-      * Earth. Add 2d6 to maximum HP, 2 to Strength, 2 to Wisdom and 3 to the Block DC of its melee attacks.
-      * Lightning. It can make a melee attack as a bonus action. As an action it can zap a creature within 30 feet for 3d6 lightning damage (DC 16 Dexterity save). Lightning damage heals it.
-      * Water. Its melee attacks have Reach II. It gains +2 Block and +2 to Athletics checks. It can Block attacks for allies within its melee reach.
-      * Air. Its speed increases by 10 feet. It gains +2 Dexterity and immunity to mundane physical damage. It can carry an item and cast a scroll given to it using its own Arcana.
-      * Blight (acid or poison). Contact deals 1d8 acid damage. Its critical hits inflict Poisoned until cured. It is immune to necrotic damage. When it dies, it explodes, dealing 3d8 poison damage to all creatures in melee range. A successful DC 16 Dexterity save halves this damage.
   - name: Traits
     description: regeneration 3, elemental immunities
   properties: "Elemental knowledge: A summoned arcane elemental has a +5 bonus to Nature, Insight, and Athletics, and can speak with creatures that communicate in Primordial."
   actions:
   - name: Melee +6
     description: 1d6 + 3 damage of its elemental kind, DC 16
+- name: Summoned Fire Elemental
+  group: Spell creature profiles
+  encounter_theme: Elemental forces
+  meta: Medium elemental
+  size: Medium
+  type: elemental
+  cr: '3'
+  ac: '14'
+  block: 3 / +5
+  hp: 4d8
+  speed: 40 ft.
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '16'
+    int: '14'
+    wis: '14'
+    cha: '14'
+  ability_score_status: reconstructed
+  skills: Arcana +5, Athletics +5, Insight +5, Nature +5, Perception +5
+  damage_resistances: physical, mundane
+  damage_immunities: poison, fire
+  condition_immunities: Sickened, Sleep, Prone
+  languages: Can speak with creatures that communicate in Primordial
+  traits:
+  - name: Fire Contact
+    description: Contact with the elemental deals 1d6 fire damage.
+  - name: Regeneration
+    description: Regeneration 3.
+  actions:
+  - name: Elemental Strike
+    description: Melee attack, +6 to hit, Block DC 16. An unblocked hit deals 1d4 fire damage plus an extra 1d6 fire damage.
+  - name: Fire Bolt
+    description: Ranged attack, +7 to hit, Block DC 14. An unblocked hit deals 1d12 fire damage.
+- name: Summoned Earth Elemental
+  group: Spell creature profiles
+  encounter_theme: Elemental forces
+  meta: Medium elemental
+  size: Medium
+  type: elemental
+  cr: '3'
+  ac: '14'
+  block: 3 / +5
+  hp: 4d8 + 2d6
+  speed: 40 ft.
+  abilities:
+    str: '18'
+    dex: '16'
+    con: '16'
+    int: '14'
+    wis: '16'
+    cha: '14'
+  ability_score_status: reconstructed
+  skills: Arcana +5, Athletics +5, Insight +5, Nature +5, Perception +5
+  damage_resistances: physical, mundane
+  damage_immunities: poison
+  condition_immunities: Sickened, Sleep, Prone
+  languages: Can speak with creatures that communicate in Primordial
+  traits:
+  - name: Stone Body
+    description: The extra 2d6 maximum HP, +2 Strength, +2 Wisdom and +3 melee Block DC are included in this card.
+  - name: Regeneration
+    description: Regeneration 3.
+  actions:
+  - name: Elemental Strike
+    description: Melee attack, +6 to hit, Block DC 19. An unblocked hit deals 1d4 damage of its native element.
+- name: Summoned Lightning Elemental
+  group: Spell creature profiles
+  encounter_theme: Elemental forces
+  meta: Medium elemental
+  size: Medium
+  type: elemental
+  cr: '3'
+  ac: '14'
+  block: 3 / +5
+  hp: 4d8
+  speed: 40 ft.
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '16'
+    int: '14'
+    wis: '14'
+    cha: '14'
+  ability_score_status: reconstructed
+  skills: Arcana +5, Athletics +5, Insight +5, Nature +5, Perception +5
+  damage_resistances: physical, mundane
+  damage_immunities: poison
+  condition_immunities: Sickened, Sleep, Prone
+  languages: Can speak with creatures that communicate in Primordial
+  traits:
+  - name: Lightning Absorption
+    description: Lightning damage heals the elemental.
+  - name: Regeneration
+    description: Regeneration 3.
+  actions:
+  - name: Elemental Strike
+    description: Melee attack, +6 to hit, Block DC 16. An unblocked hit deals 1d4 damage of its native element.
+  - name: Zap
+    description: Choose a creature within 30 feet. It makes a DC 16 Dexterity save against 3d6 lightning damage.
+  bonus_actions:
+  - name: Quick Strike
+    description: Make one melee attack.
+- name: Summoned Water Elemental
+  group: Spell creature profiles
+  encounter_theme: Elemental forces
+  meta: Medium elemental
+  size: Medium
+  type: elemental
+  cr: '3'
+  ac: '14'
+  block: 5 / +5
+  hp: 4d8
+  speed: 40 ft.
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '16'
+    int: '14'
+    wis: '14'
+    cha: '14'
+  ability_score_status: reconstructed
+  skills: Arcana +5, Athletics +7, Insight +5, Nature +5, Perception +5
+  damage_resistances: physical, mundane
+  damage_immunities: poison
+  condition_immunities: Sickened, Sleep, Prone
+  languages: Can speak with creatures that communicate in Primordial
+  traits:
+  - name: Guarding Current
+    description: The elemental can Block attacks for allies within its melee reach. Its +2 Block and +2 to Athletics are included in this card.
+  - name: Regeneration
+    description: Regeneration 3.
+  actions:
+  - name: Elemental Strike
+    description: Melee attack, +6 to hit, Reach II, Block DC 16. An unblocked hit deals 1d4 damage of its native element.
+- name: Summoned Air Elemental
+  group: Spell creature profiles
+  encounter_theme: Elemental forces
+  meta: Medium elemental
+  size: Medium
+  type: elemental
+  cr: '3'
+  ac: '14'
+  block: 3 / +5
+  hp: 4d8
+  speed: 50 ft.
+  abilities:
+    str: '16'
+    dex: '18'
+    con: '16'
+    int: '14'
+    wis: '14'
+    cha: '14'
+  ability_score_status: reconstructed
+  skills: Arcana +5, Athletics +5, Insight +5, Nature +5, Perception +5
+  damage_resistances: physical, mundane
+  damage_immunities: poison, mundane physical
+  condition_immunities: Sickened, Sleep, Prone
+  languages: Can speak with creatures that communicate in Primordial
+  traits:
+  - name: Scroll Casting
+    description: The elemental can carry an item and cast a scroll given to it using its own Arcana. Its extra 10 feet of speed and +2 Dexterity are included in this card.
+  - name: Regeneration
+    description: Regeneration 3.
+  actions:
+  - name: Elemental Strike
+    description: Melee attack, +6 to hit, Block DC 16. An unblocked hit deals 1d4 damage of its native element.
+- name: Summoned Blight Elemental
+  group: Spell creature profiles
+  encounter_theme: Elemental forces
+  meta: Medium elemental
+  size: Medium
+  type: elemental
+  cr: '3'
+  ac: '14'
+  block: 3 / +5
+  hp: 4d8
+  speed: 40 ft.
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '16'
+    int: '14'
+    wis: '14'
+    cha: '14'
+  ability_score_status: reconstructed
+  skills: Arcana +5, Athletics +5, Insight +5, Nature +5, Perception +5
+  damage_resistances: physical, mundane
+  damage_immunities: poison, necrotic
+  condition_immunities: Sickened, Sleep, Prone
+  languages: Can speak with creatures that communicate in Primordial
+  traits:
+  - name: Acid Contact
+    description: Contact with the elemental deals 1d8 acid damage.
+  - name: Virulent Strike
+    description: On a critical hit, the target becomes Poisoned until cured.
+  - name: Death Burst
+    description: When the elemental dies, it explodes. All creatures within melee range take 3d8 poison damage, halved on a successful DC 16 Dexterity save.
+  - name: Regeneration
+    description: Regeneration 3.
+  actions:
+  - name: Elemental Strike
+    description: Melee attack, +6 to hit, Block DC 16. An unblocked hit deals 1d4 damage of its native element (acid or poison).
 - name: Tempest Rhythm Djinn
   group: Recovered creature concepts
   reference: GPT discussion / 2025-03-12 / Djinn Beats; recovered summaries in the 2026-11-27 monster conversation

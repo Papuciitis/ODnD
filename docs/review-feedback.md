@@ -16,7 +16,7 @@ For each active request, use its section and current entry ID to locate the exac
 
 The compiler's applied-decision file below remains version 1. When applying a Dev JSON file, merge its `records` into that file using the existing format; handle `requests` as review cards separately. Archive the complete original version-2 export as evidence. Do not copy the whole version-2 download over the applied-decision file.
 
-The accumulated applied decisions are in `reference/reviews/pending-review-feedback.json`. The latest untouched Dev JSON export and its application record are kept in `reference/reviews/2026-12-27-feedback-8/`, outside the site; the earlier archives remain available. Decisions use the review's source, group and name. Unambiguous capitalization differences are accepted; unrelated or missing identities are not guessed.
+The accumulated applied decisions are in `reference/reviews/pending-review-feedback.json`. The latest untouched Dev JSON export and its application record are kept in `reference/reviews/2026-12-29-feedback-10/`, outside the site; the earlier archives remain available. Decisions use the review's source, group and name. Unambiguous capitalization differences are accepted; unrelated or missing identities are not guessed.
 
 Approved rules are written directly into their normal spell YAML. The recorded approvals then leave Pending reviews, together with rejected cards. A rejected comparison keeps the existing site spell; direct corrections in its notes can still be applied. More review keeps the draft pending and displays the author's notes under **Author review**, separately from each browser's **Your review** notebook. A cleared decision stays pending. Original sources and worksheet coverage remain available.
 
@@ -69,3 +69,9 @@ All 35 changes matched existing cards. Eleven updates and 24 additions bring the
 The export contains 24 records and no separate requests. Twenty updates and four new records bring the registry to 479. Seventeen approvals take the pending count from 92 to 75. Frostsworn Oath, Hold, Mind Override, Spirit Sight, Stoneshell and Summon Elemental remain open for further review. Stillness now scales above 2nd level. Its note says the correction is approved, but its decision field is blank, so the card stays open.
 
 The proposed Frostsworn Oath is on its original review card alongside the current spell. Summon Elemental links to the same creature as before. The individual elemental changes are on the creature card under Summon Elemental Differences.
+
+## 29 December 2026, feedback 10
+
+The export contains nine records and no separate requests. Seven updates and two additions bring the registry to 481. The approvals of Frostsworn Oath, Hold, Mind Override and Stillness close their questions. Siege Golem and Spirit Sight have notes with blank decisions. Stoneshell, Summon Elemental and Tap the All-Mind request more review. A new question covers the oath’s material and what happens to shared favor dice if the oath breaks. This brings the pending count from 75 to 72.
+
+A rule question about a summoning spell now shows its current creature cards alongside the spell text. Edit the spell’s `summon_links` to change those cards. Use a separate list on a question only when you want to show different creatures.

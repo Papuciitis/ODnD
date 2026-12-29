@@ -40,6 +40,11 @@ def resolve_rule_questions(sections):
             }
             continue
         section, owner = match
+        if section == 'spells' and 'summons' not in details and owner['details'].get('summons'):
+            # Reuse the resolved links so review pages can load the same creature cards.
+            details['summons'] = [dict(link) for link in owner['details']['summons']]
+            if owner['details'].get('summon_label'):
+                details['summon_label'] = owner['details']['summon_label']
         details['review_origin'] = {
             'section': section, 'entry': owner['name'], 'group': owner.get('group', ''),
             'entryId': entry_id(section, owner), 'source': owner['source'],
